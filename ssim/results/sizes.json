@@ -1,0 +1,27 @@
+{
+  "js": {
+    "bytes": 9231,
+    "gzip": 4019,
+    "brotli": 3525
+  },
+  "glue": {
+    "bytes": 797,
+    "gzip": 488,
+    "brotli": 437
+  },
+  "wasm": {
+    "bytes": 5544,
+    "gzip": 3107,
+    "brotli": 2868
+  },
+  "addonOnly": {
+    "bytes": 43288,
+    "gzip": 17478,
+    "brotli": 15012
+  },
+  "web": {
+    "bytes": 6341,
+    "gzip": 3595,
+    "brotli": 3305
+  }
+}

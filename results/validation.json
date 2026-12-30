@@ -1,0 +1,3968 @@
+{
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v26.15.1",
+  "oracle": "ssim.js@5.0.1",
+  "defaults": {
+    "map": false,
+    "windowSize": 11,
+    "k1": 0.01,
+    "k2": 0.03,
+    "bitDepth": 8,
+    "downsample": "wang",
+    "ssim": "gaussian",
+    "maxSize": 256,
+    "rgb2grayVersion": "matlab"
+  },
+  "tolerance": 1e-10,
+  "wasmSha256": "8f7f21083e8842cc69132f780695095b66b8821c5ff0a3ec811534e916b8eafa",
+  "vsSsimJs": {
+    "node.compareMany": {
+      "checks": 202,
+      "bitExact": 202,
+      "nonFinite": 0,
+      "maxError": 0,
+      "failures": 0
+    },
+    "node.compare": {
+      "checks": 202,
+      "bitExact": 202,
+      "nonFinite": 0,
+      "maxError": 0,
+      "failures": 0
+    },
+    "node.ssim": {
+      "checks": 202,
+      "bitExact": 202,
+      "nonFinite": 0,
+      "maxError": 0,
+      "failures": 0
+    },
+    "wasm.compareMany": {
+      "checks": 202,
+      "bitExact": 202,
+      "nonFinite": 0,
+      "maxError": 0,
+      "failures": 0
+    },
+    "wasm.compare": {
+      "checks": 202,
+      "bitExact": 202,
+      "nonFinite": 0,
+      "maxError": 0,
+      "failures": 0
+    },
+    "wasm.ssim": {
+      "checks": 202,
+      "bitExact": 202,
+      "nonFinite": 0,
+      "maxError": 0,
+      "failures": 0
+    },
+    "rust": {
+      "checks": 202,
+      "bitExact": 202,
+      "nonFinite": 0,
+      "maxError": 0,
+      "failures": 0
+    }
+  },
+  "safety": {
+    "node": {
+      "rejections": 122,
+      "nativeRejections": 5
+    },
+    "wasm": {
+      "rejections": 122,
+      "discardedTrappedInstances": 2
+    }
+  },
+  "cases": [
+    {
+      "id": "noise",
+      "width": 11,
+      "height": 11,
+      "factor": 1,
+      "candidate": "random",
+      "expected": -0.2580618046426729,
+      "scores": {
+        "node.compareMany": -0.2580618046426729,
+        "node.compare": -0.2580618046426729,
+        "node.ssim": -0.2580618046426729,
+        "wasm.compareMany": -0.2580618046426729,
+        "wasm.compare": -0.2580618046426729,
+        "wasm.ssim": -0.2580618046426729,
+        "rust": -0.2580618046426729
+      }
+    },
+    {
+      "id": "noise",
+      "width": 11,
+      "height": 11,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 11,
+      "height": 11,
+      "factor": 1,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 11,
+      "height": 11,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": -0.2580618046426729,
+      "scores": {
+        "node.compareMany": -0.2580618046426729,
+        "node.compare": -0.2580618046426729,
+        "node.ssim": -0.2580618046426729,
+        "wasm.compareMany": -0.2580618046426729,
+        "wasm.compare": -0.2580618046426729,
+        "wasm.ssim": -0.2580618046426729,
+        "rust": -0.2580618046426729
+      }
+    },
+    {
+      "id": "flat",
+      "width": 11,
+      "height": 11,
+      "factor": 1,
+      "candidate": "black",
+      "expected": 0.00009999000099990003,
+      "scores": {
+        "node.compareMany": 0.00009999000099990003,
+        "node.compare": 0.00009999000099990003,
+        "node.ssim": 0.00009999000099990003,
+        "wasm.compareMany": 0.00009999000099990003,
+        "wasm.compare": 0.00009999000099990003,
+        "wasm.ssim": 0.00009999000099990003,
+        "rust": 0.00009999000099990003
+      }
+    },
+    {
+      "id": "flat",
+      "width": 11,
+      "height": 11,
+      "factor": 1,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 11,
+      "height": 22,
+      "factor": 1,
+      "candidate": "random",
+      "expected": 0.1491949436444769,
+      "scores": {
+        "node.compareMany": 0.1491949436444769,
+        "node.compare": 0.1491949436444769,
+        "node.ssim": 0.1491949436444769,
+        "wasm.compareMany": 0.1491949436444769,
+        "wasm.compare": 0.1491949436444769,
+        "wasm.ssim": 0.1491949436444769,
+        "rust": 0.1491949436444769
+      }
+    },
+    {
+      "id": "noise",
+      "width": 11,
+      "height": 22,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 11,
+      "height": 22,
+      "factor": 1,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 11,
+      "height": 22,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": 0.1491949436444769,
+      "scores": {
+        "node.compareMany": 0.1491949436444769,
+        "node.compare": 0.1491949436444769,
+        "node.ssim": 0.1491949436444769,
+        "wasm.compareMany": 0.1491949436444769,
+        "wasm.compare": 0.1491949436444769,
+        "wasm.ssim": 0.1491949436444769,
+        "rust": 0.1491949436444769
+      }
+    },
+    {
+      "id": "flat",
+      "width": 11,
+      "height": 22,
+      "factor": 1,
+      "candidate": "black",
+      "expected": 0.00009999000099990003,
+      "scores": {
+        "node.compareMany": 0.00009999000099990003,
+        "node.compare": 0.00009999000099990003,
+        "node.ssim": 0.00009999000099990003,
+        "wasm.compareMany": 0.00009999000099990003,
+        "wasm.compare": 0.00009999000099990003,
+        "wasm.ssim": 0.00009999000099990003,
+        "rust": 0.00009999000099990003
+      }
+    },
+    {
+      "id": "flat",
+      "width": 11,
+      "height": 22,
+      "factor": 1,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 12,
+      "height": 13,
+      "factor": 1,
+      "candidate": "random",
+      "expected": 0.022026702213988395,
+      "scores": {
+        "node.compareMany": 0.022026702213988395,
+        "node.compare": 0.022026702213988395,
+        "node.ssim": 0.022026702213988395,
+        "wasm.compareMany": 0.022026702213988395,
+        "wasm.compare": 0.022026702213988395,
+        "wasm.ssim": 0.022026702213988395,
+        "rust": 0.022026702213988395
+      }
+    },
+    {
+      "id": "noise",
+      "width": 12,
+      "height": 13,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 12,
+      "height": 13,
+      "factor": 1,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 12,
+      "height": 13,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": 0.022026702213988395,
+      "scores": {
+        "node.compareMany": 0.022026702213988395,
+        "node.compare": 0.022026702213988395,
+        "node.ssim": 0.022026702213988395,
+        "wasm.compareMany": 0.022026702213988395,
+        "wasm.compare": 0.022026702213988395,
+        "wasm.ssim": 0.022026702213988395,
+        "rust": 0.022026702213988395
+      }
+    },
+    {
+      "id": "flat",
+      "width": 12,
+      "height": 13,
+      "factor": 1,
+      "candidate": "black",
+      "expected": 0.00009999000099990003,
+      "scores": {
+        "node.compareMany": 0.00009999000099990003,
+        "node.compare": 0.00009999000099990003,
+        "node.ssim": 0.00009999000099990003,
+        "wasm.compareMany": 0.00009999000099990003,
+        "wasm.compare": 0.00009999000099990003,
+        "wasm.ssim": 0.00009999000099990003,
+        "rust": 0.00009999000099990003
+      }
+    },
+    {
+      "id": "flat",
+      "width": 12,
+      "height": 13,
+      "factor": 1,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 15,
+      "height": 11,
+      "factor": 1,
+      "candidate": "random",
+      "expected": -0.14665407431169983,
+      "scores": {
+        "node.compareMany": -0.14665407431169983,
+        "node.compare": -0.14665407431169983,
+        "node.ssim": -0.14665407431169983,
+        "wasm.compareMany": -0.14665407431169983,
+        "wasm.compare": -0.14665407431169983,
+        "wasm.ssim": -0.14665407431169983,
+        "rust": -0.14665407431169983
+      }
+    },
+    {
+      "id": "noise",
+      "width": 15,
+      "height": 11,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 15,
+      "height": 11,
+      "factor": 1,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 15,
+      "height": 11,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": -0.14665407431169983,
+      "scores": {
+        "node.compareMany": -0.14665407431169983,
+        "node.compare": -0.14665407431169983,
+        "node.ssim": -0.14665407431169983,
+        "wasm.compareMany": -0.14665407431169983,
+        "wasm.compare": -0.14665407431169983,
+        "wasm.ssim": -0.14665407431169983,
+        "rust": -0.14665407431169983
+      }
+    },
+    {
+      "id": "flat",
+      "width": 15,
+      "height": 11,
+      "factor": 1,
+      "candidate": "black",
+      "expected": 0.00009999000099990003,
+      "scores": {
+        "node.compareMany": 0.00009999000099990003,
+        "node.compare": 0.00009999000099990003,
+        "node.ssim": 0.00009999000099990003,
+        "wasm.compareMany": 0.00009999000099990003,
+        "wasm.compare": 0.00009999000099990003,
+        "wasm.ssim": 0.00009999000099990003,
+        "rust": 0.00009999000099990003
+      }
+    },
+    {
+      "id": "flat",
+      "width": 15,
+      "height": 11,
+      "factor": 1,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 25,
+      "height": 32,
+      "factor": 1,
+      "candidate": "random",
+      "expected": 0.07371416123787791,
+      "scores": {
+        "node.compareMany": 0.07371416123787791,
+        "node.compare": 0.07371416123787791,
+        "node.ssim": 0.07371416123787791,
+        "wasm.compareMany": 0.07371416123787791,
+        "wasm.compare": 0.07371416123787791,
+        "wasm.ssim": 0.07371416123787791,
+        "rust": 0.07371416123787791
+      }
+    },
+    {
+      "id": "noise",
+      "width": 25,
+      "height": 32,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 25,
+      "height": 32,
+      "factor": 1,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 25,
+      "height": 32,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": 0.07371416123787791,
+      "scores": {
+        "node.compareMany": 0.07371416123787791,
+        "node.compare": 0.07371416123787791,
+        "node.ssim": 0.07371416123787791,
+        "wasm.compareMany": 0.07371416123787791,
+        "wasm.compare": 0.07371416123787791,
+        "wasm.ssim": 0.07371416123787791,
+        "rust": 0.07371416123787791
+      }
+    },
+    {
+      "id": "flat",
+      "width": 25,
+      "height": 32,
+      "factor": 1,
+      "candidate": "black",
+      "expected": 0.00009999000099989965,
+      "scores": {
+        "node.compareMany": 0.00009999000099989965,
+        "node.compare": 0.00009999000099989965,
+        "node.ssim": 0.00009999000099989965,
+        "wasm.compareMany": 0.00009999000099989965,
+        "wasm.compare": 0.00009999000099989965,
+        "wasm.ssim": 0.00009999000099989965,
+        "rust": 0.00009999000099989965
+      }
+    },
+    {
+      "id": "flat",
+      "width": 25,
+      "height": 32,
+      "factor": 1,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 56,
+      "height": 41,
+      "factor": 1,
+      "candidate": "random",
+      "expected": -0.04859977785613779,
+      "scores": {
+        "node.compareMany": -0.04859977785613779,
+        "node.compare": -0.04859977785613779,
+        "node.ssim": -0.04859977785613779,
+        "wasm.compareMany": -0.04859977785613779,
+        "wasm.compare": -0.04859977785613779,
+        "wasm.ssim": -0.04859977785613779,
+        "rust": -0.04859977785613779
+      }
+    },
+    {
+      "id": "noise",
+      "width": 56,
+      "height": 41,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 56,
+      "height": 41,
+      "factor": 1,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 56,
+      "height": 41,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": -0.04859977785613779,
+      "scores": {
+        "node.compareMany": -0.04859977785613779,
+        "node.compare": -0.04859977785613779,
+        "node.ssim": -0.04859977785613779,
+        "wasm.compareMany": -0.04859977785613779,
+        "wasm.compare": -0.04859977785613779,
+        "wasm.ssim": -0.04859977785613779,
+        "rust": -0.04859977785613779
+      }
+    },
+    {
+      "id": "flat",
+      "width": 56,
+      "height": 41,
+      "factor": 1,
+      "candidate": "black",
+      "expected": 0.0000999900009999003,
+      "scores": {
+        "node.compareMany": 0.0000999900009999003,
+        "node.compare": 0.0000999900009999003,
+        "node.ssim": 0.0000999900009999003,
+        "wasm.compareMany": 0.0000999900009999003,
+        "wasm.compare": 0.0000999900009999003,
+        "wasm.ssim": 0.0000999900009999003,
+        "rust": 0.0000999900009999003
+      }
+    },
+    {
+      "id": "flat",
+      "width": 56,
+      "height": 41,
+      "factor": 1,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 383,
+      "height": 387,
+      "factor": 1,
+      "candidate": "random",
+      "expected": 0.010340492694751291,
+      "scores": {
+        "node.compareMany": 0.010340492694751291,
+        "node.compare": 0.010340492694751291,
+        "node.ssim": 0.010340492694751291,
+        "wasm.compareMany": 0.010340492694751291,
+        "wasm.compare": 0.010340492694751291,
+        "wasm.ssim": 0.010340492694751291,
+        "rust": 0.010340492694751291
+      }
+    },
+    {
+      "id": "noise",
+      "width": 383,
+      "height": 387,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 383,
+      "height": 387,
+      "factor": 1,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 383,
+      "height": 387,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": 0.010340492694751291,
+      "scores": {
+        "node.compareMany": 0.010340492694751291,
+        "node.compare": 0.010340492694751291,
+        "node.ssim": 0.010340492694751291,
+        "wasm.compareMany": 0.010340492694751291,
+        "wasm.compare": 0.010340492694751291,
+        "wasm.ssim": 0.010340492694751291,
+        "rust": 0.010340492694751291
+      }
+    },
+    {
+      "id": "flat",
+      "width": 383,
+      "height": 387,
+      "factor": 1,
+      "candidate": "black",
+      "expected": 0.0000999900009995334,
+      "scores": {
+        "node.compareMany": 0.0000999900009995334,
+        "node.compare": 0.0000999900009995334,
+        "node.ssim": 0.0000999900009995334,
+        "wasm.compareMany": 0.0000999900009995334,
+        "wasm.compare": 0.0000999900009995334,
+        "wasm.ssim": 0.0000999900009995334,
+        "rust": 0.0000999900009995334
+      }
+    },
+    {
+      "id": "flat",
+      "width": 383,
+      "height": 387,
+      "factor": 1,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 384,
+      "height": 391,
+      "factor": 2,
+      "candidate": "random",
+      "expected": 0.04973871591375301,
+      "scores": {
+        "node.compareMany": 0.04973871591375301,
+        "node.compare": 0.04973871591375301,
+        "node.ssim": 0.04973871591375301,
+        "wasm.compareMany": 0.04973871591375301,
+        "wasm.compare": 0.04973871591375301,
+        "wasm.ssim": 0.04973871591375301,
+        "rust": 0.04973871591375301
+      }
+    },
+    {
+      "id": "noise",
+      "width": 384,
+      "height": 391,
+      "factor": 2,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 384,
+      "height": 391,
+      "factor": 2,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 384,
+      "height": 391,
+      "factor": 2,
+      "candidate": "identity",
+      "expected": 0.04973871591375301,
+      "scores": {
+        "node.compareMany": 0.04973871591375301,
+        "node.compare": 0.04973871591375301,
+        "node.ssim": 0.04973871591375301,
+        "wasm.compareMany": 0.04973871591375301,
+        "wasm.compare": 0.04973871591375301,
+        "wasm.ssim": 0.04973871591375301,
+        "rust": 0.04973871591375301
+      }
+    },
+    {
+      "id": "flat",
+      "width": 384,
+      "height": 391,
+      "factor": 2,
+      "candidate": "black",
+      "expected": 0.00009999000099991505,
+      "scores": {
+        "node.compareMany": 0.00009999000099991505,
+        "node.compare": 0.00009999000099991505,
+        "node.ssim": 0.00009999000099991505,
+        "wasm.compareMany": 0.00009999000099991505,
+        "wasm.compare": 0.00009999000099991505,
+        "wasm.ssim": 0.00009999000099991505,
+        "rust": 0.00009999000099991505
+      }
+    },
+    {
+      "id": "flat",
+      "width": 384,
+      "height": 391,
+      "factor": 2,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 407,
+      "height": 512,
+      "factor": 2,
+      "candidate": "random",
+      "expected": 0.04100998083225252,
+      "scores": {
+        "node.compareMany": 0.04100998083225252,
+        "node.compare": 0.04100998083225252,
+        "node.ssim": 0.04100998083225252,
+        "wasm.compareMany": 0.04100998083225252,
+        "wasm.compare": 0.04100998083225252,
+        "wasm.ssim": 0.04100998083225252,
+        "rust": 0.04100998083225252
+      }
+    },
+    {
+      "id": "noise",
+      "width": 407,
+      "height": 512,
+      "factor": 2,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 407,
+      "height": 512,
+      "factor": 2,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 407,
+      "height": 512,
+      "factor": 2,
+      "candidate": "identity",
+      "expected": 0.04100998083225252,
+      "scores": {
+        "node.compareMany": 0.04100998083225252,
+        "node.compare": 0.04100998083225252,
+        "node.ssim": 0.04100998083225252,
+        "wasm.compareMany": 0.04100998083225252,
+        "wasm.compare": 0.04100998083225252,
+        "wasm.ssim": 0.04100998083225252,
+        "rust": 0.04100998083225252
+      }
+    },
+    {
+      "id": "flat",
+      "width": 407,
+      "height": 512,
+      "factor": 2,
+      "candidate": "black",
+      "expected": 0.0000999900009999155,
+      "scores": {
+        "node.compareMany": 0.0000999900009999155,
+        "node.compare": 0.0000999900009999155,
+        "node.ssim": 0.0000999900009999155,
+        "wasm.compareMany": 0.0000999900009999155,
+        "wasm.compare": 0.0000999900009999155,
+        "wasm.ssim": 0.0000999900009999155,
+        "rust": 0.0000999900009999155
+      }
+    },
+    {
+      "id": "flat",
+      "width": 407,
+      "height": 512,
+      "factor": 2,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 639,
+      "height": 649,
+      "factor": 2,
+      "candidate": "random",
+      "expected": 0.05385216944572631,
+      "scores": {
+        "node.compareMany": 0.05385216944572631,
+        "node.compare": 0.05385216944572631,
+        "node.ssim": 0.05385216944572631,
+        "wasm.compareMany": 0.05385216944572631,
+        "wasm.compare": 0.05385216944572631,
+        "wasm.ssim": 0.05385216944572631,
+        "rust": 0.05385216944572631
+      }
+    },
+    {
+      "id": "noise",
+      "width": 639,
+      "height": 649,
+      "factor": 2,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 639,
+      "height": 649,
+      "factor": 2,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 639,
+      "height": 649,
+      "factor": 2,
+      "candidate": "identity",
+      "expected": 0.05385216944572631,
+      "scores": {
+        "node.compareMany": 0.05385216944572631,
+        "node.compare": 0.05385216944572631,
+        "node.ssim": 0.05385216944572631,
+        "wasm.compareMany": 0.05385216944572631,
+        "wasm.compare": 0.05385216944572631,
+        "wasm.ssim": 0.05385216944572631,
+        "rust": 0.05385216944572631
+      }
+    },
+    {
+      "id": "flat",
+      "width": 639,
+      "height": 649,
+      "factor": 2,
+      "candidate": "black",
+      "expected": 0.00009999000099975561,
+      "scores": {
+        "node.compareMany": 0.00009999000099975561,
+        "node.compare": 0.00009999000099975561,
+        "node.ssim": 0.00009999000099975561,
+        "wasm.compareMany": 0.00009999000099975561,
+        "wasm.compare": 0.00009999000099975561,
+        "wasm.ssim": 0.00009999000099975561,
+        "rust": 0.00009999000099975561
+      }
+    },
+    {
+      "id": "flat",
+      "width": 639,
+      "height": 649,
+      "factor": 2,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 640,
+      "height": 705,
+      "factor": 3,
+      "candidate": "random",
+      "expected": 0.09832335183552503,
+      "scores": {
+        "node.compareMany": 0.09832335183552503,
+        "node.compare": 0.09832335183552503,
+        "node.ssim": 0.09832335183552503,
+        "wasm.compareMany": 0.09832335183552503,
+        "wasm.compare": 0.09832335183552503,
+        "wasm.ssim": 0.09832335183552503,
+        "rust": 0.09832335183552503
+      }
+    },
+    {
+      "id": "noise",
+      "width": 640,
+      "height": 705,
+      "factor": 3,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 640,
+      "height": 705,
+      "factor": 3,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 640,
+      "height": 705,
+      "factor": 3,
+      "candidate": "identity",
+      "expected": 0.09832335183552503,
+      "scores": {
+        "node.compareMany": 0.09832335183552503,
+        "node.compare": 0.09832335183552503,
+        "node.ssim": 0.09832335183552503,
+        "wasm.compareMany": 0.09832335183552503,
+        "wasm.compare": 0.09832335183552503,
+        "wasm.ssim": 0.09832335183552503,
+        "rust": 0.09832335183552503
+      }
+    },
+    {
+      "id": "flat",
+      "width": 640,
+      "height": 705,
+      "factor": 3,
+      "candidate": "black",
+      "expected": 0.00009999000099991545,
+      "scores": {
+        "node.compareMany": 0.00009999000099991545,
+        "node.compare": 0.00009999000099991545,
+        "node.ssim": 0.00009999000099991545,
+        "wasm.compareMany": 0.00009999000099991545,
+        "wasm.compare": 0.00009999000099991545,
+        "wasm.ssim": 0.00009999000099991545,
+        "rust": 0.00009999000099991545
+      }
+    },
+    {
+      "id": "flat",
+      "width": 640,
+      "height": 705,
+      "factor": 3,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 866,
+      "height": 783,
+      "factor": 3,
+      "candidate": "random",
+      "expected": 0.10102965353499166,
+      "scores": {
+        "node.compareMany": 0.10102965353499166,
+        "node.compare": 0.10102965353499166,
+        "node.ssim": 0.10102965353499166,
+        "wasm.compareMany": 0.10102965353499166,
+        "wasm.compare": 0.10102965353499166,
+        "wasm.ssim": 0.10102965353499166,
+        "rust": 0.10102965353499166
+      }
+    },
+    {
+      "id": "noise",
+      "width": 866,
+      "height": 783,
+      "factor": 3,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 866,
+      "height": 783,
+      "factor": 3,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 866,
+      "height": 783,
+      "factor": 3,
+      "candidate": "identity",
+      "expected": 0.10102965353499166,
+      "scores": {
+        "node.compareMany": 0.10102965353499166,
+        "node.compare": 0.10102965353499166,
+        "node.ssim": 0.10102965353499166,
+        "wasm.compareMany": 0.10102965353499166,
+        "wasm.compare": 0.10102965353499166,
+        "wasm.ssim": 0.10102965353499166,
+        "rust": 0.10102965353499166
+      }
+    },
+    {
+      "id": "flat",
+      "width": 866,
+      "height": 783,
+      "factor": 3,
+      "candidate": "black",
+      "expected": 0.00009999000099991586,
+      "scores": {
+        "node.compareMany": 0.00009999000099991586,
+        "node.compare": 0.00009999000099991586,
+        "node.ssim": 0.00009999000099991586,
+        "wasm.compareMany": 0.00009999000099991586,
+        "wasm.compare": 0.00009999000099991586,
+        "wasm.ssim": 0.00009999000099991586,
+        "rust": 0.00009999000099991586
+      }
+    },
+    {
+      "id": "flat",
+      "width": 866,
+      "height": 783,
+      "factor": 3,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 895,
+      "height": 901,
+      "factor": 3,
+      "candidate": "random",
+      "expected": 0.10793222938144631,
+      "scores": {
+        "node.compareMany": 0.10793222938144631,
+        "node.compare": 0.10793222938144631,
+        "node.ssim": 0.10793222938144631,
+        "wasm.compareMany": 0.10793222938144631,
+        "wasm.compare": 0.10793222938144631,
+        "wasm.ssim": 0.10793222938144631,
+        "rust": 0.10793222938144631
+      }
+    },
+    {
+      "id": "noise",
+      "width": 895,
+      "height": 901,
+      "factor": 3,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 895,
+      "height": 901,
+      "factor": 3,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 895,
+      "height": 901,
+      "factor": 3,
+      "candidate": "identity",
+      "expected": 0.10793222938144631,
+      "scores": {
+        "node.compareMany": 0.10793222938144631,
+        "node.compare": 0.10793222938144631,
+        "node.ssim": 0.10793222938144631,
+        "wasm.compareMany": 0.10793222938144631,
+        "wasm.compare": 0.10793222938144631,
+        "wasm.ssim": 0.10793222938144631,
+        "rust": 0.10793222938144631
+      }
+    },
+    {
+      "id": "flat",
+      "width": 895,
+      "height": 901,
+      "factor": 3,
+      "candidate": "black",
+      "expected": 0.00009999000099987277,
+      "scores": {
+        "node.compareMany": 0.00009999000099987277,
+        "node.compare": 0.00009999000099987277,
+        "node.ssim": 0.00009999000099987277,
+        "wasm.compareMany": 0.00009999000099987277,
+        "wasm.compare": 0.00009999000099987277,
+        "wasm.ssim": 0.00009999000099987277,
+        "rust": 0.00009999000099987277
+      }
+    },
+    {
+      "id": "flat",
+      "width": 895,
+      "height": 901,
+      "factor": 3,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 897,
+      "height": 896,
+      "factor": 4,
+      "candidate": "random",
+      "expected": 0.1731165715163137,
+      "scores": {
+        "node.compareMany": 0.1731165715163137,
+        "node.compare": 0.1731165715163137,
+        "node.ssim": 0.1731165715163137,
+        "wasm.compareMany": 0.1731165715163137,
+        "wasm.compare": 0.1731165715163137,
+        "wasm.ssim": 0.1731165715163137,
+        "rust": 0.1731165715163137
+      }
+    },
+    {
+      "id": "noise",
+      "width": 897,
+      "height": 896,
+      "factor": 4,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 897,
+      "height": 896,
+      "factor": 4,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 897,
+      "height": 896,
+      "factor": 4,
+      "candidate": "identity",
+      "expected": 0.1731165715163137,
+      "scores": {
+        "node.compareMany": 0.1731165715163137,
+        "node.compare": 0.1731165715163137,
+        "node.ssim": 0.1731165715163137,
+        "wasm.compareMany": 0.1731165715163137,
+        "wasm.compare": 0.1731165715163137,
+        "wasm.ssim": 0.1731165715163137,
+        "rust": 0.1731165715163137
+      }
+    },
+    {
+      "id": "flat",
+      "width": 897,
+      "height": 896,
+      "factor": 4,
+      "candidate": "black",
+      "expected": 0.00009999000099991547,
+      "scores": {
+        "node.compareMany": 0.00009999000099991547,
+        "node.compare": 0.00009999000099991547,
+        "node.ssim": 0.00009999000099991547,
+        "wasm.compareMany": 0.00009999000099991547,
+        "wasm.compare": 0.00009999000099991547,
+        "wasm.ssim": 0.00009999000099991547,
+        "rust": 0.00009999000099991547
+      }
+    },
+    {
+      "id": "flat",
+      "width": 897,
+      "height": 896,
+      "factor": 4,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1107,
+      "height": 925,
+      "factor": 4,
+      "candidate": "random",
+      "expected": 0.1726519359320917,
+      "scores": {
+        "node.compareMany": 0.1726519359320917,
+        "node.compare": 0.1726519359320917,
+        "node.ssim": 0.1726519359320917,
+        "wasm.compareMany": 0.1726519359320917,
+        "wasm.compare": 0.1726519359320917,
+        "wasm.ssim": 0.1726519359320917,
+        "rust": 0.1726519359320917
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1107,
+      "height": 925,
+      "factor": 4,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1107,
+      "height": 925,
+      "factor": 4,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 1107,
+      "height": 925,
+      "factor": 4,
+      "candidate": "identity",
+      "expected": 0.1726519359320917,
+      "scores": {
+        "node.compareMany": 0.1726519359320917,
+        "node.compare": 0.1726519359320917,
+        "node.ssim": 0.1726519359320917,
+        "wasm.compareMany": 0.1726519359320917,
+        "wasm.compare": 0.1726519359320917,
+        "wasm.ssim": 0.1726519359320917,
+        "rust": 0.1726519359320917
+      }
+    },
+    {
+      "id": "flat",
+      "width": 1107,
+      "height": 925,
+      "factor": 4,
+      "candidate": "black",
+      "expected": 0.00009999000099991572,
+      "scores": {
+        "node.compareMany": 0.00009999000099991572,
+        "node.compare": 0.00009999000099991572,
+        "node.ssim": 0.00009999000099991572,
+        "wasm.compareMany": 0.00009999000099991572,
+        "wasm.compare": 0.00009999000099991572,
+        "wasm.ssim": 0.00009999000099991572,
+        "rust": 0.00009999000099991572
+      }
+    },
+    {
+      "id": "flat",
+      "width": 1107,
+      "height": 925,
+      "factor": 4,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1151,
+      "height": 1157,
+      "factor": 4,
+      "candidate": "random",
+      "expected": 0.17230993396513475,
+      "scores": {
+        "node.compareMany": 0.17230993396513475,
+        "node.compare": 0.17230993396513475,
+        "node.ssim": 0.17230993396513475,
+        "wasm.compareMany": 0.17230993396513475,
+        "wasm.compare": 0.17230993396513475,
+        "wasm.ssim": 0.17230993396513475,
+        "rust": 0.17230993396513475
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1151,
+      "height": 1157,
+      "factor": 4,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1151,
+      "height": 1157,
+      "factor": 4,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 1151,
+      "height": 1157,
+      "factor": 4,
+      "candidate": "identity",
+      "expected": 0.17230993396513475,
+      "scores": {
+        "node.compareMany": 0.17230993396513475,
+        "node.compare": 0.17230993396513475,
+        "node.ssim": 0.17230993396513475,
+        "wasm.compareMany": 0.17230993396513475,
+        "wasm.compare": 0.17230993396513475,
+        "wasm.ssim": 0.17230993396513475,
+        "rust": 0.17230993396513475
+      }
+    },
+    {
+      "id": "flat",
+      "width": 1151,
+      "height": 1157,
+      "factor": 4,
+      "candidate": "black",
+      "expected": 0.00009999000099991593,
+      "scores": {
+        "node.compareMany": 0.00009999000099991593,
+        "node.compare": 0.00009999000099991593,
+        "node.ssim": 0.00009999000099991593,
+        "wasm.compareMany": 0.00009999000099991593,
+        "wasm.compare": 0.00009999000099991593,
+        "wasm.ssim": 0.00009999000099991593,
+        "rust": 0.00009999000099991593
+      }
+    },
+    {
+      "id": "flat",
+      "width": 1151,
+      "height": 1157,
+      "factor": 4,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1152,
+      "height": 1167,
+      "factor": 5,
+      "candidate": "random",
+      "expected": 0.241575236446077,
+      "scores": {
+        "node.compareMany": 0.241575236446077,
+        "node.compare": 0.241575236446077,
+        "node.ssim": 0.241575236446077,
+        "wasm.compareMany": 0.241575236446077,
+        "wasm.compare": 0.241575236446077,
+        "wasm.ssim": 0.241575236446077,
+        "rust": 0.241575236446077
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1152,
+      "height": 1167,
+      "factor": 5,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1152,
+      "height": 1167,
+      "factor": 5,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 1152,
+      "height": 1167,
+      "factor": 5,
+      "candidate": "identity",
+      "expected": 0.241575236446077,
+      "scores": {
+        "node.compareMany": 0.241575236446077,
+        "node.compare": 0.241575236446077,
+        "node.ssim": 0.241575236446077,
+        "wasm.compareMany": 0.241575236446077,
+        "wasm.compare": 0.241575236446077,
+        "wasm.ssim": 0.241575236446077,
+        "rust": 0.241575236446077
+      }
+    },
+    {
+      "id": "flat",
+      "width": 1152,
+      "height": 1167,
+      "factor": 5,
+      "candidate": "black",
+      "expected": 0.00009999000099991555,
+      "scores": {
+        "node.compareMany": 0.00009999000099991555,
+        "node.compare": 0.00009999000099991555,
+        "node.ssim": 0.00009999000099991555,
+        "wasm.compareMany": 0.00009999000099991555,
+        "wasm.compare": 0.00009999000099991555,
+        "wasm.ssim": 0.00009999000099991555,
+        "rust": 0.00009999000099991555
+      }
+    },
+    {
+      "id": "flat",
+      "width": 1152,
+      "height": 1167,
+      "factor": 5,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1205,
+      "height": 1277,
+      "factor": 5,
+      "candidate": "random",
+      "expected": 0.24466880216938572,
+      "scores": {
+        "node.compareMany": 0.24466880216938572,
+        "node.compare": 0.24466880216938572,
+        "node.ssim": 0.24466880216938572,
+        "wasm.compareMany": 0.24466880216938572,
+        "wasm.compare": 0.24466880216938572,
+        "wasm.ssim": 0.24466880216938572,
+        "rust": 0.24466880216938572
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1205,
+      "height": 1277,
+      "factor": 5,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1205,
+      "height": 1277,
+      "factor": 5,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 1205,
+      "height": 1277,
+      "factor": 5,
+      "candidate": "identity",
+      "expected": 0.24466880216938572,
+      "scores": {
+        "node.compareMany": 0.24466880216938572,
+        "node.compare": 0.24466880216938572,
+        "node.ssim": 0.24466880216938572,
+        "wasm.compareMany": 0.24466880216938572,
+        "wasm.compare": 0.24466880216938572,
+        "wasm.ssim": 0.24466880216938572,
+        "rust": 0.24466880216938572
+      }
+    },
+    {
+      "id": "flat",
+      "width": 1205,
+      "height": 1277,
+      "factor": 5,
+      "candidate": "black",
+      "expected": 0.00009999000099991568,
+      "scores": {
+        "node.compareMany": 0.00009999000099991568,
+        "node.compare": 0.00009999000099991568,
+        "node.ssim": 0.00009999000099991568,
+        "wasm.compareMany": 0.00009999000099991568,
+        "wasm.compare": 0.00009999000099991568,
+        "wasm.ssim": 0.00009999000099991568,
+        "rust": 0.00009999000099991568
+      }
+    },
+    {
+      "id": "flat",
+      "width": 1205,
+      "height": 1277,
+      "factor": 5,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1411,
+      "height": 1409,
+      "factor": 6,
+      "candidate": "random",
+      "expected": 0.31296999545256904,
+      "scores": {
+        "node.compareMany": 0.31296999545256904,
+        "node.compare": 0.31296999545256904,
+        "node.ssim": 0.31296999545256904,
+        "wasm.compareMany": 0.31296999545256904,
+        "wasm.compare": 0.31296999545256904,
+        "wasm.ssim": 0.31296999545256904,
+        "rust": 0.31296999545256904
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1411,
+      "height": 1409,
+      "factor": 6,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1411,
+      "height": 1409,
+      "factor": 6,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 1411,
+      "height": 1409,
+      "factor": 6,
+      "candidate": "identity",
+      "expected": 0.31296999545256904,
+      "scores": {
+        "node.compareMany": 0.31296999545256904,
+        "node.compare": 0.31296999545256904,
+        "node.ssim": 0.31296999545256904,
+        "wasm.compareMany": 0.31296999545256904,
+        "wasm.compare": 0.31296999545256904,
+        "wasm.ssim": 0.31296999545256904,
+        "rust": 0.31296999545256904
+      }
+    },
+    {
+      "id": "flat",
+      "width": 1411,
+      "height": 1409,
+      "factor": 6,
+      "candidate": "black",
+      "expected": 0.00009999000099991557,
+      "scores": {
+        "node.compareMany": 0.00009999000099991557,
+        "node.compare": 0.00009999000099991557,
+        "node.ssim": 0.00009999000099991557,
+        "wasm.compareMany": 0.00009999000099991557,
+        "wasm.compare": 0.00009999000099991557,
+        "wasm.ssim": 0.00009999000099991557,
+        "rust": 0.00009999000099991557
+      }
+    },
+    {
+      "id": "flat",
+      "width": 1411,
+      "height": 1409,
+      "factor": 6,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "inverted",
+      "width": 11,
+      "height": 11,
+      "factor": 1,
+      "candidate": "negative",
+      "expected": -0.9964064683569569,
+      "scores": {
+        "node.compareMany": -0.9964064683569569,
+        "node.compare": -0.9964064683569569,
+        "node.ssim": -0.9964064683569569,
+        "wasm.compareMany": -0.9964064683569569,
+        "wasm.compare": -0.9964064683569569,
+        "wasm.ssim": -0.9964064683569569,
+        "rust": -0.9964064683569569
+      }
+    },
+    {
+      "id": "low-variance",
+      "width": 11,
+      "height": 11,
+      "factor": 1,
+      "candidate": "white",
+      "expected": 0.9988776385756004,
+      "scores": {
+        "node.compareMany": 0.9988776385756004,
+        "node.compare": 0.9988776385756004,
+        "node.ssim": 0.9988776385756004,
+        "wasm.compareMany": 0.9988776385756004,
+        "wasm.compare": 0.9988776385756004,
+        "wasm.ssim": 0.9988776385756004,
+        "rust": 0.9988776385756004
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.png",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.95.jpeg",
+      "expected": 0.9991028264407504,
+      "scores": {
+        "node.compareMany": 0.9991028264407504,
+        "node.compare": 0.9991028264407504,
+        "node.ssim": 0.9991028264407504,
+        "wasm.compareMany": 0.9991028264407504,
+        "wasm.compare": 0.9991028264407504,
+        "wasm.ssim": 0.9991028264407504,
+        "rust": 0.9991028264407504
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.85.jpeg",
+      "expected": 0.9968949905374929,
+      "scores": {
+        "node.compareMany": 0.9968949905374929,
+        "node.compare": 0.9968949905374929,
+        "node.ssim": 0.9968949905374929,
+        "wasm.compareMany": 0.9968949905374929,
+        "wasm.compare": 0.9968949905374929,
+        "wasm.ssim": 0.9968949905374929,
+        "rust": 0.9968949905374929
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.75.jpeg",
+      "expected": 0.9946949791939373,
+      "scores": {
+        "node.compareMany": 0.9946949791939373,
+        "node.compare": 0.9946949791939373,
+        "node.ssim": 0.9946949791939373,
+        "wasm.compareMany": 0.9946949791939373,
+        "wasm.compare": 0.9946949791939373,
+        "wasm.ssim": 0.9946949791939373,
+        "rust": 0.9946949791939373
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.65.jpeg",
+      "expected": 0.992822754358312,
+      "scores": {
+        "node.compareMany": 0.992822754358312,
+        "node.compare": 0.992822754358312,
+        "node.ssim": 0.992822754358312,
+        "wasm.compareMany": 0.992822754358312,
+        "wasm.compare": 0.992822754358312,
+        "wasm.ssim": 0.992822754358312,
+        "rust": 0.992822754358312
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.50.jpeg",
+      "expected": 0.9895200658282688,
+      "scores": {
+        "node.compareMany": 0.9895200658282688,
+        "node.compare": 0.9895200658282688,
+        "node.ssim": 0.9895200658282688,
+        "wasm.compareMany": 0.9895200658282688,
+        "wasm.compare": 0.9895200658282688,
+        "wasm.ssim": 0.9895200658282688,
+        "rust": 0.9895200658282688
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.35.jpeg",
+      "expected": 0.9819453796051314,
+      "scores": {
+        "node.compareMany": 0.9819453796051314,
+        "node.compare": 0.9819453796051314,
+        "node.ssim": 0.9819453796051314,
+        "wasm.compareMany": 0.9819453796051314,
+        "wasm.compare": 0.9819453796051314,
+        "wasm.ssim": 0.9819453796051314,
+        "rust": 0.9819453796051314
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.25.jpeg",
+      "expected": 0.9767129572012193,
+      "scores": {
+        "node.compareMany": 0.9767129572012193,
+        "node.compare": 0.9767129572012193,
+        "node.ssim": 0.9767129572012193,
+        "wasm.compareMany": 0.9767129572012193,
+        "wasm.compare": 0.9767129572012193,
+        "wasm.ssim": 0.9767129572012193,
+        "rust": 0.9767129572012193
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.15.jpeg",
+      "expected": 0.9268714298021788,
+      "scores": {
+        "node.compareMany": 0.9268714298021788,
+        "node.compare": 0.9268714298021788,
+        "node.ssim": 0.9268714298021788,
+        "wasm.compareMany": 0.9268714298021788,
+        "wasm.compare": 0.9268714298021788,
+        "wasm.ssim": 0.9268714298021788,
+        "rust": 0.9268714298021788
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.95.webp",
+      "expected": 0.998073489188425,
+      "scores": {
+        "node.compareMany": 0.998073489188425,
+        "node.compare": 0.998073489188425,
+        "node.ssim": 0.998073489188425,
+        "wasm.compareMany": 0.998073489188425,
+        "wasm.compare": 0.998073489188425,
+        "wasm.ssim": 0.998073489188425,
+        "rust": 0.998073489188425
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.85.webp",
+      "expected": 0.9939453706481509,
+      "scores": {
+        "node.compareMany": 0.9939453706481509,
+        "node.compare": 0.9939453706481509,
+        "node.ssim": 0.9939453706481509,
+        "wasm.compareMany": 0.9939453706481509,
+        "wasm.compare": 0.9939453706481509,
+        "wasm.ssim": 0.9939453706481509,
+        "rust": 0.9939453706481509
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.75.webp",
+      "expected": 0.9892427823039878,
+      "scores": {
+        "node.compareMany": 0.9892427823039878,
+        "node.compare": 0.9892427823039878,
+        "node.ssim": 0.9892427823039878,
+        "wasm.compareMany": 0.9892427823039878,
+        "wasm.compare": 0.9892427823039878,
+        "wasm.ssim": 0.9892427823039878,
+        "rust": 0.9892427823039878
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.65.webp",
+      "expected": 0.9872632882921667,
+      "scores": {
+        "node.compareMany": 0.9872632882921667,
+        "node.compare": 0.9872632882921667,
+        "node.ssim": 0.9872632882921667,
+        "wasm.compareMany": 0.9872632882921667,
+        "wasm.compare": 0.9872632882921667,
+        "wasm.ssim": 0.9872632882921667,
+        "rust": 0.9872632882921667
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.50.webp",
+      "expected": 0.9835665369428093,
+      "scores": {
+        "node.compareMany": 0.9835665369428093,
+        "node.compare": 0.9835665369428093,
+        "node.ssim": 0.9835665369428093,
+        "wasm.compareMany": 0.9835665369428093,
+        "wasm.compare": 0.9835665369428093,
+        "wasm.ssim": 0.9835665369428093,
+        "rust": 0.9835665369428093
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.35.webp",
+      "expected": 0.9776501311139226,
+      "scores": {
+        "node.compareMany": 0.9776501311139226,
+        "node.compare": 0.9776501311139226,
+        "node.ssim": 0.9776501311139226,
+        "wasm.compareMany": 0.9776501311139226,
+        "wasm.compare": 0.9776501311139226,
+        "wasm.ssim": 0.9776501311139226,
+        "rust": 0.9776501311139226
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.25.webp",
+      "expected": 0.9711979583720056,
+      "scores": {
+        "node.compareMany": 0.9711979583720056,
+        "node.compare": 0.9711979583720056,
+        "node.ssim": 0.9711979583720056,
+        "wasm.compareMany": 0.9711979583720056,
+        "wasm.compare": 0.9711979583720056,
+        "wasm.ssim": 0.9711979583720056,
+        "rust": 0.9711979583720056
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.15.webp",
+      "expected": 0.9607407479578228,
+      "scores": {
+        "node.compareMany": 0.9607407479578228,
+        "node.compare": 0.9607407479578228,
+        "node.ssim": 0.9607407479578228,
+        "wasm.compareMany": 0.9607407479578228,
+        "wasm.compare": 0.9607407479578228,
+        "wasm.ssim": 0.9607407479578228,
+        "rust": 0.9607407479578228
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.png",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.95.jpeg",
+      "expected": 0.9998120877442713,
+      "scores": {
+        "node.compareMany": 0.9998120877442713,
+        "node.compare": 0.9998120877442713,
+        "node.ssim": 0.9998120877442713,
+        "wasm.compareMany": 0.9998120877442713,
+        "wasm.compare": 0.9998120877442713,
+        "wasm.ssim": 0.9998120877442713,
+        "rust": 0.9998120877442713
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.85.jpeg",
+      "expected": 0.9993775851479428,
+      "scores": {
+        "node.compareMany": 0.9993775851479428,
+        "node.compare": 0.9993775851479428,
+        "node.ssim": 0.9993775851479428,
+        "wasm.compareMany": 0.9993775851479428,
+        "wasm.compare": 0.9993775851479428,
+        "wasm.ssim": 0.9993775851479428,
+        "rust": 0.9993775851479428
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.75.jpeg",
+      "expected": 0.9990113305081365,
+      "scores": {
+        "node.compareMany": 0.9990113305081365,
+        "node.compare": 0.9990113305081365,
+        "node.ssim": 0.9990113305081365,
+        "wasm.compareMany": 0.9990113305081365,
+        "wasm.compare": 0.9990113305081365,
+        "wasm.ssim": 0.9990113305081365,
+        "rust": 0.9990113305081365
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.65.jpeg",
+      "expected": 0.9982828539735498,
+      "scores": {
+        "node.compareMany": 0.9982828539735498,
+        "node.compare": 0.9982828539735498,
+        "node.ssim": 0.9982828539735498,
+        "wasm.compareMany": 0.9982828539735498,
+        "wasm.compare": 0.9982828539735498,
+        "wasm.ssim": 0.9982828539735498,
+        "rust": 0.9982828539735498
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.50.jpeg",
+      "expected": 0.9969900535922058,
+      "scores": {
+        "node.compareMany": 0.9969900535922058,
+        "node.compare": 0.9969900535922058,
+        "node.ssim": 0.9969900535922058,
+        "wasm.compareMany": 0.9969900535922058,
+        "wasm.compare": 0.9969900535922058,
+        "wasm.ssim": 0.9969900535922058,
+        "rust": 0.9969900535922058
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.35.jpeg",
+      "expected": 0.995294529168553,
+      "scores": {
+        "node.compareMany": 0.995294529168553,
+        "node.compare": 0.995294529168553,
+        "node.ssim": 0.995294529168553,
+        "wasm.compareMany": 0.995294529168553,
+        "wasm.compare": 0.995294529168553,
+        "wasm.ssim": 0.995294529168553,
+        "rust": 0.995294529168553
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.25.jpeg",
+      "expected": 0.9936356307957416,
+      "scores": {
+        "node.compareMany": 0.9936356307957416,
+        "node.compare": 0.9936356307957416,
+        "node.ssim": 0.9936356307957416,
+        "wasm.compareMany": 0.9936356307957416,
+        "wasm.compare": 0.9936356307957416,
+        "wasm.ssim": 0.9936356307957416,
+        "rust": 0.9936356307957416
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.15.jpeg",
+      "expected": 0.9902673946263927,
+      "scores": {
+        "node.compareMany": 0.9902673946263927,
+        "node.compare": 0.9902673946263927,
+        "node.ssim": 0.9902673946263927,
+        "wasm.compareMany": 0.9902673946263927,
+        "wasm.compare": 0.9902673946263927,
+        "wasm.ssim": 0.9902673946263927,
+        "rust": 0.9902673946263927
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.95.webp",
+      "expected": 0.9994545667037473,
+      "scores": {
+        "node.compareMany": 0.9994545667037473,
+        "node.compare": 0.9994545667037473,
+        "node.ssim": 0.9994545667037473,
+        "wasm.compareMany": 0.9994545667037473,
+        "wasm.compare": 0.9994545667037473,
+        "wasm.ssim": 0.9994545667037473,
+        "rust": 0.9994545667037473
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.85.webp",
+      "expected": 0.9992743730103004,
+      "scores": {
+        "node.compareMany": 0.9992743730103004,
+        "node.compare": 0.9992743730103004,
+        "node.ssim": 0.9992743730103004,
+        "wasm.compareMany": 0.9992743730103004,
+        "wasm.compare": 0.9992743730103004,
+        "wasm.ssim": 0.9992743730103004,
+        "rust": 0.9992743730103004
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.75.webp",
+      "expected": 0.9988583954581155,
+      "scores": {
+        "node.compareMany": 0.9988583954581155,
+        "node.compare": 0.9988583954581155,
+        "node.ssim": 0.9988583954581155,
+        "wasm.compareMany": 0.9988583954581155,
+        "wasm.compare": 0.9988583954581155,
+        "wasm.ssim": 0.9988583954581155,
+        "rust": 0.9988583954581155
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.65.webp",
+      "expected": 0.9987709246079318,
+      "scores": {
+        "node.compareMany": 0.9987709246079318,
+        "node.compare": 0.9987709246079318,
+        "node.ssim": 0.9987709246079318,
+        "wasm.compareMany": 0.9987709246079318,
+        "wasm.compare": 0.9987709246079318,
+        "wasm.ssim": 0.9987709246079318,
+        "rust": 0.9987709246079318
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.50.webp",
+      "expected": 0.998510577337786,
+      "scores": {
+        "node.compareMany": 0.998510577337786,
+        "node.compare": 0.998510577337786,
+        "node.ssim": 0.998510577337786,
+        "wasm.compareMany": 0.998510577337786,
+        "wasm.compare": 0.998510577337786,
+        "wasm.ssim": 0.998510577337786,
+        "rust": 0.998510577337786
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.35.webp",
+      "expected": 0.9981856643463264,
+      "scores": {
+        "node.compareMany": 0.9981856643463264,
+        "node.compare": 0.9981856643463264,
+        "node.ssim": 0.9981856643463264,
+        "wasm.compareMany": 0.9981856643463264,
+        "wasm.compare": 0.9981856643463264,
+        "wasm.ssim": 0.9981856643463264,
+        "rust": 0.9981856643463264
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.25.webp",
+      "expected": 0.9970492664169159,
+      "scores": {
+        "node.compareMany": 0.9970492664169159,
+        "node.compare": 0.9970492664169159,
+        "node.ssim": 0.9970492664169159,
+        "wasm.compareMany": 0.9970492664169159,
+        "wasm.compare": 0.9970492664169159,
+        "wasm.ssim": 0.9970492664169159,
+        "rust": 0.9970492664169159
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.15.webp",
+      "expected": 0.995787742329923,
+      "scores": {
+        "node.compareMany": 0.995787742329923,
+        "node.compare": 0.995787742329923,
+        "node.ssim": 0.995787742329923,
+        "wasm.compareMany": 0.995787742329923,
+        "wasm.compare": 0.995787742329923,
+        "wasm.ssim": 0.995787742329923,
+        "rust": 0.995787742329923
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.png",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.95.jpeg",
+      "expected": 0.9947854392278106,
+      "scores": {
+        "node.compareMany": 0.9947854392278106,
+        "node.compare": 0.9947854392278106,
+        "node.ssim": 0.9947854392278106,
+        "wasm.compareMany": 0.9947854392278106,
+        "wasm.compare": 0.9947854392278106,
+        "wasm.ssim": 0.9947854392278106,
+        "rust": 0.9947854392278106
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.85.jpeg",
+      "expected": 0.994073861320839,
+      "scores": {
+        "node.compareMany": 0.994073861320839,
+        "node.compare": 0.994073861320839,
+        "node.ssim": 0.994073861320839,
+        "wasm.compareMany": 0.994073861320839,
+        "wasm.compare": 0.994073861320839,
+        "wasm.ssim": 0.994073861320839,
+        "rust": 0.994073861320839
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.75.jpeg",
+      "expected": 0.9933105645966592,
+      "scores": {
+        "node.compareMany": 0.9933105645966592,
+        "node.compare": 0.9933105645966592,
+        "node.ssim": 0.9933105645966592,
+        "wasm.compareMany": 0.9933105645966592,
+        "wasm.compare": 0.9933105645966592,
+        "wasm.ssim": 0.9933105645966592,
+        "rust": 0.9933105645966592
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.65.jpeg",
+      "expected": 0.9925228768896589,
+      "scores": {
+        "node.compareMany": 0.9925228768896589,
+        "node.compare": 0.9925228768896589,
+        "node.ssim": 0.9925228768896589,
+        "wasm.compareMany": 0.9925228768896589,
+        "wasm.compare": 0.9925228768896589,
+        "wasm.ssim": 0.9925228768896589,
+        "rust": 0.9925228768896589
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.50.jpeg",
+      "expected": 0.9909852467632351,
+      "scores": {
+        "node.compareMany": 0.9909852467632351,
+        "node.compare": 0.9909852467632351,
+        "node.ssim": 0.9909852467632351,
+        "wasm.compareMany": 0.9909852467632351,
+        "wasm.compare": 0.9909852467632351,
+        "wasm.ssim": 0.9909852467632351,
+        "rust": 0.9909852467632351
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.35.jpeg",
+      "expected": 0.9884784027329524,
+      "scores": {
+        "node.compareMany": 0.9884784027329524,
+        "node.compare": 0.9884784027329524,
+        "node.ssim": 0.9884784027329524,
+        "wasm.compareMany": 0.9884784027329524,
+        "wasm.compare": 0.9884784027329524,
+        "wasm.ssim": 0.9884784027329524,
+        "rust": 0.9884784027329524
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.25.jpeg",
+      "expected": 0.9822120794235517,
+      "scores": {
+        "node.compareMany": 0.9822120794235517,
+        "node.compare": 0.9822120794235517,
+        "node.ssim": 0.9822120794235517,
+        "wasm.compareMany": 0.9822120794235517,
+        "wasm.compare": 0.9822120794235517,
+        "wasm.ssim": 0.9822120794235517,
+        "rust": 0.9822120794235517
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.15.jpeg",
+      "expected": 0.9691078382588015,
+      "scores": {
+        "node.compareMany": 0.9691078382588015,
+        "node.compare": 0.9691078382588015,
+        "node.ssim": 0.9691078382588015,
+        "wasm.compareMany": 0.9691078382588015,
+        "wasm.compare": 0.9691078382588015,
+        "wasm.ssim": 0.9691078382588015,
+        "rust": 0.9691078382588015
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.95.webp",
+      "expected": 0.9947918476942207,
+      "scores": {
+        "node.compareMany": 0.9947918476942207,
+        "node.compare": 0.9947918476942207,
+        "node.ssim": 0.9947918476942207,
+        "wasm.compareMany": 0.9947918476942207,
+        "wasm.compare": 0.9947918476942207,
+        "wasm.ssim": 0.9947918476942207,
+        "rust": 0.9947918476942207
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.85.webp",
+      "expected": 0.9940918049192762,
+      "scores": {
+        "node.compareMany": 0.9940918049192762,
+        "node.compare": 0.9940918049192762,
+        "node.ssim": 0.9940918049192762,
+        "wasm.compareMany": 0.9940918049192762,
+        "wasm.compare": 0.9940918049192762,
+        "wasm.ssim": 0.9940918049192762,
+        "rust": 0.9940918049192762
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.75.webp",
+      "expected": 0.9930681494529401,
+      "scores": {
+        "node.compareMany": 0.9930681494529401,
+        "node.compare": 0.9930681494529401,
+        "node.ssim": 0.9930681494529401,
+        "wasm.compareMany": 0.9930681494529401,
+        "wasm.compare": 0.9930681494529401,
+        "wasm.ssim": 0.9930681494529401,
+        "rust": 0.9930681494529401
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.65.webp",
+      "expected": 0.9923937686219627,
+      "scores": {
+        "node.compareMany": 0.9923937686219627,
+        "node.compare": 0.9923937686219627,
+        "node.ssim": 0.9923937686219627,
+        "wasm.compareMany": 0.9923937686219627,
+        "wasm.compare": 0.9923937686219627,
+        "wasm.ssim": 0.9923937686219627,
+        "rust": 0.9923937686219627
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.50.webp",
+      "expected": 0.9915514941684872,
+      "scores": {
+        "node.compareMany": 0.9915514941684872,
+        "node.compare": 0.9915514941684872,
+        "node.ssim": 0.9915514941684872,
+        "wasm.compareMany": 0.9915514941684872,
+        "wasm.compare": 0.9915514941684872,
+        "wasm.ssim": 0.9915514941684872,
+        "rust": 0.9915514941684872
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.35.webp",
+      "expected": 0.9910485580873152,
+      "scores": {
+        "node.compareMany": 0.9910485580873152,
+        "node.compare": 0.9910485580873152,
+        "node.ssim": 0.9910485580873152,
+        "wasm.compareMany": 0.9910485580873152,
+        "wasm.compare": 0.9910485580873152,
+        "wasm.ssim": 0.9910485580873152,
+        "rust": 0.9910485580873152
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.25.webp",
+      "expected": 0.9887552901033745,
+      "scores": {
+        "node.compareMany": 0.9887552901033745,
+        "node.compare": 0.9887552901033745,
+        "node.ssim": 0.9887552901033745,
+        "wasm.compareMany": 0.9887552901033745,
+        "wasm.compare": 0.9887552901033745,
+        "wasm.ssim": 0.9887552901033745,
+        "rust": 0.9887552901033745
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.15.webp",
+      "expected": 0.9836166561728712,
+      "scores": {
+        "node.compareMany": 0.9836166561728712,
+        "node.compare": 0.9836166561728712,
+        "node.ssim": 0.9836166561728712,
+        "wasm.compareMany": 0.9836166561728712,
+        "wasm.compare": 0.9836166561728712,
+        "wasm.ssim": 0.9836166561728712,
+        "rust": 0.9836166561728712
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.png",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.95.jpeg",
+      "expected": 0.9999932555343425,
+      "scores": {
+        "node.compareMany": 0.9999932555343425,
+        "node.compare": 0.9999932555343425,
+        "node.ssim": 0.9999932555343425,
+        "wasm.compareMany": 0.9999932555343425,
+        "wasm.compare": 0.9999932555343425,
+        "wasm.ssim": 0.9999932555343425,
+        "rust": 0.9999932555343425
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.85.jpeg",
+      "expected": 0.9999782622013883,
+      "scores": {
+        "node.compareMany": 0.9999782622013883,
+        "node.compare": 0.9999782622013883,
+        "node.ssim": 0.9999782622013883,
+        "wasm.compareMany": 0.9999782622013883,
+        "wasm.compare": 0.9999782622013883,
+        "wasm.ssim": 0.9999782622013883,
+        "rust": 0.9999782622013883
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.75.jpeg",
+      "expected": 0.9999529336284857,
+      "scores": {
+        "node.compareMany": 0.9999529336284857,
+        "node.compare": 0.9999529336284857,
+        "node.ssim": 0.9999529336284857,
+        "wasm.compareMany": 0.9999529336284857,
+        "wasm.compare": 0.9999529336284857,
+        "wasm.ssim": 0.9999529336284857,
+        "rust": 0.9999529336284857
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.65.jpeg",
+      "expected": 0.999923478462238,
+      "scores": {
+        "node.compareMany": 0.999923478462238,
+        "node.compare": 0.999923478462238,
+        "node.ssim": 0.999923478462238,
+        "wasm.compareMany": 0.999923478462238,
+        "wasm.compare": 0.999923478462238,
+        "wasm.ssim": 0.999923478462238,
+        "rust": 0.999923478462238
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.50.jpeg",
+      "expected": 0.9998640484076575,
+      "scores": {
+        "node.compareMany": 0.9998640484076575,
+        "node.compare": 0.9998640484076575,
+        "node.ssim": 0.9998640484076575,
+        "wasm.compareMany": 0.9998640484076575,
+        "wasm.compare": 0.9998640484076575,
+        "wasm.ssim": 0.9998640484076575,
+        "rust": 0.9998640484076575
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.35.jpeg",
+      "expected": 0.9997445966489671,
+      "scores": {
+        "node.compareMany": 0.9997445966489671,
+        "node.compare": 0.9997445966489671,
+        "node.ssim": 0.9997445966489671,
+        "wasm.compareMany": 0.9997445966489671,
+        "wasm.compare": 0.9997445966489671,
+        "wasm.ssim": 0.9997445966489671,
+        "rust": 0.9997445966489671
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.25.jpeg",
+      "expected": 0.9995612673137588,
+      "scores": {
+        "node.compareMany": 0.9995612673137588,
+        "node.compare": 0.9995612673137588,
+        "node.ssim": 0.9995612673137588,
+        "wasm.compareMany": 0.9995612673137588,
+        "wasm.compare": 0.9995612673137588,
+        "wasm.ssim": 0.9995612673137588,
+        "rust": 0.9995612673137588
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.15.jpeg",
+      "expected": 0.9989101001735323,
+      "scores": {
+        "node.compareMany": 0.9989101001735323,
+        "node.compare": 0.9989101001735323,
+        "node.ssim": 0.9989101001735323,
+        "wasm.compareMany": 0.9989101001735323,
+        "wasm.compare": 0.9989101001735323,
+        "wasm.ssim": 0.9989101001735323,
+        "rust": 0.9989101001735323
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.95.webp",
+      "expected": 0.9999584037867979,
+      "scores": {
+        "node.compareMany": 0.9999584037867979,
+        "node.compare": 0.9999584037867979,
+        "node.ssim": 0.9999584037867979,
+        "wasm.compareMany": 0.9999584037867979,
+        "wasm.compare": 0.9999584037867979,
+        "wasm.ssim": 0.9999584037867979,
+        "rust": 0.9999584037867979
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.85.webp",
+      "expected": 0.9998984207889017,
+      "scores": {
+        "node.compareMany": 0.9998984207889017,
+        "node.compare": 0.9998984207889017,
+        "node.ssim": 0.9998984207889017,
+        "wasm.compareMany": 0.9998984207889017,
+        "wasm.compare": 0.9998984207889017,
+        "wasm.ssim": 0.9998984207889017,
+        "rust": 0.9998984207889017
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.75.webp",
+      "expected": 0.9997914926863817,
+      "scores": {
+        "node.compareMany": 0.9997914926863817,
+        "node.compare": 0.9997914926863817,
+        "node.ssim": 0.9997914926863817,
+        "wasm.compareMany": 0.9997914926863817,
+        "wasm.compare": 0.9997914926863817,
+        "wasm.ssim": 0.9997914926863817,
+        "rust": 0.9997914926863817
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.65.webp",
+      "expected": 0.9997353679243663,
+      "scores": {
+        "node.compareMany": 0.9997353679243663,
+        "node.compare": 0.9997353679243663,
+        "node.ssim": 0.9997353679243663,
+        "wasm.compareMany": 0.9997353679243663,
+        "wasm.compare": 0.9997353679243663,
+        "wasm.ssim": 0.9997353679243663,
+        "rust": 0.9997353679243663
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.50.webp",
+      "expected": 0.999619579186487,
+      "scores": {
+        "node.compareMany": 0.999619579186487,
+        "node.compare": 0.999619579186487,
+        "node.ssim": 0.999619579186487,
+        "wasm.compareMany": 0.999619579186487,
+        "wasm.compare": 0.999619579186487,
+        "wasm.ssim": 0.999619579186487,
+        "rust": 0.999619579186487
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.35.webp",
+      "expected": 0.999447625055271,
+      "scores": {
+        "node.compareMany": 0.999447625055271,
+        "node.compare": 0.999447625055271,
+        "node.ssim": 0.999447625055271,
+        "wasm.compareMany": 0.999447625055271,
+        "wasm.compare": 0.999447625055271,
+        "wasm.ssim": 0.999447625055271,
+        "rust": 0.999447625055271
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.25.webp",
+      "expected": 0.9992560725372279,
+      "scores": {
+        "node.compareMany": 0.9992560725372279,
+        "node.compare": 0.9992560725372279,
+        "node.ssim": 0.9992560725372279,
+        "wasm.compareMany": 0.9992560725372279,
+        "wasm.compare": 0.9992560725372279,
+        "wasm.ssim": 0.9992560725372279,
+        "rust": 0.9992560725372279
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.15.webp",
+      "expected": 0.9988699883671526,
+      "scores": {
+        "node.compareMany": 0.9988699883671526,
+        "node.compare": 0.9988699883671526,
+        "node.ssim": 0.9988699883671526,
+        "wasm.compareMany": 0.9988699883671526,
+        "wasm.compare": 0.9988699883671526,
+        "wasm.ssim": 0.9988699883671526,
+        "rust": 0.9988699883671526
+      }
+    },
+    {
+      "id": "LIVE/jp2k",
+      "width": 632,
+      "height": 505,
+      "factor": 2,
+      "candidate": "LIVE/jp2k/img2.bmp",
+      "expected": 0.9818908944959898,
+      "scores": {
+        "node.compareMany": 0.9818908944959898,
+        "node.compare": 0.9818908944959898,
+        "node.ssim": 0.9818908944959898,
+        "wasm.compareMany": 0.9818908944959898,
+        "wasm.compare": 0.9818908944959898,
+        "wasm.ssim": 0.9818908944959898,
+        "rust": 0.9818908944959898
+      },
+      "author": {
+        "corpus": "LIVE/jp2k",
+        "reference": "LIVE/refimgs/studentsculpture.bmp",
+        "file": "LIVE/jp2k/img2.bmp",
+        "score": 0.9818908944959818,
+        "opinion": 15.512954417537028,
+        "distorted": true,
+        "row": 2
+      }
+    },
+    {
+      "id": "LIVE/jp2k",
+      "width": 768,
+      "height": 512,
+      "factor": 2,
+      "candidate": "LIVE/jp2k/img114.bmp",
+      "expected": 0.9933749634870551,
+      "scores": {
+        "node.compareMany": 0.9933749634870551,
+        "node.compare": 0.9933749634870551,
+        "node.ssim": 0.9933749634870551,
+        "wasm.compareMany": 0.9933749634870551,
+        "wasm.compare": 0.9933749634870551,
+        "wasm.ssim": 0.9933749634870551,
+        "rust": 0.9933749634870551
+      },
+      "author": {
+        "corpus": "LIVE/jp2k",
+        "reference": "LIVE/refimgs/lighthouse2.bmp",
+        "file": "LIVE/jp2k/img114.bmp",
+        "score": 0.9933749634870535,
+        "opinion": 12.80273252847908,
+        "distorted": true,
+        "row": 114
+      }
+    },
+    {
+      "id": "LIVE/jp2k",
+      "width": 480,
+      "height": 720,
+      "factor": 2,
+      "candidate": "LIVE/jp2k/img227.bmp",
+      "expected": 0.7708082207589327,
+      "scores": {
+        "node.compareMany": 0.7708082207589327,
+        "node.compare": 0.7708082207589327,
+        "node.ssim": 0.7708082207589327,
+        "wasm.compareMany": 0.7708082207589327,
+        "wasm.compare": 0.7708082207589327,
+        "wasm.ssim": 0.7708082207589327,
+        "rust": 0.7708082207589327
+      },
+      "author": {
+        "corpus": "LIVE/jp2k",
+        "reference": "LIVE/refimgs/statue.bmp",
+        "file": "LIVE/jp2k/img227.bmp",
+        "score": 0.7708082207589301,
+        "opinion": 70.88031632329827,
+        "distorted": true,
+        "row": 227
+      }
+    },
+    {
+      "id": "LIVE/jpeg",
+      "width": 480,
+      "height": 720,
+      "factor": 2,
+      "candidate": "LIVE/jpeg/img1.bmp",
+      "expected": 0.8929173294892729,
+      "scores": {
+        "node.compareMany": 0.8929173294892729,
+        "node.compare": 0.8929173294892729,
+        "node.ssim": 0.8929173294892729,
+        "wasm.compareMany": 0.8929173294892729,
+        "wasm.compare": 0.8929173294892729,
+        "wasm.ssim": 0.8929173294892729,
+        "rust": 0.8929173294892729
+      },
+      "author": {
+        "corpus": "LIVE/jpeg",
+        "reference": "LIVE/refimgs/womanhat.bmp",
+        "file": "LIVE/jpeg/img1.bmp",
+        "score": 0.8929173294892722,
+        "opinion": 52.92435457391395,
+        "distorted": true,
+        "row": 228
+      }
+    },
+    {
+      "id": "LIVE/jpeg",
+      "width": 627,
+      "height": 482,
+      "factor": 2,
+      "candidate": "LIVE/jpeg/img117.bmp",
+      "expected": 0.9878216593798324,
+      "scores": {
+        "node.compareMany": 0.9878216593798324,
+        "node.compare": 0.9878216593798324,
+        "node.ssim": 0.9878216593798324,
+        "wasm.compareMany": 0.9878216593798324,
+        "wasm.compare": 0.9878216593798324,
+        "wasm.ssim": 0.9878216593798324,
+        "rust": 0.9878216593798324
+      },
+      "author": {
+        "corpus": "LIVE/jpeg",
+        "reference": "LIVE/refimgs/cemetry.bmp",
+        "file": "LIVE/jpeg/img117.bmp",
+        "score": 0.987821659379821,
+        "opinion": 24.492692678265385,
+        "distorted": true,
+        "row": 344
+      }
+    },
+    {
+      "id": "LIVE/jpeg",
+      "width": 768,
+      "height": 512,
+      "factor": 2,
+      "candidate": "LIVE/jpeg/img233.bmp",
+      "expected": 0.7338933406645344,
+      "scores": {
+        "node.compareMany": 0.7338933406645344,
+        "node.compare": 0.7338933406645344,
+        "node.ssim": 0.7338933406645344,
+        "wasm.compareMany": 0.7338933406645344,
+        "wasm.compare": 0.7338933406645344,
+        "wasm.ssim": 0.7338933406645344,
+        "rust": 0.7338933406645344
+      },
+      "author": {
+        "corpus": "LIVE/jpeg",
+        "reference": "LIVE/refimgs/parrots.bmp",
+        "file": "LIVE/jpeg/img233.bmp",
+        "score": 0.7338933406645414,
+        "opinion": 87.78082391853036,
+        "distorted": true,
+        "row": 460
+      }
+    },
+    {
+      "id": "LIVE/wn",
+      "width": 768,
+      "height": 512,
+      "factor": 2,
+      "candidate": "LIVE/wn/img1.bmp",
+      "expected": 0.9414842766631204,
+      "scores": {
+        "node.compareMany": 0.9414842766631204,
+        "node.compare": 0.9414842766631204,
+        "node.ssim": 0.9414842766631204,
+        "wasm.compareMany": 0.9414842766631204,
+        "wasm.compare": 0.9414842766631204,
+        "wasm.ssim": 0.9414842766631204,
+        "rust": 0.9414842766631204
+      },
+      "author": {
+        "corpus": "LIVE/wn",
+        "reference": "LIVE/refimgs/monarch.bmp",
+        "file": "LIVE/wn/img1.bmp",
+        "score": 0.9414842766631107,
+        "opinion": 29.04653971785669,
+        "distorted": true,
+        "row": 461
+      }
+    },
+    {
+      "id": "LIVE/wn",
+      "width": 634,
+      "height": 438,
+      "factor": 2,
+      "candidate": "LIVE/wn/img73.bmp",
+      "expected": 0.5781519710835823,
+      "scores": {
+        "node.compareMany": 0.5781519710835823,
+        "node.compare": 0.5781519710835823,
+        "node.ssim": 0.5781519710835823,
+        "wasm.compareMany": 0.5781519710835823,
+        "wasm.compare": 0.5781519710835823,
+        "wasm.ssim": 0.5781519710835823,
+        "rust": 0.5781519710835823
+      },
+      "author": {
+        "corpus": "LIVE/wn",
+        "reference": "LIVE/refimgs/manfishing.bmp",
+        "file": "LIVE/wn/img73.bmp",
+        "score": 0.5781519710835685,
+        "opinion": 69.02754430690878,
+        "distorted": true,
+        "row": 533
+      }
+    },
+    {
+      "id": "LIVE/wn",
+      "width": 480,
+      "height": 720,
+      "factor": 2,
+      "candidate": "LIVE/wn/img145.bmp",
+      "expected": 0.10719278819055995,
+      "scores": {
+        "node.compareMany": 0.10719278819055995,
+        "node.compare": 0.10719278819055995,
+        "node.ssim": 0.10719278819055995,
+        "wasm.compareMany": 0.10719278819055995,
+        "wasm.compare": 0.10719278819055995,
+        "wasm.ssim": 0.10719278819055995,
+        "rust": 0.10719278819055995
+      },
+      "author": {
+        "corpus": "LIVE/wn",
+        "reference": "LIVE/refimgs/statue.bmp",
+        "file": "LIVE/wn/img145.bmp",
+        "score": 0.10719278819055833,
+        "opinion": 98.27070283202306,
+        "distorted": true,
+        "row": 605
+      }
+    },
+    {
+      "id": "LIVE/gblur",
+      "width": 768,
+      "height": 512,
+      "factor": 2,
+      "candidate": "LIVE/gblur/img1.bmp",
+      "expected": 0.9559538039328098,
+      "scores": {
+        "node.compareMany": 0.9559538039328098,
+        "node.compare": 0.9559538039328098,
+        "node.ssim": 0.9559538039328098,
+        "wasm.compareMany": 0.9559538039328098,
+        "wasm.compare": 0.9559538039328098,
+        "wasm.ssim": 0.9559538039328098,
+        "rust": 0.9559538039328098
+      },
+      "author": {
+        "corpus": "LIVE/gblur",
+        "reference": "LIVE/refimgs/caps.bmp",
+        "file": "LIVE/gblur/img1.bmp",
+        "score": 0.9559538039328143,
+        "opinion": 42.127765361449555,
+        "distorted": true,
+        "row": 635
+      }
+    },
+    {
+      "id": "LIVE/gblur",
+      "width": 768,
+      "height": 512,
+      "factor": 2,
+      "candidate": "LIVE/gblur/img73.bmp",
+      "expected": 0.6488951045869978,
+      "scores": {
+        "node.compareMany": 0.6488951045869978,
+        "node.compare": 0.6488951045869978,
+        "node.ssim": 0.6488951045869978,
+        "wasm.compareMany": 0.6488951045869978,
+        "wasm.compare": 0.6488951045869978,
+        "wasm.ssim": 0.6488951045869978,
+        "rust": 0.6488951045869978
+      },
+      "author": {
+        "corpus": "LIVE/gblur",
+        "reference": "LIVE/refimgs/buildings.bmp",
+        "file": "LIVE/gblur/img73.bmp",
+        "score": 0.6488951045869932,
+        "opinion": 60.10697150963521,
+        "distorted": true,
+        "row": 707
+      }
+    },
+    {
+      "id": "LIVE/gblur",
+      "width": 480,
+      "height": 720,
+      "factor": 2,
+      "candidate": "LIVE/gblur/img145.bmp",
+      "expected": 0.9805308935412154,
+      "scores": {
+        "node.compareMany": 0.9805308935412154,
+        "node.compare": 0.9805308935412154,
+        "node.ssim": 0.9805308935412154,
+        "wasm.compareMany": 0.9805308935412154,
+        "wasm.compare": 0.9805308935412154,
+        "wasm.ssim": 0.9805308935412154,
+        "rust": 0.9805308935412154
+      },
+      "author": {
+        "corpus": "LIVE/gblur",
+        "reference": "LIVE/refimgs/woman.bmp",
+        "file": "LIVE/gblur/img145.bmp",
+        "score": 0.9805308935412248,
+        "opinion": 22.31027731867567,
+        "distorted": true,
+        "row": 779
+      }
+    },
+    {
+      "id": "LIVE/fastfading",
+      "width": 640,
+      "height": 512,
+      "factor": 2,
+      "candidate": "LIVE/fastfading/img1.bmp",
+      "expected": 0.6477097660212117,
+      "scores": {
+        "node.compareMany": 0.6477097660212117,
+        "node.compare": 0.6477097660212117,
+        "node.ssim": 0.6477097660212117,
+        "wasm.compareMany": 0.6477097660212117,
+        "wasm.compare": 0.6477097660212117,
+        "wasm.ssim": 0.6477097660212117,
+        "rust": 0.6477097660212117
+      },
+      "author": {
+        "corpus": "LIVE/fastfading",
+        "reference": "LIVE/refimgs/coinsinfountain.bmp",
+        "file": "LIVE/fastfading/img1.bmp",
+        "score": 0.6477097660212036,
+        "opinion": 75.69834484894027,
+        "distorted": true,
+        "row": 809
+      }
+    },
+    {
+      "id": "LIVE/fastfading",
+      "width": 768,
+      "height": 512,
+      "factor": 2,
+      "candidate": "LIVE/fastfading/img73.bmp",
+      "expected": 0.9512104251665076,
+      "scores": {
+        "node.compareMany": 0.9512104251665076,
+        "node.compare": 0.9512104251665076,
+        "node.ssim": 0.9512104251665076,
+        "wasm.compareMany": 0.9512104251665076,
+        "wasm.compare": 0.9512104251665076,
+        "wasm.ssim": 0.9512104251665076,
+        "rust": 0.9512104251665076
+      },
+      "author": {
+        "corpus": "LIVE/fastfading",
+        "reference": "LIVE/refimgs/house.bmp",
+        "file": "LIVE/fastfading/img73.bmp",
+        "score": 0.9512104251665099,
+        "opinion": 36.83680677608689,
+        "distorted": true,
+        "row": 881
+      }
+    },
+    {
+      "id": "LIVE/fastfading",
+      "width": 768,
+      "height": 512,
+      "factor": 2,
+      "candidate": "LIVE/fastfading/img145.bmp",
+      "expected": 0.9676330796362282,
+      "scores": {
+        "node.compareMany": 0.9676330796362282,
+        "node.compare": 0.9676330796362282,
+        "node.ssim": 0.9676330796362282,
+        "wasm.compareMany": 0.9676330796362282,
+        "wasm.compare": 0.9676330796362282,
+        "wasm.ssim": 0.9676330796362282,
+        "rust": 0.9676330796362282
+      },
+      "author": {
+        "corpus": "LIVE/fastfading",
+        "reference": "LIVE/refimgs/sailing4.bmp",
+        "file": "LIVE/fastfading/img145.bmp",
+        "score": 0.9676330796362403,
+        "opinion": 34.05021940048932,
+        "distorted": true,
+        "row": 953
+      }
+    },
+    {
+      "id": "IVC",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "IVC_SubQualityDB/color/avion_j2000_r1.bmp",
+      "expected": 0.9787277012387375,
+      "scores": {
+        "node.compareMany": 0.9787277012387375,
+        "node.compare": 0.9787277012387375,
+        "node.ssim": 0.9787277012387375,
+        "wasm.compareMany": 0.9787277012387375,
+        "wasm.compare": 0.9787277012387375,
+        "wasm.ssim": 0.9787277012387375,
+        "rust": 0.9787277012387375
+      },
+      "author": {
+        "corpus": "IVC",
+        "reference": "IVC_SubQualityDB/color/avion.bmp",
+        "file": "IVC_SubQualityDB/color/avion_j2000_r1.bmp",
+        "score": 0.9787277012387351,
+        "opinion": 4.6923,
+        "distorted": true,
+        "row": 1
+      }
+    },
+    {
+      "id": "IVC",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "IVC_SubQualityDB/color/mandr_jpeg_r3.bmp",
+      "expected": 0.8551239998231153,
+      "scores": {
+        "node.compareMany": 0.8551239998231153,
+        "node.compare": 0.8551239998231153,
+        "node.ssim": 0.8551239998231153,
+        "wasm.compareMany": 0.8551239998231153,
+        "wasm.compare": 0.8551239998231153,
+        "wasm.ssim": 0.8551239998231153,
+        "rust": 0.8551239998231153
+      },
+      "author": {
+        "corpus": "IVC",
+        "reference": "IVC_SubQualityDB/color/mandr.bmp",
+        "file": "IVC_SubQualityDB/color/mandr_jpeg_r3.bmp",
+        "score": 0.8551239998231044,
+        "opinion": 3,
+        "distorted": true,
+        "row": 93
+      }
+    },
+    {
+      "id": "IVC",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "IVC_SubQualityDB/color/pimen_lar_r5.bmp",
+      "expected": 0.9673248268414365,
+      "scores": {
+        "node.compareMany": 0.9673248268414365,
+        "node.compare": 0.9673248268414365,
+        "node.ssim": 0.9673248268414365,
+        "wasm.compareMany": 0.9673248268414365,
+        "wasm.compare": 0.9673248268414365,
+        "wasm.ssim": 0.9673248268414365,
+        "rust": 0.9673248268414365
+      },
+      "author": {
+        "corpus": "IVC",
+        "reference": "IVC_SubQualityDB/color/pimen.bmp",
+        "file": "IVC_SubQualityDB/color/pimen_lar_r5.bmp",
+        "score": 0.9673248268414238,
+        "opinion": 4.6538,
+        "distorted": true,
+        "row": 185
+      }
+    }
+  ],
+  "nativeSha256": "11eb2266952c949937810ab4f5207a413ad55b8a23bb43d05e1ea65b27223167",
+  "luminance": {
+    "rgbVectors": 16777216,
+    "mismatches": 0,
+    "nativeMismatches": 0,
+    "downsampledPixelsVerified": 930969
+  },
+  "authors": {
+    "sources": {
+      "waterloo": "https://ece.uwaterloo.ca/~z70wang/research/ssim/",
+      "samples": "https://raw.githubusercontent.com/obartra/ssim/cd8c8b5c1f6f8ea81d2d214aab217609eb62f0ba/spec/samples/",
+      "indexSha256": "e96b0e9a8df9eb32dcb76016e896c742e168bd3c9b45b79d229a5a18ba6f0b2a",
+      "matSha256": {
+        "LIVE_SSIM_results.mat": "44130e9c21738b12f9fafc59528710bd5bac4083594f7dadef6c5b25f74f0fe4",
+        "IVC_SSIM_results.mat": "2df622c225fdfc864b6be731c8a071aa96e60b09fb1e4f470f2f443d36c5423d"
+      }
+    },
+    "full": false,
+    "decoded": {
+      "LIVE/jp2k/img2.bmp": {
+        "width": 632,
+        "height": 505,
+        "sha256": "49842869fdd623fe5ad0512f691a55e943d9667e3f36a97c4c19254b087f66ea",
+        "rgbaSha256": "561b4865a377585aec10f74dd1d534243729b5eac9a3e9793ca0820bfd5939a7"
+      },
+      "LIVE/refimgs/studentsculpture.bmp": {
+        "width": 632,
+        "height": 505,
+        "sha256": "af0c90bcee06be5d2042de1f445cf4b828eb9db6eb0c70fb0af6528f332f8465",
+        "rgbaSha256": "75f511e3ec2f9aa754c2b488fa4d9fc2295b7cbf54248a62d54d8d0347792b97"
+      },
+      "LIVE/jp2k/img114.bmp": {
+        "width": 768,
+        "height": 512,
+        "sha256": "a37cedd2e08ce1ebf6a92ef63f082f90e5229bc1ff4f0db11f889b0b62568b61",
+        "rgbaSha256": "665e7b63aab00b008789990dfc2369604d89a68bf6203cda996f98749b81956c"
+      },
+      "LIVE/refimgs/lighthouse2.bmp": {
+        "width": 768,
+        "height": 512,
+        "sha256": "ee3f2408a34a66d32b17f7802f90ef76b17734f296a050e7e8bb59013d8dc1b0",
+        "rgbaSha256": "b197e66051e77d4b8a4842310f43a58d6bfad7d311ce5d87a57cafa5b5dd5544"
+      },
+      "LIVE/jp2k/img227.bmp": {
+        "width": 480,
+        "height": 720,
+        "sha256": "a599489e6e99c152f1c1ffdb4bc7bba3da5acf32ca7941e7299c192242672e35",
+        "rgbaSha256": "09c072964e3c148d11b19116e8511fae852bc026f4cc4ac8e5bd5c1fe45f7d67"
+      },
+      "LIVE/refimgs/statue.bmp": {
+        "width": 480,
+        "height": 720,
+        "sha256": "0f41d1a48abd4abd16261327c223f0dec82f67ac865a4c783d29f766cf316d6e",
+        "rgbaSha256": "7a69816cb28898a250e3c89c4bd77af6286f785bf4257a1b60cf43c545b720e0"
+      },
+      "LIVE/jpeg/img1.bmp": {
+        "width": 480,
+        "height": 720,
+        "sha256": "9d64e3b6bca7251944a9cab60e090569c4069f631478a259775e62e58fad1e9b",
+        "rgbaSha256": "056ebc63db66142d0de0e6cdd22207008cfa4a0c97c7eda3fef2151812675ba5"
+      },
+      "LIVE/refimgs/womanhat.bmp": {
+        "width": 480,
+        "height": 720,
+        "sha256": "dfe5fd4bb13ecad668399f87efb7c287526957181c7eab44877b02510a54f10f",
+        "rgbaSha256": "056f588379ea23c331b8a982b4c056e3026761a77bb9837c7af6cf1a73acbe58"
+      },
+      "LIVE/jpeg/img117.bmp": {
+        "width": 627,
+        "height": 482,
+        "sha256": "52061734a7db28d0e7c99556a3941eda4f7a182a3d42e7504007dbca15423247",
+        "rgbaSha256": "50b83956e37e5d7761b4f161ad57739ace0330e4dcc0081a9696c148636ab7ed"
+      },
+      "LIVE/refimgs/cemetry.bmp": {
+        "width": 627,
+        "height": 482,
+        "sha256": "1ad007fbd104dc2aeca51f90795b548c4e3b8c98b896ed34ed9838639f8389f2",
+        "rgbaSha256": "1a09566f53bda43e7ac3e042d7705f8662a0045dfce8aeb9d8b82147e7753e6b"
+      },
+      "LIVE/jpeg/img233.bmp": {
+        "width": 768,
+        "height": 512,
+        "sha256": "6e8aef409901d89551d07a415b7448319cce5ab1d6742c9c8b43ea748fa984f6",
+        "rgbaSha256": "1e31f73ff4be0b04b999c7e03864b6e2086dca326d2b25c51d1b8ed92e6c4699"
+      },
+      "LIVE/refimgs/parrots.bmp": {
+        "width": 768,
+        "height": 512,
+        "sha256": "cd937638172d30aeec3c1159ee4eef466c1aea04b92edf45325514ef3bf3cc8a",
+        "rgbaSha256": "bb1e3d2c1ebc4be43ec62acc708468c4490156eec9c85fae5ed59691854d8a62"
+      },
+      "LIVE/wn/img1.bmp": {
+        "width": 768,
+        "height": 512,
+        "sha256": "08bfc14abaee2dd86f8adef502ec0b8fe043ce2a558b45a1090a04ef21cf9cbe",
+        "rgbaSha256": "89b59e174cdc47df2e1fa8771b46e260b9f86aaf10e191a29136a73716a7d2f4"
+      },
+      "LIVE/refimgs/monarch.bmp": {
+        "width": 768,
+        "height": 512,
+        "sha256": "174ef56bab333846b511eb60d85be4edd6696271c59a3f80edcb143400827054",
+        "rgbaSha256": "d160605f5746477aa3599a6a47ddd3cc4c8c053bbc1c131f1010ab33643dcabe"
+      },
+      "LIVE/wn/img73.bmp": {
+        "width": 634,
+        "height": 438,
+        "sha256": "8837062b7bbfe4ac0f44fd73d9a8692e96338357c5bef47f24bc48ca0155c50e",
+        "rgbaSha256": "7f611362da9573834d237a18866ec1f4081d644895c4aebfca91fdb8886c8422"
+      },
+      "LIVE/refimgs/manfishing.bmp": {
+        "width": 634,
+        "height": 438,
+        "sha256": "f198fbbf7a5c480e890c6f4c5e7a3e647b5468e91d84dc6b8af11b0c9be95b59",
+        "rgbaSha256": "6639717b600919405016a380f7a7bdc449ed34991c360dc94a4e7a968bd6f2e6"
+      },
+      "LIVE/wn/img145.bmp": {
+        "width": 480,
+        "height": 720,
+        "sha256": "6d7b94948454b0c43a248531062aadb6ab0c2740e1e215a59af22256a222686f",
+        "rgbaSha256": "5791740ac8589065fc42c955a58e3652d5ad88e1061389b733d50b8699e31d84"
+      },
+      "LIVE/gblur/img1.bmp": {
+        "width": 768,
+        "height": 512,
+        "sha256": "bf86a4632e1925ddc7d5d8ca2afa21d3e274d7f0a465674513b1f2e147a93485",
+        "rgbaSha256": "2d119f057e1bc0e595f56588d84e85008e7df1eb519d07c04e16f93fca23e5f7"
+      },
+      "LIVE/refimgs/caps.bmp": {
+        "width": 768,
+        "height": 512,
+        "sha256": "88efb8921d006e1fabf59fd10ab6368cd45e7dd967b92ecb8f5b9a463ba6696c",
+        "rgbaSha256": "0b856ec81c5ca23a813215d806efad6f66250a512c5414cc922a15ca962799d3"
+      },
+      "LIVE/gblur/img73.bmp": {
+        "width": 768,
+        "height": 512,
+        "sha256": "6108e451e28b000cf4386cf2502365bae0ad95a7556b55041858c05ef26e6d3c",
+        "rgbaSha256": "8618bd2dffe1be999cf3ca042c24599518edbc319833daee6bb7bbf3e7b62bfc"
+      },
+      "LIVE/refimgs/buildings.bmp": {
+        "width": 768,
+        "height": 512,
+        "sha256": "c293d6bd98f62101368cc0121f29565acf74bd9d8b8602359956d1c1a0eecdb9",
+        "rgbaSha256": "ad424f23c16e3fe597069d5365a718a8b9f832e7f45feacfafa6b175ac9dcb61"
+      },
+      "LIVE/gblur/img145.bmp": {
+        "width": 480,
+        "height": 720,
+        "sha256": "6819ccc791798fff8ec3dd32afa0aac465cabbf4a27b1cc5a0c070720bfb1da1",
+        "rgbaSha256": "0c29b99e61d59b97bfe84fb93ba1c17ba347f088f2f8af71a4eff7239bc284b4"
+      },
+      "LIVE/refimgs/woman.bmp": {
+        "width": 480,
+        "height": 720,
+        "sha256": "9b7fb5ea1a3caeac575099749d4d59d95d3d9316e3cc71ef4466f437f7c409ad",
+        "rgbaSha256": "214db5efb4d9296e474b13b524b120f8852a30200c30c6fae9453342203d842a"
+      },
+      "LIVE/fastfading/img1.bmp": {
+        "width": 640,
+        "height": 512,
+        "sha256": "f80b4a02a7e75273f9af0bc7186b07e4cdc47d76d7578417e74d5e5e69bdc5f7",
+        "rgbaSha256": "6d25453011f3b71cc1ea713a092bf7c2f4146a1e473ad8824c53c32a603369d8"
+      },
+      "LIVE/refimgs/coinsinfountain.bmp": {
+        "width": 640,
+        "height": 512,
+        "sha256": "ced9f8a400759a929d69e6122c48097219489a861f59af711ebe82f826d7ff97",
+        "rgbaSha256": "e1ca0457d9a2e8d801bf802b6dcb1e49c1f95df4c161129dc0397bdcbc75091c"
+      },
+      "LIVE/fastfading/img73.bmp": {
+        "width": 768,
+        "height": 512,
+        "sha256": "c31c145e9e5e5e76b5e63034504d2ce0dbbf4f65a41a669f78be5fd524ed4c74",
+        "rgbaSha256": "baf9f102c5d923620b44875330b78c7f288a97548b5e016dac878ec58a5c9f26"
+      },
+      "LIVE/refimgs/house.bmp": {
+        "width": 768,
+        "height": 512,
+        "sha256": "995fe5b23e89bd11ce23e2481ca1169766d25e6313887c52fd16b68611419593",
+        "rgbaSha256": "8609d86b6de7f8a2e88945e662b28b5b383bc0d68fb117ba04d1a6a312261434"
+      },
+      "LIVE/fastfading/img145.bmp": {
+        "width": 768,
+        "height": 512,
+        "sha256": "80ab15cf882bb55f453bc895dea00dc802bc3ed9d4a36f35d663f08cc4d6e809",
+        "rgbaSha256": "59cf935121942de2e73dc035c39a15bf80f023f2a17198e5a52a54bdd74bbadc"
+      },
+      "LIVE/refimgs/sailing4.bmp": {
+        "width": 768,
+        "height": 512,
+        "sha256": "1bcbcc7b43cb3c1d528a3d75f24bd3e510091e6051cd466d703f37178f322e34",
+        "rgbaSha256": "387ad7c5c81b634dc657ba28207d9cb89ae5d7a1ff2ef8b8011500513f17763f"
+      },
+      "IVC_SubQualityDB/color/avion_j2000_r1.bmp": {
+        "width": 512,
+        "height": 512,
+        "sha256": "62324bb77271392a520e1f587f6180d4d0a04f960cd20597eae8f7e59a82d05d",
+        "rgbaSha256": "6d6f46bec07d5eade23210bf55bd7c8073eda7a59203f5473317a73e2c7935ba"
+      },
+      "IVC_SubQualityDB/color/avion.bmp": {
+        "width": 512,
+        "height": 512,
+        "sha256": "6ba25af01debcce95d920fe76cca95794bdff1dd9ac673ec438b678c1ae7af5c",
+        "rgbaSha256": "7aad2014eae638fb482355939aaf09444131810274003316eee03963248a3797"
+      },
+      "IVC_SubQualityDB/color/mandr_jpeg_r3.bmp": {
+        "width": 512,
+        "height": 512,
+        "sha256": "65aa301f5ee105fec087b1f8e9eafb0525e2ab9c6c83e5c9704d9d2dc82d0247",
+        "rgbaSha256": "e429095f811d09193e9c0bbd52c6ae97ed9fb134eab7eb79365100dd43a75737"
+      },
+      "IVC_SubQualityDB/color/mandr.bmp": {
+        "width": 512,
+        "height": 512,
+        "sha256": "a5d7e07dfa69f378a0f856261907afaef4261521f041c3966a33678ad2d55760",
+        "rgbaSha256": "c17f3e895047af45b22c5495eab84fe03c416c23e43bd96237406c2f6ae89b4c"
+      },
+      "IVC_SubQualityDB/color/pimen_lar_r5.bmp": {
+        "width": 512,
+        "height": 512,
+        "sha256": "842cc173378507d47d48a77236e14bbed669925a270af330f0ed63c0407b24b7",
+        "rgbaSha256": "d8bde29a376d5e50738368acb36b498f34fb5967c048c12a96b1eba6a3952963"
+      },
+      "IVC_SubQualityDB/color/pimen.bmp": {
+        "width": 512,
+        "height": 512,
+        "sha256": "9652afbef06a1782acca852b58049f40860f7b64a5169798830d8b55ac8c24fd",
+        "rgbaSha256": "a0078f998a82e4016a5ea00357d62ac6c6e7fb65ae341f2f38aaaeb41842603c"
+      }
+    },
+    "pairs": 18
+  },
+  "vsAuthors": {
+    "node.compareMany": {
+      "checks": 18,
+      "bitExact": 0,
+      "nonFinite": 0,
+      "maxError": 1.3766765505351941e-14,
+      "failures": 0
+    },
+    "node.compare": {
+      "checks": 18,
+      "bitExact": 0,
+      "nonFinite": 0,
+      "maxError": 1.3766765505351941e-14,
+      "failures": 0
+    },
+    "node.ssim": {
+      "checks": 18,
+      "bitExact": 0,
+      "nonFinite": 0,
+      "maxError": 1.3766765505351941e-14,
+      "failures": 0
+    },
+    "wasm.compareMany": {
+      "checks": 18,
+      "bitExact": 0,
+      "nonFinite": 0,
+      "maxError": 1.3766765505351941e-14,
+      "failures": 0
+    },
+    "wasm.compare": {
+      "checks": 18,
+      "bitExact": 0,
+      "nonFinite": 0,
+      "maxError": 1.3766765505351941e-14,
+      "failures": 0
+    },
+    "wasm.ssim": {
+      "checks": 18,
+      "bitExact": 0,
+      "nonFinite": 0,
+      "maxError": 1.3766765505351941e-14,
+      "failures": 0
+    },
+    "rust": {
+      "checks": 18,
+      "bitExact": 0,
+      "nonFinite": 0,
+      "maxError": 1.3766765505351941e-14,
+      "failures": 0
+    },
+    "ssim.js": {
+      "checks": 18,
+      "bitExact": 0,
+      "nonFinite": 0,
+      "maxError": 1.3766765505351941e-14,
+      "failures": 0
+    }
+  }
+}

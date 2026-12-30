@@ -1,0 +1,27 @@
+{
+  "node": {
+    "tgz": 65900,
+    "unpacked": 189026,
+    "files": [
+      "geometry.mjs",
+      "native.mjs",
+      "package.json",
+      "ssim.node"
+    ]
+  },
+  "browser": {
+    "tgz": 4045,
+    "unpacked": 6815,
+    "files": [
+      "geometry.mjs",
+      "package.json",
+      "ssim.wasm",
+      "wasm.mjs"
+    ]
+  },
+  "referenceRepacked": {
+    "tgz": 77375,
+    "unpacked": 321356,
+    "files": 69
+  }
+}
