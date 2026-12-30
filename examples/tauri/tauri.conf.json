@@ -1,0 +1,12 @@
+{
+  "productName": "SSIM Tauri example",
+  "version": "0.1.0",
+  "identifier": "at.oliverjessner.ssim-example",
+  "build": { "frontendDist": "web" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{ "title": "Gaussian SSIM", "width": 500, "height": 320 }],
+    "security": { "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost" }
+  },
+  "bundle": { "active": false }
+}

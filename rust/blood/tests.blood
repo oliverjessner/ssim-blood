@@ -1,0 +1,42 @@
+namespace ssim
+
+priv fn square(bytes: [u8]) -> Image {
+    Image { width: 11, height: 11, data: bytes }
+}
+
+test "pair, ordered batch, empty batch and reused reference" {
+    let black = std.Vec.filled<u8>(484, 0)
+    let white = std.Vec.filled<u8>(484, 255)
+    let value = ssim(square(black), square(white))?
+    assert value > 0.00009999000099 && value < 0.00009999000101
+    let refdata = prepare(square(black))?
+    let empty = refdata.compare_many([])?
+    assert empty.len() == 0
+    let values = refdata.compare_many([square(white), square(black), square(white)])?
+    assert values.len() == 3 && values[0] == value && values[1] == 1.0 && values[2] == value
+    assert refdata.compare(square(black))? == 1.0
+}
+
+test "reference owns its statistics and alpha is ignored" {
+    let bytes = std.Vec.filled<u8>(484, 0)
+    let refdata = prepare(square(bytes))?
+    for i in 0u64..121 { bytes[4*i+3] = 255 }
+    assert refdata.compare(square(bytes))? == 1.0
+    bytes[240] = 255
+    assert refdata.compare(square(bytes))? < 1.0
+}
+
+test "invalid images fail before allocation and batch errors preserve the reference" {
+    let black = std.Vec.filled<u8>(484, 0)
+    let tiny = Image { width: 10, height: 11, data: black }
+    let huge = Image { width: 11, height: 16385, data: black }
+    let short = square(black[0..483])
+    let valid = square(black)
+    assert try { let _ = prepare(tiny)?; false } catch { Error.Dimensions => true, _ => ? }
+    assert try { let _ = prepare(huge)?; false } catch { Error.Dimensions => true, _ => ? }
+    assert try { let _ = prepare(short)?; false } catch { Error.Length => true, _ => ? }
+    let refdata = prepare(valid)?
+    assert try { let _ = refdata.compare(tiny)?; false } catch { Error.Mismatch => true, _ => ? }
+    assert try { let _ = refdata.compare_many([valid, short])?; false } catch { Error.Length => true, _ => ? }
+    assert refdata.compare(valid)? == 1.0
+}

@@ -15,53 +15,74 @@
     "rgb2grayVersion": "matlab"
   },
   "tolerance": 1e-10,
-  "wasmSha256": "8f7f21083e8842cc69132f780695095b66b8821c5ff0a3ec811534e916b8eafa",
+  "wasmSha256": "5d28d91212455755881f9eb2349bfdc83ed6d9f52ec020fa5096205f96fed6e5",
   "vsSsimJs": {
     "node.compareMany": {
-      "checks": 202,
-      "bitExact": 202,
+      "checks": 266,
+      "bitExact": 266,
       "nonFinite": 0,
       "maxError": 0,
       "failures": 0
     },
     "node.compare": {
-      "checks": 202,
-      "bitExact": 202,
+      "checks": 266,
+      "bitExact": 266,
       "nonFinite": 0,
       "maxError": 0,
       "failures": 0
     },
     "node.ssim": {
-      "checks": 202,
-      "bitExact": 202,
+      "checks": 266,
+      "bitExact": 266,
       "nonFinite": 0,
       "maxError": 0,
       "failures": 0
     },
     "wasm.compareMany": {
-      "checks": 202,
-      "bitExact": 202,
+      "checks": 266,
+      "bitExact": 266,
       "nonFinite": 0,
       "maxError": 0,
       "failures": 0
     },
     "wasm.compare": {
-      "checks": 202,
-      "bitExact": 202,
+      "checks": 266,
+      "bitExact": 266,
       "nonFinite": 0,
       "maxError": 0,
       "failures": 0
     },
     "wasm.ssim": {
-      "checks": 202,
-      "bitExact": 202,
+      "checks": 266,
+      "bitExact": 266,
       "nonFinite": 0,
       "maxError": 0,
       "failures": 0
     },
     "rust": {
-      "checks": 202,
-      "bitExact": 202,
+      "checks": 266,
+      "bitExact": 266,
+      "nonFinite": 0,
+      "maxError": 0,
+      "failures": 0
+    },
+    "blood.ssim": {
+      "checks": 266,
+      "bitExact": 266,
+      "nonFinite": 0,
+      "maxError": 0,
+      "failures": 0
+    },
+    "blood.compare": {
+      "checks": 266,
+      "bitExact": 266,
+      "nonFinite": 0,
+      "maxError": 0,
+      "failures": 0
+    },
+    "blood.compare_many": {
+      "checks": 266,
+      "bitExact": 266,
       "nonFinite": 0,
       "maxError": 0,
       "failures": 0
@@ -92,7 +113,10 @@
         "wasm.compareMany": -0.2580618046426729,
         "wasm.compare": -0.2580618046426729,
         "wasm.ssim": -0.2580618046426729,
-        "rust": -0.2580618046426729
+        "rust": -0.2580618046426729,
+        "blood.ssim": -0.2580618046426729,
+        "blood.compare": -0.2580618046426729,
+        "blood.compare_many": -0.2580618046426729
       }
     },
     {
@@ -109,7 +133,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -126,7 +153,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -143,7 +173,10 @@
         "wasm.compareMany": -0.2580618046426729,
         "wasm.compare": -0.2580618046426729,
         "wasm.ssim": -0.2580618046426729,
-        "rust": -0.2580618046426729
+        "rust": -0.2580618046426729,
+        "blood.ssim": -0.2580618046426729,
+        "blood.compare": -0.2580618046426729,
+        "blood.compare_many": -0.2580618046426729
       }
     },
     {
@@ -160,7 +193,10 @@
         "wasm.compareMany": 0.00009999000099990003,
         "wasm.compare": 0.00009999000099990003,
         "wasm.ssim": 0.00009999000099990003,
-        "rust": 0.00009999000099990003
+        "rust": 0.00009999000099990003,
+        "blood.ssim": 0.00009999000099990003,
+        "blood.compare": 0.00009999000099990003,
+        "blood.compare_many": 0.00009999000099990003
       }
     },
     {
@@ -177,7 +213,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -194,7 +233,10 @@
         "wasm.compareMany": 0.1491949436444769,
         "wasm.compare": 0.1491949436444769,
         "wasm.ssim": 0.1491949436444769,
-        "rust": 0.1491949436444769
+        "rust": 0.1491949436444769,
+        "blood.ssim": 0.1491949436444769,
+        "blood.compare": 0.1491949436444769,
+        "blood.compare_many": 0.1491949436444769
       }
     },
     {
@@ -211,7 +253,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -228,7 +273,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -245,7 +293,10 @@
         "wasm.compareMany": 0.1491949436444769,
         "wasm.compare": 0.1491949436444769,
         "wasm.ssim": 0.1491949436444769,
-        "rust": 0.1491949436444769
+        "rust": 0.1491949436444769,
+        "blood.ssim": 0.1491949436444769,
+        "blood.compare": 0.1491949436444769,
+        "blood.compare_many": 0.1491949436444769
       }
     },
     {
@@ -262,7 +313,10 @@
         "wasm.compareMany": 0.00009999000099990003,
         "wasm.compare": 0.00009999000099990003,
         "wasm.ssim": 0.00009999000099990003,
-        "rust": 0.00009999000099990003
+        "rust": 0.00009999000099990003,
+        "blood.ssim": 0.00009999000099990003,
+        "blood.compare": 0.00009999000099990003,
+        "blood.compare_many": 0.00009999000099990003
       }
     },
     {
@@ -279,7 +333,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -296,7 +353,10 @@
         "wasm.compareMany": 0.022026702213988395,
         "wasm.compare": 0.022026702213988395,
         "wasm.ssim": 0.022026702213988395,
-        "rust": 0.022026702213988395
+        "rust": 0.022026702213988395,
+        "blood.ssim": 0.022026702213988395,
+        "blood.compare": 0.022026702213988395,
+        "blood.compare_many": 0.022026702213988395
       }
     },
     {
@@ -313,7 +373,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -330,7 +393,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -347,7 +413,10 @@
         "wasm.compareMany": 0.022026702213988395,
         "wasm.compare": 0.022026702213988395,
         "wasm.ssim": 0.022026702213988395,
-        "rust": 0.022026702213988395
+        "rust": 0.022026702213988395,
+        "blood.ssim": 0.022026702213988395,
+        "blood.compare": 0.022026702213988395,
+        "blood.compare_many": 0.022026702213988395
       }
     },
     {
@@ -364,7 +433,10 @@
         "wasm.compareMany": 0.00009999000099990003,
         "wasm.compare": 0.00009999000099990003,
         "wasm.ssim": 0.00009999000099990003,
-        "rust": 0.00009999000099990003
+        "rust": 0.00009999000099990003,
+        "blood.ssim": 0.00009999000099990003,
+        "blood.compare": 0.00009999000099990003,
+        "blood.compare_many": 0.00009999000099990003
       }
     },
     {
@@ -381,7 +453,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -398,7 +473,10 @@
         "wasm.compareMany": -0.14665407431169983,
         "wasm.compare": -0.14665407431169983,
         "wasm.ssim": -0.14665407431169983,
-        "rust": -0.14665407431169983
+        "rust": -0.14665407431169983,
+        "blood.ssim": -0.14665407431169983,
+        "blood.compare": -0.14665407431169983,
+        "blood.compare_many": -0.14665407431169983
       }
     },
     {
@@ -415,7 +493,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -432,7 +513,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -449,7 +533,10 @@
         "wasm.compareMany": -0.14665407431169983,
         "wasm.compare": -0.14665407431169983,
         "wasm.ssim": -0.14665407431169983,
-        "rust": -0.14665407431169983
+        "rust": -0.14665407431169983,
+        "blood.ssim": -0.14665407431169983,
+        "blood.compare": -0.14665407431169983,
+        "blood.compare_many": -0.14665407431169983
       }
     },
     {
@@ -466,7 +553,10 @@
         "wasm.compareMany": 0.00009999000099990003,
         "wasm.compare": 0.00009999000099990003,
         "wasm.ssim": 0.00009999000099990003,
-        "rust": 0.00009999000099990003
+        "rust": 0.00009999000099990003,
+        "blood.ssim": 0.00009999000099990003,
+        "blood.compare": 0.00009999000099990003,
+        "blood.compare_many": 0.00009999000099990003
       }
     },
     {
@@ -483,7 +573,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -500,7 +593,10 @@
         "wasm.compareMany": 0.07371416123787791,
         "wasm.compare": 0.07371416123787791,
         "wasm.ssim": 0.07371416123787791,
-        "rust": 0.07371416123787791
+        "rust": 0.07371416123787791,
+        "blood.ssim": 0.07371416123787791,
+        "blood.compare": 0.07371416123787791,
+        "blood.compare_many": 0.07371416123787791
       }
     },
     {
@@ -517,7 +613,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -534,7 +633,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -551,7 +653,10 @@
         "wasm.compareMany": 0.07371416123787791,
         "wasm.compare": 0.07371416123787791,
         "wasm.ssim": 0.07371416123787791,
-        "rust": 0.07371416123787791
+        "rust": 0.07371416123787791,
+        "blood.ssim": 0.07371416123787791,
+        "blood.compare": 0.07371416123787791,
+        "blood.compare_many": 0.07371416123787791
       }
     },
     {
@@ -568,7 +673,10 @@
         "wasm.compareMany": 0.00009999000099989965,
         "wasm.compare": 0.00009999000099989965,
         "wasm.ssim": 0.00009999000099989965,
-        "rust": 0.00009999000099989965
+        "rust": 0.00009999000099989965,
+        "blood.ssim": 0.00009999000099989965,
+        "blood.compare": 0.00009999000099989965,
+        "blood.compare_many": 0.00009999000099989965
       }
     },
     {
@@ -585,7 +693,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -602,7 +713,10 @@
         "wasm.compareMany": -0.04859977785613779,
         "wasm.compare": -0.04859977785613779,
         "wasm.ssim": -0.04859977785613779,
-        "rust": -0.04859977785613779
+        "rust": -0.04859977785613779,
+        "blood.ssim": -0.04859977785613779,
+        "blood.compare": -0.04859977785613779,
+        "blood.compare_many": -0.04859977785613779
       }
     },
     {
@@ -619,7 +733,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -636,7 +753,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -653,7 +773,10 @@
         "wasm.compareMany": -0.04859977785613779,
         "wasm.compare": -0.04859977785613779,
         "wasm.ssim": -0.04859977785613779,
-        "rust": -0.04859977785613779
+        "rust": -0.04859977785613779,
+        "blood.ssim": -0.04859977785613779,
+        "blood.compare": -0.04859977785613779,
+        "blood.compare_many": -0.04859977785613779
       }
     },
     {
@@ -670,7 +793,10 @@
         "wasm.compareMany": 0.0000999900009999003,
         "wasm.compare": 0.0000999900009999003,
         "wasm.ssim": 0.0000999900009999003,
-        "rust": 0.0000999900009999003
+        "rust": 0.0000999900009999003,
+        "blood.ssim": 0.0000999900009999003,
+        "blood.compare": 0.0000999900009999003,
+        "blood.compare_many": 0.0000999900009999003
       }
     },
     {
@@ -687,7 +813,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -704,7 +833,10 @@
         "wasm.compareMany": 0.010340492694751291,
         "wasm.compare": 0.010340492694751291,
         "wasm.ssim": 0.010340492694751291,
-        "rust": 0.010340492694751291
+        "rust": 0.010340492694751291,
+        "blood.ssim": 0.010340492694751291,
+        "blood.compare": 0.010340492694751291,
+        "blood.compare_many": 0.010340492694751291
       }
     },
     {
@@ -721,7 +853,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -738,7 +873,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -755,7 +893,10 @@
         "wasm.compareMany": 0.010340492694751291,
         "wasm.compare": 0.010340492694751291,
         "wasm.ssim": 0.010340492694751291,
-        "rust": 0.010340492694751291
+        "rust": 0.010340492694751291,
+        "blood.ssim": 0.010340492694751291,
+        "blood.compare": 0.010340492694751291,
+        "blood.compare_many": 0.010340492694751291
       }
     },
     {
@@ -772,7 +913,10 @@
         "wasm.compareMany": 0.0000999900009995334,
         "wasm.compare": 0.0000999900009995334,
         "wasm.ssim": 0.0000999900009995334,
-        "rust": 0.0000999900009995334
+        "rust": 0.0000999900009995334,
+        "blood.ssim": 0.0000999900009995334,
+        "blood.compare": 0.0000999900009995334,
+        "blood.compare_many": 0.0000999900009995334
       }
     },
     {
@@ -789,7 +933,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -806,7 +953,10 @@
         "wasm.compareMany": 0.04973871591375301,
         "wasm.compare": 0.04973871591375301,
         "wasm.ssim": 0.04973871591375301,
-        "rust": 0.04973871591375301
+        "rust": 0.04973871591375301,
+        "blood.ssim": 0.04973871591375301,
+        "blood.compare": 0.04973871591375301,
+        "blood.compare_many": 0.04973871591375301
       }
     },
     {
@@ -823,7 +973,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -840,7 +993,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -857,7 +1013,10 @@
         "wasm.compareMany": 0.04973871591375301,
         "wasm.compare": 0.04973871591375301,
         "wasm.ssim": 0.04973871591375301,
-        "rust": 0.04973871591375301
+        "rust": 0.04973871591375301,
+        "blood.ssim": 0.04973871591375301,
+        "blood.compare": 0.04973871591375301,
+        "blood.compare_many": 0.04973871591375301
       }
     },
     {
@@ -874,7 +1033,10 @@
         "wasm.compareMany": 0.00009999000099991505,
         "wasm.compare": 0.00009999000099991505,
         "wasm.ssim": 0.00009999000099991505,
-        "rust": 0.00009999000099991505
+        "rust": 0.00009999000099991505,
+        "blood.ssim": 0.00009999000099991505,
+        "blood.compare": 0.00009999000099991505,
+        "blood.compare_many": 0.00009999000099991505
       }
     },
     {
@@ -891,7 +1053,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -908,7 +1073,10 @@
         "wasm.compareMany": 0.04100998083225252,
         "wasm.compare": 0.04100998083225252,
         "wasm.ssim": 0.04100998083225252,
-        "rust": 0.04100998083225252
+        "rust": 0.04100998083225252,
+        "blood.ssim": 0.04100998083225252,
+        "blood.compare": 0.04100998083225252,
+        "blood.compare_many": 0.04100998083225252
       }
     },
     {
@@ -925,7 +1093,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -942,7 +1113,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -959,7 +1133,10 @@
         "wasm.compareMany": 0.04100998083225252,
         "wasm.compare": 0.04100998083225252,
         "wasm.ssim": 0.04100998083225252,
-        "rust": 0.04100998083225252
+        "rust": 0.04100998083225252,
+        "blood.ssim": 0.04100998083225252,
+        "blood.compare": 0.04100998083225252,
+        "blood.compare_many": 0.04100998083225252
       }
     },
     {
@@ -976,7 +1153,10 @@
         "wasm.compareMany": 0.0000999900009999155,
         "wasm.compare": 0.0000999900009999155,
         "wasm.ssim": 0.0000999900009999155,
-        "rust": 0.0000999900009999155
+        "rust": 0.0000999900009999155,
+        "blood.ssim": 0.0000999900009999155,
+        "blood.compare": 0.0000999900009999155,
+        "blood.compare_many": 0.0000999900009999155
       }
     },
     {
@@ -993,7 +1173,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1010,7 +1193,10 @@
         "wasm.compareMany": 0.05385216944572631,
         "wasm.compare": 0.05385216944572631,
         "wasm.ssim": 0.05385216944572631,
-        "rust": 0.05385216944572631
+        "rust": 0.05385216944572631,
+        "blood.ssim": 0.05385216944572631,
+        "blood.compare": 0.05385216944572631,
+        "blood.compare_many": 0.05385216944572631
       }
     },
     {
@@ -1027,7 +1213,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1044,7 +1233,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1061,7 +1253,10 @@
         "wasm.compareMany": 0.05385216944572631,
         "wasm.compare": 0.05385216944572631,
         "wasm.ssim": 0.05385216944572631,
-        "rust": 0.05385216944572631
+        "rust": 0.05385216944572631,
+        "blood.ssim": 0.05385216944572631,
+        "blood.compare": 0.05385216944572631,
+        "blood.compare_many": 0.05385216944572631
       }
     },
     {
@@ -1078,7 +1273,10 @@
         "wasm.compareMany": 0.00009999000099975561,
         "wasm.compare": 0.00009999000099975561,
         "wasm.ssim": 0.00009999000099975561,
-        "rust": 0.00009999000099975561
+        "rust": 0.00009999000099975561,
+        "blood.ssim": 0.00009999000099975561,
+        "blood.compare": 0.00009999000099975561,
+        "blood.compare_many": 0.00009999000099975561
       }
     },
     {
@@ -1095,7 +1293,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1112,7 +1313,10 @@
         "wasm.compareMany": 0.09832335183552503,
         "wasm.compare": 0.09832335183552503,
         "wasm.ssim": 0.09832335183552503,
-        "rust": 0.09832335183552503
+        "rust": 0.09832335183552503,
+        "blood.ssim": 0.09832335183552503,
+        "blood.compare": 0.09832335183552503,
+        "blood.compare_many": 0.09832335183552503
       }
     },
     {
@@ -1129,7 +1333,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1146,7 +1353,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1163,7 +1373,10 @@
         "wasm.compareMany": 0.09832335183552503,
         "wasm.compare": 0.09832335183552503,
         "wasm.ssim": 0.09832335183552503,
-        "rust": 0.09832335183552503
+        "rust": 0.09832335183552503,
+        "blood.ssim": 0.09832335183552503,
+        "blood.compare": 0.09832335183552503,
+        "blood.compare_many": 0.09832335183552503
       }
     },
     {
@@ -1180,7 +1393,10 @@
         "wasm.compareMany": 0.00009999000099991545,
         "wasm.compare": 0.00009999000099991545,
         "wasm.ssim": 0.00009999000099991545,
-        "rust": 0.00009999000099991545
+        "rust": 0.00009999000099991545,
+        "blood.ssim": 0.00009999000099991545,
+        "blood.compare": 0.00009999000099991545,
+        "blood.compare_many": 0.00009999000099991545
       }
     },
     {
@@ -1197,7 +1413,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1214,7 +1433,10 @@
         "wasm.compareMany": 0.10102965353499166,
         "wasm.compare": 0.10102965353499166,
         "wasm.ssim": 0.10102965353499166,
-        "rust": 0.10102965353499166
+        "rust": 0.10102965353499166,
+        "blood.ssim": 0.10102965353499166,
+        "blood.compare": 0.10102965353499166,
+        "blood.compare_many": 0.10102965353499166
       }
     },
     {
@@ -1231,7 +1453,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1248,7 +1473,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1265,7 +1493,10 @@
         "wasm.compareMany": 0.10102965353499166,
         "wasm.compare": 0.10102965353499166,
         "wasm.ssim": 0.10102965353499166,
-        "rust": 0.10102965353499166
+        "rust": 0.10102965353499166,
+        "blood.ssim": 0.10102965353499166,
+        "blood.compare": 0.10102965353499166,
+        "blood.compare_many": 0.10102965353499166
       }
     },
     {
@@ -1282,7 +1513,10 @@
         "wasm.compareMany": 0.00009999000099991586,
         "wasm.compare": 0.00009999000099991586,
         "wasm.ssim": 0.00009999000099991586,
-        "rust": 0.00009999000099991586
+        "rust": 0.00009999000099991586,
+        "blood.ssim": 0.00009999000099991586,
+        "blood.compare": 0.00009999000099991586,
+        "blood.compare_many": 0.00009999000099991586
       }
     },
     {
@@ -1299,7 +1533,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1316,7 +1553,10 @@
         "wasm.compareMany": 0.10793222938144631,
         "wasm.compare": 0.10793222938144631,
         "wasm.ssim": 0.10793222938144631,
-        "rust": 0.10793222938144631
+        "rust": 0.10793222938144631,
+        "blood.ssim": 0.10793222938144631,
+        "blood.compare": 0.10793222938144631,
+        "blood.compare_many": 0.10793222938144631
       }
     },
     {
@@ -1333,7 +1573,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1350,7 +1593,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1367,7 +1613,10 @@
         "wasm.compareMany": 0.10793222938144631,
         "wasm.compare": 0.10793222938144631,
         "wasm.ssim": 0.10793222938144631,
-        "rust": 0.10793222938144631
+        "rust": 0.10793222938144631,
+        "blood.ssim": 0.10793222938144631,
+        "blood.compare": 0.10793222938144631,
+        "blood.compare_many": 0.10793222938144631
       }
     },
     {
@@ -1384,7 +1633,10 @@
         "wasm.compareMany": 0.00009999000099987277,
         "wasm.compare": 0.00009999000099987277,
         "wasm.ssim": 0.00009999000099987277,
-        "rust": 0.00009999000099987277
+        "rust": 0.00009999000099987277,
+        "blood.ssim": 0.00009999000099987277,
+        "blood.compare": 0.00009999000099987277,
+        "blood.compare_many": 0.00009999000099987277
       }
     },
     {
@@ -1401,7 +1653,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1418,7 +1673,10 @@
         "wasm.compareMany": 0.1731165715163137,
         "wasm.compare": 0.1731165715163137,
         "wasm.ssim": 0.1731165715163137,
-        "rust": 0.1731165715163137
+        "rust": 0.1731165715163137,
+        "blood.ssim": 0.1731165715163137,
+        "blood.compare": 0.1731165715163137,
+        "blood.compare_many": 0.1731165715163137
       }
     },
     {
@@ -1435,7 +1693,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1452,7 +1713,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1469,7 +1733,10 @@
         "wasm.compareMany": 0.1731165715163137,
         "wasm.compare": 0.1731165715163137,
         "wasm.ssim": 0.1731165715163137,
-        "rust": 0.1731165715163137
+        "rust": 0.1731165715163137,
+        "blood.ssim": 0.1731165715163137,
+        "blood.compare": 0.1731165715163137,
+        "blood.compare_many": 0.1731165715163137
       }
     },
     {
@@ -1486,7 +1753,10 @@
         "wasm.compareMany": 0.00009999000099991547,
         "wasm.compare": 0.00009999000099991547,
         "wasm.ssim": 0.00009999000099991547,
-        "rust": 0.00009999000099991547
+        "rust": 0.00009999000099991547,
+        "blood.ssim": 0.00009999000099991547,
+        "blood.compare": 0.00009999000099991547,
+        "blood.compare_many": 0.00009999000099991547
       }
     },
     {
@@ -1503,7 +1773,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1520,7 +1793,10 @@
         "wasm.compareMany": 0.1726519359320917,
         "wasm.compare": 0.1726519359320917,
         "wasm.ssim": 0.1726519359320917,
-        "rust": 0.1726519359320917
+        "rust": 0.1726519359320917,
+        "blood.ssim": 0.1726519359320917,
+        "blood.compare": 0.1726519359320917,
+        "blood.compare_many": 0.1726519359320917
       }
     },
     {
@@ -1537,7 +1813,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1554,7 +1833,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1571,7 +1853,10 @@
         "wasm.compareMany": 0.1726519359320917,
         "wasm.compare": 0.1726519359320917,
         "wasm.ssim": 0.1726519359320917,
-        "rust": 0.1726519359320917
+        "rust": 0.1726519359320917,
+        "blood.ssim": 0.1726519359320917,
+        "blood.compare": 0.1726519359320917,
+        "blood.compare_many": 0.1726519359320917
       }
     },
     {
@@ -1588,7 +1873,10 @@
         "wasm.compareMany": 0.00009999000099991572,
         "wasm.compare": 0.00009999000099991572,
         "wasm.ssim": 0.00009999000099991572,
-        "rust": 0.00009999000099991572
+        "rust": 0.00009999000099991572,
+        "blood.ssim": 0.00009999000099991572,
+        "blood.compare": 0.00009999000099991572,
+        "blood.compare_many": 0.00009999000099991572
       }
     },
     {
@@ -1605,7 +1893,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1622,7 +1913,10 @@
         "wasm.compareMany": 0.17230993396513475,
         "wasm.compare": 0.17230993396513475,
         "wasm.ssim": 0.17230993396513475,
-        "rust": 0.17230993396513475
+        "rust": 0.17230993396513475,
+        "blood.ssim": 0.17230993396513475,
+        "blood.compare": 0.17230993396513475,
+        "blood.compare_many": 0.17230993396513475
       }
     },
     {
@@ -1639,7 +1933,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1656,7 +1953,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1673,7 +1973,10 @@
         "wasm.compareMany": 0.17230993396513475,
         "wasm.compare": 0.17230993396513475,
         "wasm.ssim": 0.17230993396513475,
-        "rust": 0.17230993396513475
+        "rust": 0.17230993396513475,
+        "blood.ssim": 0.17230993396513475,
+        "blood.compare": 0.17230993396513475,
+        "blood.compare_many": 0.17230993396513475
       }
     },
     {
@@ -1690,7 +1993,10 @@
         "wasm.compareMany": 0.00009999000099991593,
         "wasm.compare": 0.00009999000099991593,
         "wasm.ssim": 0.00009999000099991593,
-        "rust": 0.00009999000099991593
+        "rust": 0.00009999000099991593,
+        "blood.ssim": 0.00009999000099991593,
+        "blood.compare": 0.00009999000099991593,
+        "blood.compare_many": 0.00009999000099991593
       }
     },
     {
@@ -1707,7 +2013,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1724,7 +2033,10 @@
         "wasm.compareMany": 0.241575236446077,
         "wasm.compare": 0.241575236446077,
         "wasm.ssim": 0.241575236446077,
-        "rust": 0.241575236446077
+        "rust": 0.241575236446077,
+        "blood.ssim": 0.241575236446077,
+        "blood.compare": 0.241575236446077,
+        "blood.compare_many": 0.241575236446077
       }
     },
     {
@@ -1741,7 +2053,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1758,7 +2073,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1775,7 +2093,10 @@
         "wasm.compareMany": 0.241575236446077,
         "wasm.compare": 0.241575236446077,
         "wasm.ssim": 0.241575236446077,
-        "rust": 0.241575236446077
+        "rust": 0.241575236446077,
+        "blood.ssim": 0.241575236446077,
+        "blood.compare": 0.241575236446077,
+        "blood.compare_many": 0.241575236446077
       }
     },
     {
@@ -1792,7 +2113,10 @@
         "wasm.compareMany": 0.00009999000099991555,
         "wasm.compare": 0.00009999000099991555,
         "wasm.ssim": 0.00009999000099991555,
-        "rust": 0.00009999000099991555
+        "rust": 0.00009999000099991555,
+        "blood.ssim": 0.00009999000099991555,
+        "blood.compare": 0.00009999000099991555,
+        "blood.compare_many": 0.00009999000099991555
       }
     },
     {
@@ -1809,7 +2133,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1826,7 +2153,10 @@
         "wasm.compareMany": 0.24466880216938572,
         "wasm.compare": 0.24466880216938572,
         "wasm.ssim": 0.24466880216938572,
-        "rust": 0.24466880216938572
+        "rust": 0.24466880216938572,
+        "blood.ssim": 0.24466880216938572,
+        "blood.compare": 0.24466880216938572,
+        "blood.compare_many": 0.24466880216938572
       }
     },
     {
@@ -1843,7 +2173,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1860,7 +2193,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1877,7 +2213,10 @@
         "wasm.compareMany": 0.24466880216938572,
         "wasm.compare": 0.24466880216938572,
         "wasm.ssim": 0.24466880216938572,
-        "rust": 0.24466880216938572
+        "rust": 0.24466880216938572,
+        "blood.ssim": 0.24466880216938572,
+        "blood.compare": 0.24466880216938572,
+        "blood.compare_many": 0.24466880216938572
       }
     },
     {
@@ -1894,7 +2233,10 @@
         "wasm.compareMany": 0.00009999000099991568,
         "wasm.compare": 0.00009999000099991568,
         "wasm.ssim": 0.00009999000099991568,
-        "rust": 0.00009999000099991568
+        "rust": 0.00009999000099991568,
+        "blood.ssim": 0.00009999000099991568,
+        "blood.compare": 0.00009999000099991568,
+        "blood.compare_many": 0.00009999000099991568
       }
     },
     {
@@ -1911,7 +2253,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1928,7 +2273,10 @@
         "wasm.compareMany": 0.31296999545256904,
         "wasm.compare": 0.31296999545256904,
         "wasm.ssim": 0.31296999545256904,
-        "rust": 0.31296999545256904
+        "rust": 0.31296999545256904,
+        "blood.ssim": 0.31296999545256904,
+        "blood.compare": 0.31296999545256904,
+        "blood.compare_many": 0.31296999545256904
       }
     },
     {
@@ -1945,7 +2293,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1962,7 +2313,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -1979,7 +2333,10 @@
         "wasm.compareMany": 0.31296999545256904,
         "wasm.compare": 0.31296999545256904,
         "wasm.ssim": 0.31296999545256904,
-        "rust": 0.31296999545256904
+        "rust": 0.31296999545256904,
+        "blood.ssim": 0.31296999545256904,
+        "blood.compare": 0.31296999545256904,
+        "blood.compare_many": 0.31296999545256904
       }
     },
     {
@@ -1996,7 +2353,10 @@
         "wasm.compareMany": 0.00009999000099991557,
         "wasm.compare": 0.00009999000099991557,
         "wasm.ssim": 0.00009999000099991557,
-        "rust": 0.00009999000099991557
+        "rust": 0.00009999000099991557,
+        "blood.ssim": 0.00009999000099991557,
+        "blood.compare": 0.00009999000099991557,
+        "blood.compare_many": 0.00009999000099991557
       }
     },
     {
@@ -2013,7 +2373,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -2030,7 +2393,10 @@
         "wasm.compareMany": -0.9964064683569569,
         "wasm.compare": -0.9964064683569569,
         "wasm.ssim": -0.9964064683569569,
-        "rust": -0.9964064683569569
+        "rust": -0.9964064683569569,
+        "blood.ssim": -0.9964064683569569,
+        "blood.compare": -0.9964064683569569,
+        "blood.compare_many": -0.9964064683569569
       }
     },
     {
@@ -2047,7 +2413,10 @@
         "wasm.compareMany": 0.9988776385756004,
         "wasm.compare": 0.9988776385756004,
         "wasm.ssim": 0.9988776385756004,
-        "rust": 0.9988776385756004
+        "rust": 0.9988776385756004,
+        "blood.ssim": 0.9988776385756004,
+        "blood.compare": 0.9988776385756004,
+        "blood.compare_many": 0.9988776385756004
       }
     },
     {
@@ -2064,7 +2433,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -2081,7 +2453,10 @@
         "wasm.compareMany": 0.9991028264407504,
         "wasm.compare": 0.9991028264407504,
         "wasm.ssim": 0.9991028264407504,
-        "rust": 0.9991028264407504
+        "rust": 0.9991028264407504,
+        "blood.ssim": 0.9991028264407504,
+        "blood.compare": 0.9991028264407504,
+        "blood.compare_many": 0.9991028264407504
       }
     },
     {
@@ -2098,7 +2473,10 @@
         "wasm.compareMany": 0.9968949905374929,
         "wasm.compare": 0.9968949905374929,
         "wasm.ssim": 0.9968949905374929,
-        "rust": 0.9968949905374929
+        "rust": 0.9968949905374929,
+        "blood.ssim": 0.9968949905374929,
+        "blood.compare": 0.9968949905374929,
+        "blood.compare_many": 0.9968949905374929
       }
     },
     {
@@ -2115,7 +2493,10 @@
         "wasm.compareMany": 0.9946949791939373,
         "wasm.compare": 0.9946949791939373,
         "wasm.ssim": 0.9946949791939373,
-        "rust": 0.9946949791939373
+        "rust": 0.9946949791939373,
+        "blood.ssim": 0.9946949791939373,
+        "blood.compare": 0.9946949791939373,
+        "blood.compare_many": 0.9946949791939373
       }
     },
     {
@@ -2132,7 +2513,10 @@
         "wasm.compareMany": 0.992822754358312,
         "wasm.compare": 0.992822754358312,
         "wasm.ssim": 0.992822754358312,
-        "rust": 0.992822754358312
+        "rust": 0.992822754358312,
+        "blood.ssim": 0.992822754358312,
+        "blood.compare": 0.992822754358312,
+        "blood.compare_many": 0.992822754358312
       }
     },
     {
@@ -2149,7 +2533,10 @@
         "wasm.compareMany": 0.9895200658282688,
         "wasm.compare": 0.9895200658282688,
         "wasm.ssim": 0.9895200658282688,
-        "rust": 0.9895200658282688
+        "rust": 0.9895200658282688,
+        "blood.ssim": 0.9895200658282688,
+        "blood.compare": 0.9895200658282688,
+        "blood.compare_many": 0.9895200658282688
       }
     },
     {
@@ -2166,7 +2553,10 @@
         "wasm.compareMany": 0.9819453796051314,
         "wasm.compare": 0.9819453796051314,
         "wasm.ssim": 0.9819453796051314,
-        "rust": 0.9819453796051314
+        "rust": 0.9819453796051314,
+        "blood.ssim": 0.9819453796051314,
+        "blood.compare": 0.9819453796051314,
+        "blood.compare_many": 0.9819453796051314
       }
     },
     {
@@ -2183,7 +2573,10 @@
         "wasm.compareMany": 0.9767129572012193,
         "wasm.compare": 0.9767129572012193,
         "wasm.ssim": 0.9767129572012193,
-        "rust": 0.9767129572012193
+        "rust": 0.9767129572012193,
+        "blood.ssim": 0.9767129572012193,
+        "blood.compare": 0.9767129572012193,
+        "blood.compare_many": 0.9767129572012193
       }
     },
     {
@@ -2200,7 +2593,10 @@
         "wasm.compareMany": 0.9268714298021788,
         "wasm.compare": 0.9268714298021788,
         "wasm.ssim": 0.9268714298021788,
-        "rust": 0.9268714298021788
+        "rust": 0.9268714298021788,
+        "blood.ssim": 0.9268714298021788,
+        "blood.compare": 0.9268714298021788,
+        "blood.compare_many": 0.9268714298021788
       }
     },
     {
@@ -2217,7 +2613,10 @@
         "wasm.compareMany": 0.998073489188425,
         "wasm.compare": 0.998073489188425,
         "wasm.ssim": 0.998073489188425,
-        "rust": 0.998073489188425
+        "rust": 0.998073489188425,
+        "blood.ssim": 0.998073489188425,
+        "blood.compare": 0.998073489188425,
+        "blood.compare_many": 0.998073489188425
       }
     },
     {
@@ -2234,7 +2633,10 @@
         "wasm.compareMany": 0.9939453706481509,
         "wasm.compare": 0.9939453706481509,
         "wasm.ssim": 0.9939453706481509,
-        "rust": 0.9939453706481509
+        "rust": 0.9939453706481509,
+        "blood.ssim": 0.9939453706481509,
+        "blood.compare": 0.9939453706481509,
+        "blood.compare_many": 0.9939453706481509
       }
     },
     {
@@ -2251,7 +2653,10 @@
         "wasm.compareMany": 0.9892427823039878,
         "wasm.compare": 0.9892427823039878,
         "wasm.ssim": 0.9892427823039878,
-        "rust": 0.9892427823039878
+        "rust": 0.9892427823039878,
+        "blood.ssim": 0.9892427823039878,
+        "blood.compare": 0.9892427823039878,
+        "blood.compare_many": 0.9892427823039878
       }
     },
     {
@@ -2268,7 +2673,10 @@
         "wasm.compareMany": 0.9872632882921667,
         "wasm.compare": 0.9872632882921667,
         "wasm.ssim": 0.9872632882921667,
-        "rust": 0.9872632882921667
+        "rust": 0.9872632882921667,
+        "blood.ssim": 0.9872632882921667,
+        "blood.compare": 0.9872632882921667,
+        "blood.compare_many": 0.9872632882921667
       }
     },
     {
@@ -2285,7 +2693,10 @@
         "wasm.compareMany": 0.9835665369428093,
         "wasm.compare": 0.9835665369428093,
         "wasm.ssim": 0.9835665369428093,
-        "rust": 0.9835665369428093
+        "rust": 0.9835665369428093,
+        "blood.ssim": 0.9835665369428093,
+        "blood.compare": 0.9835665369428093,
+        "blood.compare_many": 0.9835665369428093
       }
     },
     {
@@ -2302,7 +2713,10 @@
         "wasm.compareMany": 0.9776501311139226,
         "wasm.compare": 0.9776501311139226,
         "wasm.ssim": 0.9776501311139226,
-        "rust": 0.9776501311139226
+        "rust": 0.9776501311139226,
+        "blood.ssim": 0.9776501311139226,
+        "blood.compare": 0.9776501311139226,
+        "blood.compare_many": 0.9776501311139226
       }
     },
     {
@@ -2319,7 +2733,10 @@
         "wasm.compareMany": 0.9711979583720056,
         "wasm.compare": 0.9711979583720056,
         "wasm.ssim": 0.9711979583720056,
-        "rust": 0.9711979583720056
+        "rust": 0.9711979583720056,
+        "blood.ssim": 0.9711979583720056,
+        "blood.compare": 0.9711979583720056,
+        "blood.compare_many": 0.9711979583720056
       }
     },
     {
@@ -2336,7 +2753,330 @@
         "wasm.compareMany": 0.9607407479578228,
         "wasm.compare": 0.9607407479578228,
         "wasm.ssim": 0.9607407479578228,
-        "rust": 0.9607407479578228
+        "rust": 0.9607407479578228,
+        "blood.ssim": 0.9607407479578228,
+        "blood.compare": 0.9607407479578228,
+        "blood.compare_many": 0.9607407479578228
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.98.jpeg",
+      "expected": 0.9996436581597462,
+      "scores": {
+        "node.compareMany": 0.9996436581597462,
+        "node.compare": 0.9996436581597462,
+        "node.ssim": 0.9996436581597462,
+        "wasm.compareMany": 0.9996436581597462,
+        "wasm.compare": 0.9996436581597462,
+        "wasm.ssim": 0.9996436581597462,
+        "rust": 0.9996436581597462,
+        "blood.ssim": 0.9996436581597462,
+        "blood.compare": 0.9996436581597462,
+        "blood.compare_many": 0.9996436581597462
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.90.jpeg",
+      "expected": 0.9978746098686755,
+      "scores": {
+        "node.compareMany": 0.9978746098686755,
+        "node.compare": 0.9978746098686755,
+        "node.ssim": 0.9978746098686755,
+        "wasm.compareMany": 0.9978746098686755,
+        "wasm.compare": 0.9978746098686755,
+        "wasm.ssim": 0.9978746098686755,
+        "rust": 0.9978746098686755,
+        "blood.ssim": 0.9978746098686755,
+        "blood.compare": 0.9978746098686755,
+        "blood.compare_many": 0.9978746098686755
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.80.jpeg",
+      "expected": 0.9955716021503587,
+      "scores": {
+        "node.compareMany": 0.9955716021503587,
+        "node.compare": 0.9955716021503587,
+        "node.ssim": 0.9955716021503587,
+        "wasm.compareMany": 0.9955716021503587,
+        "wasm.compare": 0.9955716021503587,
+        "wasm.ssim": 0.9955716021503587,
+        "rust": 0.9955716021503587,
+        "blood.ssim": 0.9955716021503587,
+        "blood.compare": 0.9955716021503587,
+        "blood.compare_many": 0.9955716021503587
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.70.jpeg",
+      "expected": 0.9836623229998976,
+      "scores": {
+        "node.compareMany": 0.9836623229998976,
+        "node.compare": 0.9836623229998976,
+        "node.ssim": 0.9836623229998976,
+        "wasm.compareMany": 0.9836623229998976,
+        "wasm.compare": 0.9836623229998976,
+        "wasm.ssim": 0.9836623229998976,
+        "rust": 0.9836623229998976,
+        "blood.ssim": 0.9836623229998976,
+        "blood.compare": 0.9836623229998976,
+        "blood.compare_many": 0.9836623229998976
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.60.jpeg",
+      "expected": 0.9915337406616753,
+      "scores": {
+        "node.compareMany": 0.9915337406616753,
+        "node.compare": 0.9915337406616753,
+        "node.ssim": 0.9915337406616753,
+        "wasm.compareMany": 0.9915337406616753,
+        "wasm.compare": 0.9915337406616753,
+        "wasm.ssim": 0.9915337406616753,
+        "rust": 0.9915337406616753,
+        "blood.ssim": 0.9915337406616753,
+        "blood.compare": 0.9915337406616753,
+        "blood.compare_many": 0.9915337406616753
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.45.jpeg",
+      "expected": 0.9882576503334705,
+      "scores": {
+        "node.compareMany": 0.9882576503334705,
+        "node.compare": 0.9882576503334705,
+        "node.ssim": 0.9882576503334705,
+        "wasm.compareMany": 0.9882576503334705,
+        "wasm.compare": 0.9882576503334705,
+        "wasm.ssim": 0.9882576503334705,
+        "rust": 0.9882576503334705,
+        "blood.ssim": 0.9882576503334705,
+        "blood.compare": 0.9882576503334705,
+        "blood.compare_many": 0.9882576503334705
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.30.jpeg",
+      "expected": 0.9807941686020067,
+      "scores": {
+        "node.compareMany": 0.9807941686020067,
+        "node.compare": 0.9807941686020067,
+        "node.ssim": 0.9807941686020067,
+        "wasm.compareMany": 0.9807941686020067,
+        "wasm.compare": 0.9807941686020067,
+        "wasm.ssim": 0.9807941686020067,
+        "rust": 0.9807941686020067,
+        "blood.ssim": 0.9807941686020067,
+        "blood.compare": 0.9807941686020067,
+        "blood.compare_many": 0.9807941686020067
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.20.jpeg",
+      "expected": 0.9685534046663563,
+      "scores": {
+        "node.compareMany": 0.9685534046663563,
+        "node.compare": 0.9685534046663563,
+        "node.ssim": 0.9685534046663563,
+        "wasm.compareMany": 0.9685534046663563,
+        "wasm.compare": 0.9685534046663563,
+        "wasm.ssim": 0.9685534046663563,
+        "rust": 0.9685534046663563,
+        "blood.ssim": 0.9685534046663563,
+        "blood.compare": 0.9685534046663563,
+        "blood.compare_many": 0.9685534046663563
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.98.webp",
+      "expected": 0.9987039659159427,
+      "scores": {
+        "node.compareMany": 0.9987039659159427,
+        "node.compare": 0.9987039659159427,
+        "node.ssim": 0.9987039659159427,
+        "wasm.compareMany": 0.9987039659159427,
+        "wasm.compare": 0.9987039659159427,
+        "wasm.ssim": 0.9987039659159427,
+        "rust": 0.9987039659159427,
+        "blood.ssim": 0.9987039659159427,
+        "blood.compare": 0.9987039659159427,
+        "blood.compare_many": 0.9987039659159427
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.90.webp",
+      "expected": 0.9963682476755847,
+      "scores": {
+        "node.compareMany": 0.9963682476755847,
+        "node.compare": 0.9963682476755847,
+        "node.ssim": 0.9963682476755847,
+        "wasm.compareMany": 0.9963682476755847,
+        "wasm.compare": 0.9963682476755847,
+        "wasm.ssim": 0.9963682476755847,
+        "rust": 0.9963682476755847,
+        "blood.ssim": 0.9963682476755847,
+        "blood.compare": 0.9963682476755847,
+        "blood.compare_many": 0.9963682476755847
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.80.webp",
+      "expected": 0.9918762121192778,
+      "scores": {
+        "node.compareMany": 0.9918762121192778,
+        "node.compare": 0.9918762121192778,
+        "node.ssim": 0.9918762121192778,
+        "wasm.compareMany": 0.9918762121192778,
+        "wasm.compare": 0.9918762121192778,
+        "wasm.ssim": 0.9918762121192778,
+        "rust": 0.9918762121192778,
+        "blood.ssim": 0.9918762121192778,
+        "blood.compare": 0.9918762121192778,
+        "blood.compare_many": 0.9918762121192778
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.70.webp",
+      "expected": 0.9880497619193278,
+      "scores": {
+        "node.compareMany": 0.9880497619193278,
+        "node.compare": 0.9880497619193278,
+        "node.ssim": 0.9880497619193278,
+        "wasm.compareMany": 0.9880497619193278,
+        "wasm.compare": 0.9880497619193278,
+        "wasm.ssim": 0.9880497619193278,
+        "rust": 0.9880497619193278,
+        "blood.ssim": 0.9880497619193278,
+        "blood.compare": 0.9880497619193278,
+        "blood.compare_many": 0.9880497619193278
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.60.webp",
+      "expected": 0.9863254051109673,
+      "scores": {
+        "node.compareMany": 0.9863254051109673,
+        "node.compare": 0.9863254051109673,
+        "node.ssim": 0.9863254051109673,
+        "wasm.compareMany": 0.9863254051109673,
+        "wasm.compare": 0.9863254051109673,
+        "wasm.ssim": 0.9863254051109673,
+        "rust": 0.9863254051109673,
+        "blood.ssim": 0.9863254051109673,
+        "blood.compare": 0.9863254051109673,
+        "blood.compare_many": 0.9863254051109673
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.45.webp",
+      "expected": 0.9824654395017066,
+      "scores": {
+        "node.compareMany": 0.9824654395017066,
+        "node.compare": 0.9824654395017066,
+        "node.ssim": 0.9824654395017066,
+        "wasm.compareMany": 0.9824654395017066,
+        "wasm.compare": 0.9824654395017066,
+        "wasm.ssim": 0.9824654395017066,
+        "rust": 0.9824654395017066,
+        "blood.ssim": 0.9824654395017066,
+        "blood.compare": 0.9824654395017066,
+        "blood.compare_many": 0.9824654395017066
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.30.webp",
+      "expected": 0.9732740957923607,
+      "scores": {
+        "node.compareMany": 0.9732740957923607,
+        "node.compare": 0.9732740957923607,
+        "node.ssim": 0.9732740957923607,
+        "wasm.compareMany": 0.9732740957923607,
+        "wasm.compare": 0.9732740957923607,
+        "wasm.ssim": 0.9732740957923607,
+        "rust": 0.9732740957923607,
+        "blood.ssim": 0.9732740957923607,
+        "blood.compare": 0.9732740957923607,
+        "blood.compare_many": 0.9732740957923607
+      }
+    },
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "factor": 2,
+      "candidate": "data/photo.20.webp",
+      "expected": 0.9635236620313845,
+      "scores": {
+        "node.compareMany": 0.9635236620313845,
+        "node.compare": 0.9635236620313845,
+        "node.ssim": 0.9635236620313845,
+        "wasm.compareMany": 0.9635236620313845,
+        "wasm.compare": 0.9635236620313845,
+        "wasm.ssim": 0.9635236620313845,
+        "rust": 0.9635236620313845,
+        "blood.ssim": 0.9635236620313845,
+        "blood.compare": 0.9635236620313845,
+        "blood.compare_many": 0.9635236620313845
       }
     },
     {
@@ -2353,7 +3093,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -2370,7 +3113,10 @@
         "wasm.compareMany": 0.9998120877442713,
         "wasm.compare": 0.9998120877442713,
         "wasm.ssim": 0.9998120877442713,
-        "rust": 0.9998120877442713
+        "rust": 0.9998120877442713,
+        "blood.ssim": 0.9998120877442713,
+        "blood.compare": 0.9998120877442713,
+        "blood.compare_many": 0.9998120877442713
       }
     },
     {
@@ -2387,7 +3133,10 @@
         "wasm.compareMany": 0.9993775851479428,
         "wasm.compare": 0.9993775851479428,
         "wasm.ssim": 0.9993775851479428,
-        "rust": 0.9993775851479428
+        "rust": 0.9993775851479428,
+        "blood.ssim": 0.9993775851479428,
+        "blood.compare": 0.9993775851479428,
+        "blood.compare_many": 0.9993775851479428
       }
     },
     {
@@ -2404,7 +3153,10 @@
         "wasm.compareMany": 0.9990113305081365,
         "wasm.compare": 0.9990113305081365,
         "wasm.ssim": 0.9990113305081365,
-        "rust": 0.9990113305081365
+        "rust": 0.9990113305081365,
+        "blood.ssim": 0.9990113305081365,
+        "blood.compare": 0.9990113305081365,
+        "blood.compare_many": 0.9990113305081365
       }
     },
     {
@@ -2421,7 +3173,10 @@
         "wasm.compareMany": 0.9982828539735498,
         "wasm.compare": 0.9982828539735498,
         "wasm.ssim": 0.9982828539735498,
-        "rust": 0.9982828539735498
+        "rust": 0.9982828539735498,
+        "blood.ssim": 0.9982828539735498,
+        "blood.compare": 0.9982828539735498,
+        "blood.compare_many": 0.9982828539735498
       }
     },
     {
@@ -2438,7 +3193,10 @@
         "wasm.compareMany": 0.9969900535922058,
         "wasm.compare": 0.9969900535922058,
         "wasm.ssim": 0.9969900535922058,
-        "rust": 0.9969900535922058
+        "rust": 0.9969900535922058,
+        "blood.ssim": 0.9969900535922058,
+        "blood.compare": 0.9969900535922058,
+        "blood.compare_many": 0.9969900535922058
       }
     },
     {
@@ -2455,7 +3213,10 @@
         "wasm.compareMany": 0.995294529168553,
         "wasm.compare": 0.995294529168553,
         "wasm.ssim": 0.995294529168553,
-        "rust": 0.995294529168553
+        "rust": 0.995294529168553,
+        "blood.ssim": 0.995294529168553,
+        "blood.compare": 0.995294529168553,
+        "blood.compare_many": 0.995294529168553
       }
     },
     {
@@ -2472,7 +3233,10 @@
         "wasm.compareMany": 0.9936356307957416,
         "wasm.compare": 0.9936356307957416,
         "wasm.ssim": 0.9936356307957416,
-        "rust": 0.9936356307957416
+        "rust": 0.9936356307957416,
+        "blood.ssim": 0.9936356307957416,
+        "blood.compare": 0.9936356307957416,
+        "blood.compare_many": 0.9936356307957416
       }
     },
     {
@@ -2489,7 +3253,10 @@
         "wasm.compareMany": 0.9902673946263927,
         "wasm.compare": 0.9902673946263927,
         "wasm.ssim": 0.9902673946263927,
-        "rust": 0.9902673946263927
+        "rust": 0.9902673946263927,
+        "blood.ssim": 0.9902673946263927,
+        "blood.compare": 0.9902673946263927,
+        "blood.compare_many": 0.9902673946263927
       }
     },
     {
@@ -2506,7 +3273,10 @@
         "wasm.compareMany": 0.9994545667037473,
         "wasm.compare": 0.9994545667037473,
         "wasm.ssim": 0.9994545667037473,
-        "rust": 0.9994545667037473
+        "rust": 0.9994545667037473,
+        "blood.ssim": 0.9994545667037473,
+        "blood.compare": 0.9994545667037473,
+        "blood.compare_many": 0.9994545667037473
       }
     },
     {
@@ -2523,7 +3293,10 @@
         "wasm.compareMany": 0.9992743730103004,
         "wasm.compare": 0.9992743730103004,
         "wasm.ssim": 0.9992743730103004,
-        "rust": 0.9992743730103004
+        "rust": 0.9992743730103004,
+        "blood.ssim": 0.9992743730103004,
+        "blood.compare": 0.9992743730103004,
+        "blood.compare_many": 0.9992743730103004
       }
     },
     {
@@ -2540,7 +3313,10 @@
         "wasm.compareMany": 0.9988583954581155,
         "wasm.compare": 0.9988583954581155,
         "wasm.ssim": 0.9988583954581155,
-        "rust": 0.9988583954581155
+        "rust": 0.9988583954581155,
+        "blood.ssim": 0.9988583954581155,
+        "blood.compare": 0.9988583954581155,
+        "blood.compare_many": 0.9988583954581155
       }
     },
     {
@@ -2557,7 +3333,10 @@
         "wasm.compareMany": 0.9987709246079318,
         "wasm.compare": 0.9987709246079318,
         "wasm.ssim": 0.9987709246079318,
-        "rust": 0.9987709246079318
+        "rust": 0.9987709246079318,
+        "blood.ssim": 0.9987709246079318,
+        "blood.compare": 0.9987709246079318,
+        "blood.compare_many": 0.9987709246079318
       }
     },
     {
@@ -2574,7 +3353,10 @@
         "wasm.compareMany": 0.998510577337786,
         "wasm.compare": 0.998510577337786,
         "wasm.ssim": 0.998510577337786,
-        "rust": 0.998510577337786
+        "rust": 0.998510577337786,
+        "blood.ssim": 0.998510577337786,
+        "blood.compare": 0.998510577337786,
+        "blood.compare_many": 0.998510577337786
       }
     },
     {
@@ -2591,7 +3373,10 @@
         "wasm.compareMany": 0.9981856643463264,
         "wasm.compare": 0.9981856643463264,
         "wasm.ssim": 0.9981856643463264,
-        "rust": 0.9981856643463264
+        "rust": 0.9981856643463264,
+        "blood.ssim": 0.9981856643463264,
+        "blood.compare": 0.9981856643463264,
+        "blood.compare_many": 0.9981856643463264
       }
     },
     {
@@ -2608,7 +3393,10 @@
         "wasm.compareMany": 0.9970492664169159,
         "wasm.compare": 0.9970492664169159,
         "wasm.ssim": 0.9970492664169159,
-        "rust": 0.9970492664169159
+        "rust": 0.9970492664169159,
+        "blood.ssim": 0.9970492664169159,
+        "blood.compare": 0.9970492664169159,
+        "blood.compare_many": 0.9970492664169159
       }
     },
     {
@@ -2625,7 +3413,330 @@
         "wasm.compareMany": 0.995787742329923,
         "wasm.compare": 0.995787742329923,
         "wasm.ssim": 0.995787742329923,
-        "rust": 0.995787742329923
+        "rust": 0.995787742329923,
+        "blood.ssim": 0.995787742329923,
+        "blood.compare": 0.995787742329923,
+        "blood.compare_many": 0.995787742329923
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.98.jpeg",
+      "expected": 0.9998412776837378,
+      "scores": {
+        "node.compareMany": 0.9998412776837378,
+        "node.compare": 0.9998412776837378,
+        "node.ssim": 0.9998412776837378,
+        "wasm.compareMany": 0.9998412776837378,
+        "wasm.compare": 0.9998412776837378,
+        "wasm.ssim": 0.9998412776837378,
+        "rust": 0.9998412776837378,
+        "blood.ssim": 0.9998412776837378,
+        "blood.compare": 0.9998412776837378,
+        "blood.compare_many": 0.9998412776837378
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.90.jpeg",
+      "expected": 0.9996057131410219,
+      "scores": {
+        "node.compareMany": 0.9996057131410219,
+        "node.compare": 0.9996057131410219,
+        "node.ssim": 0.9996057131410219,
+        "wasm.compareMany": 0.9996057131410219,
+        "wasm.compare": 0.9996057131410219,
+        "wasm.ssim": 0.9996057131410219,
+        "rust": 0.9996057131410219,
+        "blood.ssim": 0.9996057131410219,
+        "blood.compare": 0.9996057131410219,
+        "blood.compare_many": 0.9996057131410219
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.80.jpeg",
+      "expected": 0.9991222519868308,
+      "scores": {
+        "node.compareMany": 0.9991222519868308,
+        "node.compare": 0.9991222519868308,
+        "node.ssim": 0.9991222519868308,
+        "wasm.compareMany": 0.9991222519868308,
+        "wasm.compare": 0.9991222519868308,
+        "wasm.ssim": 0.9991222519868308,
+        "rust": 0.9991222519868308,
+        "blood.ssim": 0.9991222519868308,
+        "blood.compare": 0.9991222519868308,
+        "blood.compare_many": 0.9991222519868308
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.70.jpeg",
+      "expected": 0.9984624961324843,
+      "scores": {
+        "node.compareMany": 0.9984624961324843,
+        "node.compare": 0.9984624961324843,
+        "node.ssim": 0.9984624961324843,
+        "wasm.compareMany": 0.9984624961324843,
+        "wasm.compare": 0.9984624961324843,
+        "wasm.ssim": 0.9984624961324843,
+        "rust": 0.9984624961324843,
+        "blood.ssim": 0.9984624961324843,
+        "blood.compare": 0.9984624961324843,
+        "blood.compare_many": 0.9984624961324843
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.60.jpeg",
+      "expected": 0.9980799352543471,
+      "scores": {
+        "node.compareMany": 0.9980799352543471,
+        "node.compare": 0.9980799352543471,
+        "node.ssim": 0.9980799352543471,
+        "wasm.compareMany": 0.9980799352543471,
+        "wasm.compare": 0.9980799352543471,
+        "wasm.ssim": 0.9980799352543471,
+        "rust": 0.9980799352543471,
+        "blood.ssim": 0.9980799352543471,
+        "blood.compare": 0.9980799352543471,
+        "blood.compare_many": 0.9980799352543471
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.45.jpeg",
+      "expected": 0.9977586517069627,
+      "scores": {
+        "node.compareMany": 0.9977586517069627,
+        "node.compare": 0.9977586517069627,
+        "node.ssim": 0.9977586517069627,
+        "wasm.compareMany": 0.9977586517069627,
+        "wasm.compare": 0.9977586517069627,
+        "wasm.ssim": 0.9977586517069627,
+        "rust": 0.9977586517069627,
+        "blood.ssim": 0.9977586517069627,
+        "blood.compare": 0.9977586517069627,
+        "blood.compare_many": 0.9977586517069627
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.30.jpeg",
+      "expected": 0.9947653890243479,
+      "scores": {
+        "node.compareMany": 0.9947653890243479,
+        "node.compare": 0.9947653890243479,
+        "node.ssim": 0.9947653890243479,
+        "wasm.compareMany": 0.9947653890243479,
+        "wasm.compare": 0.9947653890243479,
+        "wasm.ssim": 0.9947653890243479,
+        "rust": 0.9947653890243479,
+        "blood.ssim": 0.9947653890243479,
+        "blood.compare": 0.9947653890243479,
+        "blood.compare_many": 0.9947653890243479
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.20.jpeg",
+      "expected": 0.9948858493436731,
+      "scores": {
+        "node.compareMany": 0.9948858493436731,
+        "node.compare": 0.9948858493436731,
+        "node.ssim": 0.9948858493436731,
+        "wasm.compareMany": 0.9948858493436731,
+        "wasm.compare": 0.9948858493436731,
+        "wasm.ssim": 0.9948858493436731,
+        "rust": 0.9948858493436731,
+        "blood.ssim": 0.9948858493436731,
+        "blood.compare": 0.9948858493436731,
+        "blood.compare_many": 0.9948858493436731
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.98.webp",
+      "expected": 0.9996091216337882,
+      "scores": {
+        "node.compareMany": 0.9996091216337882,
+        "node.compare": 0.9996091216337882,
+        "node.ssim": 0.9996091216337882,
+        "wasm.compareMany": 0.9996091216337882,
+        "wasm.compare": 0.9996091216337882,
+        "wasm.ssim": 0.9996091216337882,
+        "rust": 0.9996091216337882,
+        "blood.ssim": 0.9996091216337882,
+        "blood.compare": 0.9996091216337882,
+        "blood.compare_many": 0.9996091216337882
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.90.webp",
+      "expected": 0.9994086144705375,
+      "scores": {
+        "node.compareMany": 0.9994086144705375,
+        "node.compare": 0.9994086144705375,
+        "node.ssim": 0.9994086144705375,
+        "wasm.compareMany": 0.9994086144705375,
+        "wasm.compare": 0.9994086144705375,
+        "wasm.ssim": 0.9994086144705375,
+        "rust": 0.9994086144705375,
+        "blood.ssim": 0.9994086144705375,
+        "blood.compare": 0.9994086144705375,
+        "blood.compare_many": 0.9994086144705375
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.80.webp",
+      "expected": 0.9990586056232873,
+      "scores": {
+        "node.compareMany": 0.9990586056232873,
+        "node.compare": 0.9990586056232873,
+        "node.ssim": 0.9990586056232873,
+        "wasm.compareMany": 0.9990586056232873,
+        "wasm.compare": 0.9990586056232873,
+        "wasm.ssim": 0.9990586056232873,
+        "rust": 0.9990586056232873,
+        "blood.ssim": 0.9990586056232873,
+        "blood.compare": 0.9990586056232873,
+        "blood.compare_many": 0.9990586056232873
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.70.webp",
+      "expected": 0.9988009666178511,
+      "scores": {
+        "node.compareMany": 0.9988009666178511,
+        "node.compare": 0.9988009666178511,
+        "node.ssim": 0.9988009666178511,
+        "wasm.compareMany": 0.9988009666178511,
+        "wasm.compare": 0.9988009666178511,
+        "wasm.ssim": 0.9988009666178511,
+        "rust": 0.9988009666178511,
+        "blood.ssim": 0.9988009666178511,
+        "blood.compare": 0.9988009666178511,
+        "blood.compare_many": 0.9988009666178511
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.60.webp",
+      "expected": 0.9985169874249493,
+      "scores": {
+        "node.compareMany": 0.9985169874249493,
+        "node.compare": 0.9985169874249493,
+        "node.ssim": 0.9985169874249493,
+        "wasm.compareMany": 0.9985169874249493,
+        "wasm.compare": 0.9985169874249493,
+        "wasm.ssim": 0.9985169874249493,
+        "rust": 0.9985169874249493,
+        "blood.ssim": 0.9985169874249493,
+        "blood.compare": 0.9985169874249493,
+        "blood.compare_many": 0.9985169874249493
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.45.webp",
+      "expected": 0.9982989422118204,
+      "scores": {
+        "node.compareMany": 0.9982989422118204,
+        "node.compare": 0.9982989422118204,
+        "node.ssim": 0.9982989422118204,
+        "wasm.compareMany": 0.9982989422118204,
+        "wasm.compare": 0.9982989422118204,
+        "wasm.ssim": 0.9982989422118204,
+        "rust": 0.9982989422118204,
+        "blood.ssim": 0.9982989422118204,
+        "blood.compare": 0.9982989422118204,
+        "blood.compare_many": 0.9982989422118204
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.30.webp",
+      "expected": 0.9974922055764858,
+      "scores": {
+        "node.compareMany": 0.9974922055764858,
+        "node.compare": 0.9974922055764858,
+        "node.ssim": 0.9974922055764858,
+        "wasm.compareMany": 0.9974922055764858,
+        "wasm.compare": 0.9974922055764858,
+        "wasm.ssim": 0.9974922055764858,
+        "rust": 0.9974922055764858,
+        "blood.ssim": 0.9974922055764858,
+        "blood.compare": 0.9974922055764858,
+        "blood.compare_many": 0.9974922055764858
+      }
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "factor": 4,
+      "candidate": "data/ui.20.webp",
+      "expected": 0.9961047693141878,
+      "scores": {
+        "node.compareMany": 0.9961047693141878,
+        "node.compare": 0.9961047693141878,
+        "node.ssim": 0.9961047693141878,
+        "wasm.compareMany": 0.9961047693141878,
+        "wasm.compare": 0.9961047693141878,
+        "wasm.ssim": 0.9961047693141878,
+        "rust": 0.9961047693141878,
+        "blood.ssim": 0.9961047693141878,
+        "blood.compare": 0.9961047693141878,
+        "blood.compare_many": 0.9961047693141878
       }
     },
     {
@@ -2642,7 +3753,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -2659,7 +3773,10 @@
         "wasm.compareMany": 0.9947854392278106,
         "wasm.compare": 0.9947854392278106,
         "wasm.ssim": 0.9947854392278106,
-        "rust": 0.9947854392278106
+        "rust": 0.9947854392278106,
+        "blood.ssim": 0.9947854392278106,
+        "blood.compare": 0.9947854392278106,
+        "blood.compare_many": 0.9947854392278106
       }
     },
     {
@@ -2676,7 +3793,10 @@
         "wasm.compareMany": 0.994073861320839,
         "wasm.compare": 0.994073861320839,
         "wasm.ssim": 0.994073861320839,
-        "rust": 0.994073861320839
+        "rust": 0.994073861320839,
+        "blood.ssim": 0.994073861320839,
+        "blood.compare": 0.994073861320839,
+        "blood.compare_many": 0.994073861320839
       }
     },
     {
@@ -2693,7 +3813,10 @@
         "wasm.compareMany": 0.9933105645966592,
         "wasm.compare": 0.9933105645966592,
         "wasm.ssim": 0.9933105645966592,
-        "rust": 0.9933105645966592
+        "rust": 0.9933105645966592,
+        "blood.ssim": 0.9933105645966592,
+        "blood.compare": 0.9933105645966592,
+        "blood.compare_many": 0.9933105645966592
       }
     },
     {
@@ -2710,7 +3833,10 @@
         "wasm.compareMany": 0.9925228768896589,
         "wasm.compare": 0.9925228768896589,
         "wasm.ssim": 0.9925228768896589,
-        "rust": 0.9925228768896589
+        "rust": 0.9925228768896589,
+        "blood.ssim": 0.9925228768896589,
+        "blood.compare": 0.9925228768896589,
+        "blood.compare_many": 0.9925228768896589
       }
     },
     {
@@ -2727,7 +3853,10 @@
         "wasm.compareMany": 0.9909852467632351,
         "wasm.compare": 0.9909852467632351,
         "wasm.ssim": 0.9909852467632351,
-        "rust": 0.9909852467632351
+        "rust": 0.9909852467632351,
+        "blood.ssim": 0.9909852467632351,
+        "blood.compare": 0.9909852467632351,
+        "blood.compare_many": 0.9909852467632351
       }
     },
     {
@@ -2744,7 +3873,10 @@
         "wasm.compareMany": 0.9884784027329524,
         "wasm.compare": 0.9884784027329524,
         "wasm.ssim": 0.9884784027329524,
-        "rust": 0.9884784027329524
+        "rust": 0.9884784027329524,
+        "blood.ssim": 0.9884784027329524,
+        "blood.compare": 0.9884784027329524,
+        "blood.compare_many": 0.9884784027329524
       }
     },
     {
@@ -2761,7 +3893,10 @@
         "wasm.compareMany": 0.9822120794235517,
         "wasm.compare": 0.9822120794235517,
         "wasm.ssim": 0.9822120794235517,
-        "rust": 0.9822120794235517
+        "rust": 0.9822120794235517,
+        "blood.ssim": 0.9822120794235517,
+        "blood.compare": 0.9822120794235517,
+        "blood.compare_many": 0.9822120794235517
       }
     },
     {
@@ -2778,7 +3913,10 @@
         "wasm.compareMany": 0.9691078382588015,
         "wasm.compare": 0.9691078382588015,
         "wasm.ssim": 0.9691078382588015,
-        "rust": 0.9691078382588015
+        "rust": 0.9691078382588015,
+        "blood.ssim": 0.9691078382588015,
+        "blood.compare": 0.9691078382588015,
+        "blood.compare_many": 0.9691078382588015
       }
     },
     {
@@ -2795,7 +3933,10 @@
         "wasm.compareMany": 0.9947918476942207,
         "wasm.compare": 0.9947918476942207,
         "wasm.ssim": 0.9947918476942207,
-        "rust": 0.9947918476942207
+        "rust": 0.9947918476942207,
+        "blood.ssim": 0.9947918476942207,
+        "blood.compare": 0.9947918476942207,
+        "blood.compare_many": 0.9947918476942207
       }
     },
     {
@@ -2812,7 +3953,10 @@
         "wasm.compareMany": 0.9940918049192762,
         "wasm.compare": 0.9940918049192762,
         "wasm.ssim": 0.9940918049192762,
-        "rust": 0.9940918049192762
+        "rust": 0.9940918049192762,
+        "blood.ssim": 0.9940918049192762,
+        "blood.compare": 0.9940918049192762,
+        "blood.compare_many": 0.9940918049192762
       }
     },
     {
@@ -2829,7 +3973,10 @@
         "wasm.compareMany": 0.9930681494529401,
         "wasm.compare": 0.9930681494529401,
         "wasm.ssim": 0.9930681494529401,
-        "rust": 0.9930681494529401
+        "rust": 0.9930681494529401,
+        "blood.ssim": 0.9930681494529401,
+        "blood.compare": 0.9930681494529401,
+        "blood.compare_many": 0.9930681494529401
       }
     },
     {
@@ -2846,7 +3993,10 @@
         "wasm.compareMany": 0.9923937686219627,
         "wasm.compare": 0.9923937686219627,
         "wasm.ssim": 0.9923937686219627,
-        "rust": 0.9923937686219627
+        "rust": 0.9923937686219627,
+        "blood.ssim": 0.9923937686219627,
+        "blood.compare": 0.9923937686219627,
+        "blood.compare_many": 0.9923937686219627
       }
     },
     {
@@ -2863,7 +4013,10 @@
         "wasm.compareMany": 0.9915514941684872,
         "wasm.compare": 0.9915514941684872,
         "wasm.ssim": 0.9915514941684872,
-        "rust": 0.9915514941684872
+        "rust": 0.9915514941684872,
+        "blood.ssim": 0.9915514941684872,
+        "blood.compare": 0.9915514941684872,
+        "blood.compare_many": 0.9915514941684872
       }
     },
     {
@@ -2880,7 +4033,10 @@
         "wasm.compareMany": 0.9910485580873152,
         "wasm.compare": 0.9910485580873152,
         "wasm.ssim": 0.9910485580873152,
-        "rust": 0.9910485580873152
+        "rust": 0.9910485580873152,
+        "blood.ssim": 0.9910485580873152,
+        "blood.compare": 0.9910485580873152,
+        "blood.compare_many": 0.9910485580873152
       }
     },
     {
@@ -2897,7 +4053,10 @@
         "wasm.compareMany": 0.9887552901033745,
         "wasm.compare": 0.9887552901033745,
         "wasm.ssim": 0.9887552901033745,
-        "rust": 0.9887552901033745
+        "rust": 0.9887552901033745,
+        "blood.ssim": 0.9887552901033745,
+        "blood.compare": 0.9887552901033745,
+        "blood.compare_many": 0.9887552901033745
       }
     },
     {
@@ -2914,7 +4073,330 @@
         "wasm.compareMany": 0.9836166561728712,
         "wasm.compare": 0.9836166561728712,
         "wasm.ssim": 0.9836166561728712,
-        "rust": 0.9836166561728712
+        "rust": 0.9836166561728712,
+        "blood.ssim": 0.9836166561728712,
+        "blood.compare": 0.9836166561728712,
+        "blood.compare_many": 0.9836166561728712
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.98.jpeg",
+      "expected": 0.9948639663652542,
+      "scores": {
+        "node.compareMany": 0.9948639663652542,
+        "node.compare": 0.9948639663652542,
+        "node.ssim": 0.9948639663652542,
+        "wasm.compareMany": 0.9948639663652542,
+        "wasm.compare": 0.9948639663652542,
+        "wasm.ssim": 0.9948639663652542,
+        "rust": 0.9948639663652542,
+        "blood.ssim": 0.9948639663652542,
+        "blood.compare": 0.9948639663652542,
+        "blood.compare_many": 0.9948639663652542
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.90.jpeg",
+      "expected": 0.9946003913931791,
+      "scores": {
+        "node.compareMany": 0.9946003913931791,
+        "node.compare": 0.9946003913931791,
+        "node.ssim": 0.9946003913931791,
+        "wasm.compareMany": 0.9946003913931791,
+        "wasm.compare": 0.9946003913931791,
+        "wasm.ssim": 0.9946003913931791,
+        "rust": 0.9946003913931791,
+        "blood.ssim": 0.9946003913931791,
+        "blood.compare": 0.9946003913931791,
+        "blood.compare_many": 0.9946003913931791
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.80.jpeg",
+      "expected": 0.9935753697908353,
+      "scores": {
+        "node.compareMany": 0.9935753697908353,
+        "node.compare": 0.9935753697908353,
+        "node.ssim": 0.9935753697908353,
+        "wasm.compareMany": 0.9935753697908353,
+        "wasm.compare": 0.9935753697908353,
+        "wasm.ssim": 0.9935753697908353,
+        "rust": 0.9935753697908353,
+        "blood.ssim": 0.9935753697908353,
+        "blood.compare": 0.9935753697908353,
+        "blood.compare_many": 0.9935753697908353
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.70.jpeg",
+      "expected": 0.9925893168281539,
+      "scores": {
+        "node.compareMany": 0.9925893168281539,
+        "node.compare": 0.9925893168281539,
+        "node.ssim": 0.9925893168281539,
+        "wasm.compareMany": 0.9925893168281539,
+        "wasm.compare": 0.9925893168281539,
+        "wasm.ssim": 0.9925893168281539,
+        "rust": 0.9925893168281539,
+        "blood.ssim": 0.9925893168281539,
+        "blood.compare": 0.9925893168281539,
+        "blood.compare_many": 0.9925893168281539
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.60.jpeg",
+      "expected": 0.9919535194442346,
+      "scores": {
+        "node.compareMany": 0.9919535194442346,
+        "node.compare": 0.9919535194442346,
+        "node.ssim": 0.9919535194442346,
+        "wasm.compareMany": 0.9919535194442346,
+        "wasm.compare": 0.9919535194442346,
+        "wasm.ssim": 0.9919535194442346,
+        "rust": 0.9919535194442346,
+        "blood.ssim": 0.9919535194442346,
+        "blood.compare": 0.9919535194442346,
+        "blood.compare_many": 0.9919535194442346
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.45.jpeg",
+      "expected": 0.9904683060841382,
+      "scores": {
+        "node.compareMany": 0.9904683060841382,
+        "node.compare": 0.9904683060841382,
+        "node.ssim": 0.9904683060841382,
+        "wasm.compareMany": 0.9904683060841382,
+        "wasm.compare": 0.9904683060841382,
+        "wasm.ssim": 0.9904683060841382,
+        "rust": 0.9904683060841382,
+        "blood.ssim": 0.9904683060841382,
+        "blood.compare": 0.9904683060841382,
+        "blood.compare_many": 0.9904683060841382
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.30.jpeg",
+      "expected": 0.9857617929443115,
+      "scores": {
+        "node.compareMany": 0.9857617929443115,
+        "node.compare": 0.9857617929443115,
+        "node.ssim": 0.9857617929443115,
+        "wasm.compareMany": 0.9857617929443115,
+        "wasm.compare": 0.9857617929443115,
+        "wasm.ssim": 0.9857617929443115,
+        "rust": 0.9857617929443115,
+        "blood.ssim": 0.9857617929443115,
+        "blood.compare": 0.9857617929443115,
+        "blood.compare_many": 0.9857617929443115
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.20.jpeg",
+      "expected": 0.9781204736971855,
+      "scores": {
+        "node.compareMany": 0.9781204736971855,
+        "node.compare": 0.9781204736971855,
+        "node.ssim": 0.9781204736971855,
+        "wasm.compareMany": 0.9781204736971855,
+        "wasm.compare": 0.9781204736971855,
+        "wasm.ssim": 0.9781204736971855,
+        "rust": 0.9781204736971855,
+        "blood.ssim": 0.9781204736971855,
+        "blood.compare": 0.9781204736971855,
+        "blood.compare_many": 0.9781204736971855
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.98.webp",
+      "expected": 0.9947322417303598,
+      "scores": {
+        "node.compareMany": 0.9947322417303598,
+        "node.compare": 0.9947322417303598,
+        "node.ssim": 0.9947322417303598,
+        "wasm.compareMany": 0.9947322417303598,
+        "wasm.compare": 0.9947322417303598,
+        "wasm.ssim": 0.9947322417303598,
+        "rust": 0.9947322417303598,
+        "blood.ssim": 0.9947322417303598,
+        "blood.compare": 0.9947322417303598,
+        "blood.compare_many": 0.9947322417303598
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.90.webp",
+      "expected": 0.9945936962588311,
+      "scores": {
+        "node.compareMany": 0.9945936962588311,
+        "node.compare": 0.9945936962588311,
+        "node.ssim": 0.9945936962588311,
+        "wasm.compareMany": 0.9945936962588311,
+        "wasm.compare": 0.9945936962588311,
+        "wasm.ssim": 0.9945936962588311,
+        "rust": 0.9945936962588311,
+        "blood.ssim": 0.9945936962588311,
+        "blood.compare": 0.9945936962588311,
+        "blood.compare_many": 0.9945936962588311
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.80.webp",
+      "expected": 0.9937562842180607,
+      "scores": {
+        "node.compareMany": 0.9937562842180607,
+        "node.compare": 0.9937562842180607,
+        "node.ssim": 0.9937562842180607,
+        "wasm.compareMany": 0.9937562842180607,
+        "wasm.compare": 0.9937562842180607,
+        "wasm.ssim": 0.9937562842180607,
+        "rust": 0.9937562842180607,
+        "blood.ssim": 0.9937562842180607,
+        "blood.compare": 0.9937562842180607,
+        "blood.compare_many": 0.9937562842180607
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.70.webp",
+      "expected": 0.9922928269053488,
+      "scores": {
+        "node.compareMany": 0.9922928269053488,
+        "node.compare": 0.9922928269053488,
+        "node.ssim": 0.9922928269053488,
+        "wasm.compareMany": 0.9922928269053488,
+        "wasm.compare": 0.9922928269053488,
+        "wasm.ssim": 0.9922928269053488,
+        "rust": 0.9922928269053488,
+        "blood.ssim": 0.9922928269053488,
+        "blood.compare": 0.9922928269053488,
+        "blood.compare_many": 0.9922928269053488
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.60.webp",
+      "expected": 0.9921832352291119,
+      "scores": {
+        "node.compareMany": 0.9921832352291119,
+        "node.compare": 0.9921832352291119,
+        "node.ssim": 0.9921832352291119,
+        "wasm.compareMany": 0.9921832352291119,
+        "wasm.compare": 0.9921832352291119,
+        "wasm.ssim": 0.9921832352291119,
+        "rust": 0.9921832352291119,
+        "blood.ssim": 0.9921832352291119,
+        "blood.compare": 0.9921832352291119,
+        "blood.compare_many": 0.9921832352291119
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.45.webp",
+      "expected": 0.9914019044017035,
+      "scores": {
+        "node.compareMany": 0.9914019044017035,
+        "node.compare": 0.9914019044017035,
+        "node.ssim": 0.9914019044017035,
+        "wasm.compareMany": 0.9914019044017035,
+        "wasm.compare": 0.9914019044017035,
+        "wasm.ssim": 0.9914019044017035,
+        "rust": 0.9914019044017035,
+        "blood.ssim": 0.9914019044017035,
+        "blood.compare": 0.9914019044017035,
+        "blood.compare_many": 0.9914019044017035
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.30.webp",
+      "expected": 0.9901914646210741,
+      "scores": {
+        "node.compareMany": 0.9901914646210741,
+        "node.compare": 0.9901914646210741,
+        "node.ssim": 0.9901914646210741,
+        "wasm.compareMany": 0.9901914646210741,
+        "wasm.compare": 0.9901914646210741,
+        "wasm.ssim": 0.9901914646210741,
+        "rust": 0.9901914646210741,
+        "blood.ssim": 0.9901914646210741,
+        "blood.compare": 0.9901914646210741,
+        "blood.compare_many": 0.9901914646210741
+      }
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "factor": 3,
+      "candidate": "data/tiles.20.webp",
+      "expected": 0.9859729419713875,
+      "scores": {
+        "node.compareMany": 0.9859729419713875,
+        "node.compare": 0.9859729419713875,
+        "node.ssim": 0.9859729419713875,
+        "wasm.compareMany": 0.9859729419713875,
+        "wasm.compare": 0.9859729419713875,
+        "wasm.ssim": 0.9859729419713875,
+        "rust": 0.9859729419713875,
+        "blood.ssim": 0.9859729419713875,
+        "blood.compare": 0.9859729419713875,
+        "blood.compare_many": 0.9859729419713875
       }
     },
     {
@@ -2931,7 +4413,10 @@
         "wasm.compareMany": 1,
         "wasm.compare": 1,
         "wasm.ssim": 1,
-        "rust": 1
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
       }
     },
     {
@@ -2948,7 +4433,10 @@
         "wasm.compareMany": 0.9999932555343425,
         "wasm.compare": 0.9999932555343425,
         "wasm.ssim": 0.9999932555343425,
-        "rust": 0.9999932555343425
+        "rust": 0.9999932555343425,
+        "blood.ssim": 0.9999932555343425,
+        "blood.compare": 0.9999932555343425,
+        "blood.compare_many": 0.9999932555343425
       }
     },
     {
@@ -2965,7 +4453,10 @@
         "wasm.compareMany": 0.9999782622013883,
         "wasm.compare": 0.9999782622013883,
         "wasm.ssim": 0.9999782622013883,
-        "rust": 0.9999782622013883
+        "rust": 0.9999782622013883,
+        "blood.ssim": 0.9999782622013883,
+        "blood.compare": 0.9999782622013883,
+        "blood.compare_many": 0.9999782622013883
       }
     },
     {
@@ -2982,7 +4473,10 @@
         "wasm.compareMany": 0.9999529336284857,
         "wasm.compare": 0.9999529336284857,
         "wasm.ssim": 0.9999529336284857,
-        "rust": 0.9999529336284857
+        "rust": 0.9999529336284857,
+        "blood.ssim": 0.9999529336284857,
+        "blood.compare": 0.9999529336284857,
+        "blood.compare_many": 0.9999529336284857
       }
     },
     {
@@ -2999,7 +4493,10 @@
         "wasm.compareMany": 0.999923478462238,
         "wasm.compare": 0.999923478462238,
         "wasm.ssim": 0.999923478462238,
-        "rust": 0.999923478462238
+        "rust": 0.999923478462238,
+        "blood.ssim": 0.999923478462238,
+        "blood.compare": 0.999923478462238,
+        "blood.compare_many": 0.999923478462238
       }
     },
     {
@@ -3016,7 +4513,10 @@
         "wasm.compareMany": 0.9998640484076575,
         "wasm.compare": 0.9998640484076575,
         "wasm.ssim": 0.9998640484076575,
-        "rust": 0.9998640484076575
+        "rust": 0.9998640484076575,
+        "blood.ssim": 0.9998640484076575,
+        "blood.compare": 0.9998640484076575,
+        "blood.compare_many": 0.9998640484076575
       }
     },
     {
@@ -3033,7 +4533,10 @@
         "wasm.compareMany": 0.9997445966489671,
         "wasm.compare": 0.9997445966489671,
         "wasm.ssim": 0.9997445966489671,
-        "rust": 0.9997445966489671
+        "rust": 0.9997445966489671,
+        "blood.ssim": 0.9997445966489671,
+        "blood.compare": 0.9997445966489671,
+        "blood.compare_many": 0.9997445966489671
       }
     },
     {
@@ -3050,7 +4553,10 @@
         "wasm.compareMany": 0.9995612673137588,
         "wasm.compare": 0.9995612673137588,
         "wasm.ssim": 0.9995612673137588,
-        "rust": 0.9995612673137588
+        "rust": 0.9995612673137588,
+        "blood.ssim": 0.9995612673137588,
+        "blood.compare": 0.9995612673137588,
+        "blood.compare_many": 0.9995612673137588
       }
     },
     {
@@ -3067,7 +4573,10 @@
         "wasm.compareMany": 0.9989101001735323,
         "wasm.compare": 0.9989101001735323,
         "wasm.ssim": 0.9989101001735323,
-        "rust": 0.9989101001735323
+        "rust": 0.9989101001735323,
+        "blood.ssim": 0.9989101001735323,
+        "blood.compare": 0.9989101001735323,
+        "blood.compare_many": 0.9989101001735323
       }
     },
     {
@@ -3084,7 +4593,10 @@
         "wasm.compareMany": 0.9999584037867979,
         "wasm.compare": 0.9999584037867979,
         "wasm.ssim": 0.9999584037867979,
-        "rust": 0.9999584037867979
+        "rust": 0.9999584037867979,
+        "blood.ssim": 0.9999584037867979,
+        "blood.compare": 0.9999584037867979,
+        "blood.compare_many": 0.9999584037867979
       }
     },
     {
@@ -3101,7 +4613,10 @@
         "wasm.compareMany": 0.9998984207889017,
         "wasm.compare": 0.9998984207889017,
         "wasm.ssim": 0.9998984207889017,
-        "rust": 0.9998984207889017
+        "rust": 0.9998984207889017,
+        "blood.ssim": 0.9998984207889017,
+        "blood.compare": 0.9998984207889017,
+        "blood.compare_many": 0.9998984207889017
       }
     },
     {
@@ -3118,7 +4633,10 @@
         "wasm.compareMany": 0.9997914926863817,
         "wasm.compare": 0.9997914926863817,
         "wasm.ssim": 0.9997914926863817,
-        "rust": 0.9997914926863817
+        "rust": 0.9997914926863817,
+        "blood.ssim": 0.9997914926863817,
+        "blood.compare": 0.9997914926863817,
+        "blood.compare_many": 0.9997914926863817
       }
     },
     {
@@ -3135,7 +4653,10 @@
         "wasm.compareMany": 0.9997353679243663,
         "wasm.compare": 0.9997353679243663,
         "wasm.ssim": 0.9997353679243663,
-        "rust": 0.9997353679243663
+        "rust": 0.9997353679243663,
+        "blood.ssim": 0.9997353679243663,
+        "blood.compare": 0.9997353679243663,
+        "blood.compare_many": 0.9997353679243663
       }
     },
     {
@@ -3152,7 +4673,10 @@
         "wasm.compareMany": 0.999619579186487,
         "wasm.compare": 0.999619579186487,
         "wasm.ssim": 0.999619579186487,
-        "rust": 0.999619579186487
+        "rust": 0.999619579186487,
+        "blood.ssim": 0.999619579186487,
+        "blood.compare": 0.999619579186487,
+        "blood.compare_many": 0.999619579186487
       }
     },
     {
@@ -3169,7 +4693,10 @@
         "wasm.compareMany": 0.999447625055271,
         "wasm.compare": 0.999447625055271,
         "wasm.ssim": 0.999447625055271,
-        "rust": 0.999447625055271
+        "rust": 0.999447625055271,
+        "blood.ssim": 0.999447625055271,
+        "blood.compare": 0.999447625055271,
+        "blood.compare_many": 0.999447625055271
       }
     },
     {
@@ -3186,7 +4713,10 @@
         "wasm.compareMany": 0.9992560725372279,
         "wasm.compare": 0.9992560725372279,
         "wasm.ssim": 0.9992560725372279,
-        "rust": 0.9992560725372279
+        "rust": 0.9992560725372279,
+        "blood.ssim": 0.9992560725372279,
+        "blood.compare": 0.9992560725372279,
+        "blood.compare_many": 0.9992560725372279
       }
     },
     {
@@ -3203,7 +4733,330 @@
         "wasm.compareMany": 0.9988699883671526,
         "wasm.compare": 0.9988699883671526,
         "wasm.ssim": 0.9988699883671526,
-        "rust": 0.9988699883671526
+        "rust": 0.9988699883671526,
+        "blood.ssim": 0.9988699883671526,
+        "blood.compare": 0.9988699883671526,
+        "blood.compare_many": 0.9988699883671526
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.98.jpeg",
+      "expected": 0.9999947833548218,
+      "scores": {
+        "node.compareMany": 0.9999947833548218,
+        "node.compare": 0.9999947833548218,
+        "node.ssim": 0.9999947833548218,
+        "wasm.compareMany": 0.9999947833548218,
+        "wasm.compare": 0.9999947833548218,
+        "wasm.ssim": 0.9999947833548218,
+        "rust": 0.9999947833548218,
+        "blood.ssim": 0.9999947833548218,
+        "blood.compare": 0.9999947833548218,
+        "blood.compare_many": 0.9999947833548218
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.90.jpeg",
+      "expected": 0.9999867560495023,
+      "scores": {
+        "node.compareMany": 0.9999867560495023,
+        "node.compare": 0.9999867560495023,
+        "node.ssim": 0.9999867560495023,
+        "wasm.compareMany": 0.9999867560495023,
+        "wasm.compare": 0.9999867560495023,
+        "wasm.ssim": 0.9999867560495023,
+        "rust": 0.9999867560495023,
+        "blood.ssim": 0.9999867560495023,
+        "blood.compare": 0.9999867560495023,
+        "blood.compare_many": 0.9999867560495023
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.80.jpeg",
+      "expected": 0.9999696948613845,
+      "scores": {
+        "node.compareMany": 0.9999696948613845,
+        "node.compare": 0.9999696948613845,
+        "node.ssim": 0.9999696948613845,
+        "wasm.compareMany": 0.9999696948613845,
+        "wasm.compare": 0.9999696948613845,
+        "wasm.ssim": 0.9999696948613845,
+        "rust": 0.9999696948613845,
+        "blood.ssim": 0.9999696948613845,
+        "blood.compare": 0.9999696948613845,
+        "blood.compare_many": 0.9999696948613845
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.70.jpeg",
+      "expected": 0.9999327951518965,
+      "scores": {
+        "node.compareMany": 0.9999327951518965,
+        "node.compare": 0.9999327951518965,
+        "node.ssim": 0.9999327951518965,
+        "wasm.compareMany": 0.9999327951518965,
+        "wasm.compare": 0.9999327951518965,
+        "wasm.ssim": 0.9999327951518965,
+        "rust": 0.9999327951518965,
+        "blood.ssim": 0.9999327951518965,
+        "blood.compare": 0.9999327951518965,
+        "blood.compare_many": 0.9999327951518965
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.60.jpeg",
+      "expected": 0.9999006918195142,
+      "scores": {
+        "node.compareMany": 0.9999006918195142,
+        "node.compare": 0.9999006918195142,
+        "node.ssim": 0.9999006918195142,
+        "wasm.compareMany": 0.9999006918195142,
+        "wasm.compare": 0.9999006918195142,
+        "wasm.ssim": 0.9999006918195142,
+        "rust": 0.9999006918195142,
+        "blood.ssim": 0.9999006918195142,
+        "blood.compare": 0.9999006918195142,
+        "blood.compare_many": 0.9999006918195142
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.45.jpeg",
+      "expected": 0.99983362262684,
+      "scores": {
+        "node.compareMany": 0.99983362262684,
+        "node.compare": 0.99983362262684,
+        "node.ssim": 0.99983362262684,
+        "wasm.compareMany": 0.99983362262684,
+        "wasm.compare": 0.99983362262684,
+        "wasm.ssim": 0.99983362262684,
+        "rust": 0.99983362262684,
+        "blood.ssim": 0.99983362262684,
+        "blood.compare": 0.99983362262684,
+        "blood.compare_many": 0.99983362262684
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.30.jpeg",
+      "expected": 0.9996658327450135,
+      "scores": {
+        "node.compareMany": 0.9996658327450135,
+        "node.compare": 0.9996658327450135,
+        "node.ssim": 0.9996658327450135,
+        "wasm.compareMany": 0.9996658327450135,
+        "wasm.compare": 0.9996658327450135,
+        "wasm.ssim": 0.9996658327450135,
+        "rust": 0.9996658327450135,
+        "blood.ssim": 0.9996658327450135,
+        "blood.compare": 0.9996658327450135,
+        "blood.compare_many": 0.9996658327450135
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.20.jpeg",
+      "expected": 0.9993522840671516,
+      "scores": {
+        "node.compareMany": 0.9993522840671516,
+        "node.compare": 0.9993522840671516,
+        "node.ssim": 0.9993522840671516,
+        "wasm.compareMany": 0.9993522840671516,
+        "wasm.compare": 0.9993522840671516,
+        "wasm.ssim": 0.9993522840671516,
+        "rust": 0.9993522840671516,
+        "blood.ssim": 0.9993522840671516,
+        "blood.compare": 0.9993522840671516,
+        "blood.compare_many": 0.9993522840671516
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.98.webp",
+      "expected": 0.9999678219676053,
+      "scores": {
+        "node.compareMany": 0.9999678219676053,
+        "node.compare": 0.9999678219676053,
+        "node.ssim": 0.9999678219676053,
+        "wasm.compareMany": 0.9999678219676053,
+        "wasm.compare": 0.9999678219676053,
+        "wasm.ssim": 0.9999678219676053,
+        "rust": 0.9999678219676053,
+        "blood.ssim": 0.9999678219676053,
+        "blood.compare": 0.9999678219676053,
+        "blood.compare_many": 0.9999678219676053
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.90.webp",
+      "expected": 0.9999330305413737,
+      "scores": {
+        "node.compareMany": 0.9999330305413737,
+        "node.compare": 0.9999330305413737,
+        "node.ssim": 0.9999330305413737,
+        "wasm.compareMany": 0.9999330305413737,
+        "wasm.compare": 0.9999330305413737,
+        "wasm.ssim": 0.9999330305413737,
+        "rust": 0.9999330305413737,
+        "blood.ssim": 0.9999330305413737,
+        "blood.compare": 0.9999330305413737,
+        "blood.compare_many": 0.9999330305413737
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.80.webp",
+      "expected": 0.9998478186788886,
+      "scores": {
+        "node.compareMany": 0.9998478186788886,
+        "node.compare": 0.9998478186788886,
+        "node.ssim": 0.9998478186788886,
+        "wasm.compareMany": 0.9998478186788886,
+        "wasm.compare": 0.9998478186788886,
+        "wasm.ssim": 0.9998478186788886,
+        "rust": 0.9998478186788886,
+        "blood.ssim": 0.9998478186788886,
+        "blood.compare": 0.9998478186788886,
+        "blood.compare_many": 0.9998478186788886
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.70.webp",
+      "expected": 0.9997627637630173,
+      "scores": {
+        "node.compareMany": 0.9997627637630173,
+        "node.compare": 0.9997627637630173,
+        "node.ssim": 0.9997627637630173,
+        "wasm.compareMany": 0.9997627637630173,
+        "wasm.compare": 0.9997627637630173,
+        "wasm.ssim": 0.9997627637630173,
+        "rust": 0.9997627637630173,
+        "blood.ssim": 0.9997627637630173,
+        "blood.compare": 0.9997627637630173,
+        "blood.compare_many": 0.9997627637630173
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.60.webp",
+      "expected": 0.9997105313321799,
+      "scores": {
+        "node.compareMany": 0.9997105313321799,
+        "node.compare": 0.9997105313321799,
+        "node.ssim": 0.9997105313321799,
+        "wasm.compareMany": 0.9997105313321799,
+        "wasm.compare": 0.9997105313321799,
+        "wasm.ssim": 0.9997105313321799,
+        "rust": 0.9997105313321799,
+        "blood.ssim": 0.9997105313321799,
+        "blood.compare": 0.9997105313321799,
+        "blood.compare_many": 0.9997105313321799
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.45.webp",
+      "expected": 0.9995626407115592,
+      "scores": {
+        "node.compareMany": 0.9995626407115592,
+        "node.compare": 0.9995626407115592,
+        "node.ssim": 0.9995626407115592,
+        "wasm.compareMany": 0.9995626407115592,
+        "wasm.compare": 0.9995626407115592,
+        "wasm.ssim": 0.9995626407115592,
+        "rust": 0.9995626407115592,
+        "blood.ssim": 0.9995626407115592,
+        "blood.compare": 0.9995626407115592,
+        "blood.compare_many": 0.9995626407115592
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.30.webp",
+      "expected": 0.9993571708245942,
+      "scores": {
+        "node.compareMany": 0.9993571708245942,
+        "node.compare": 0.9993571708245942,
+        "node.ssim": 0.9993571708245942,
+        "wasm.compareMany": 0.9993571708245942,
+        "wasm.compare": 0.9993571708245942,
+        "wasm.ssim": 0.9993571708245942,
+        "rust": 0.9993571708245942,
+        "blood.ssim": 0.9993571708245942,
+        "blood.compare": 0.9993571708245942,
+        "blood.compare_many": 0.9993571708245942
+      }
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "factor": 8,
+      "candidate": "data/rings.20.webp",
+      "expected": 0.9990997293494762,
+      "scores": {
+        "node.compareMany": 0.9990997293494762,
+        "node.compare": 0.9990997293494762,
+        "node.ssim": 0.9990997293494762,
+        "wasm.compareMany": 0.9990997293494762,
+        "wasm.compare": 0.9990997293494762,
+        "wasm.ssim": 0.9990997293494762,
+        "rust": 0.9990997293494762,
+        "blood.ssim": 0.9990997293494762,
+        "blood.compare": 0.9990997293494762,
+        "blood.compare_many": 0.9990997293494762
       }
     },
     {
@@ -3220,7 +5073,10 @@
         "wasm.compareMany": 0.9818908944959898,
         "wasm.compare": 0.9818908944959898,
         "wasm.ssim": 0.9818908944959898,
-        "rust": 0.9818908944959898
+        "rust": 0.9818908944959898,
+        "blood.ssim": 0.9818908944959898,
+        "blood.compare": 0.9818908944959898,
+        "blood.compare_many": 0.9818908944959898
       },
       "author": {
         "corpus": "LIVE/jp2k",
@@ -3246,7 +5102,10 @@
         "wasm.compareMany": 0.9933749634870551,
         "wasm.compare": 0.9933749634870551,
         "wasm.ssim": 0.9933749634870551,
-        "rust": 0.9933749634870551
+        "rust": 0.9933749634870551,
+        "blood.ssim": 0.9933749634870551,
+        "blood.compare": 0.9933749634870551,
+        "blood.compare_many": 0.9933749634870551
       },
       "author": {
         "corpus": "LIVE/jp2k",
@@ -3272,7 +5131,10 @@
         "wasm.compareMany": 0.7708082207589327,
         "wasm.compare": 0.7708082207589327,
         "wasm.ssim": 0.7708082207589327,
-        "rust": 0.7708082207589327
+        "rust": 0.7708082207589327,
+        "blood.ssim": 0.7708082207589327,
+        "blood.compare": 0.7708082207589327,
+        "blood.compare_many": 0.7708082207589327
       },
       "author": {
         "corpus": "LIVE/jp2k",
@@ -3298,7 +5160,10 @@
         "wasm.compareMany": 0.8929173294892729,
         "wasm.compare": 0.8929173294892729,
         "wasm.ssim": 0.8929173294892729,
-        "rust": 0.8929173294892729
+        "rust": 0.8929173294892729,
+        "blood.ssim": 0.8929173294892729,
+        "blood.compare": 0.8929173294892729,
+        "blood.compare_many": 0.8929173294892729
       },
       "author": {
         "corpus": "LIVE/jpeg",
@@ -3324,7 +5189,10 @@
         "wasm.compareMany": 0.9878216593798324,
         "wasm.compare": 0.9878216593798324,
         "wasm.ssim": 0.9878216593798324,
-        "rust": 0.9878216593798324
+        "rust": 0.9878216593798324,
+        "blood.ssim": 0.9878216593798324,
+        "blood.compare": 0.9878216593798324,
+        "blood.compare_many": 0.9878216593798324
       },
       "author": {
         "corpus": "LIVE/jpeg",
@@ -3350,7 +5218,10 @@
         "wasm.compareMany": 0.7338933406645344,
         "wasm.compare": 0.7338933406645344,
         "wasm.ssim": 0.7338933406645344,
-        "rust": 0.7338933406645344
+        "rust": 0.7338933406645344,
+        "blood.ssim": 0.7338933406645344,
+        "blood.compare": 0.7338933406645344,
+        "blood.compare_many": 0.7338933406645344
       },
       "author": {
         "corpus": "LIVE/jpeg",
@@ -3376,7 +5247,10 @@
         "wasm.compareMany": 0.9414842766631204,
         "wasm.compare": 0.9414842766631204,
         "wasm.ssim": 0.9414842766631204,
-        "rust": 0.9414842766631204
+        "rust": 0.9414842766631204,
+        "blood.ssim": 0.9414842766631204,
+        "blood.compare": 0.9414842766631204,
+        "blood.compare_many": 0.9414842766631204
       },
       "author": {
         "corpus": "LIVE/wn",
@@ -3402,7 +5276,10 @@
         "wasm.compareMany": 0.5781519710835823,
         "wasm.compare": 0.5781519710835823,
         "wasm.ssim": 0.5781519710835823,
-        "rust": 0.5781519710835823
+        "rust": 0.5781519710835823,
+        "blood.ssim": 0.5781519710835823,
+        "blood.compare": 0.5781519710835823,
+        "blood.compare_many": 0.5781519710835823
       },
       "author": {
         "corpus": "LIVE/wn",
@@ -3428,7 +5305,10 @@
         "wasm.compareMany": 0.10719278819055995,
         "wasm.compare": 0.10719278819055995,
         "wasm.ssim": 0.10719278819055995,
-        "rust": 0.10719278819055995
+        "rust": 0.10719278819055995,
+        "blood.ssim": 0.10719278819055995,
+        "blood.compare": 0.10719278819055995,
+        "blood.compare_many": 0.10719278819055995
       },
       "author": {
         "corpus": "LIVE/wn",
@@ -3454,7 +5334,10 @@
         "wasm.compareMany": 0.9559538039328098,
         "wasm.compare": 0.9559538039328098,
         "wasm.ssim": 0.9559538039328098,
-        "rust": 0.9559538039328098
+        "rust": 0.9559538039328098,
+        "blood.ssim": 0.9559538039328098,
+        "blood.compare": 0.9559538039328098,
+        "blood.compare_many": 0.9559538039328098
       },
       "author": {
         "corpus": "LIVE/gblur",
@@ -3480,7 +5363,10 @@
         "wasm.compareMany": 0.6488951045869978,
         "wasm.compare": 0.6488951045869978,
         "wasm.ssim": 0.6488951045869978,
-        "rust": 0.6488951045869978
+        "rust": 0.6488951045869978,
+        "blood.ssim": 0.6488951045869978,
+        "blood.compare": 0.6488951045869978,
+        "blood.compare_many": 0.6488951045869978
       },
       "author": {
         "corpus": "LIVE/gblur",
@@ -3506,7 +5392,10 @@
         "wasm.compareMany": 0.9805308935412154,
         "wasm.compare": 0.9805308935412154,
         "wasm.ssim": 0.9805308935412154,
-        "rust": 0.9805308935412154
+        "rust": 0.9805308935412154,
+        "blood.ssim": 0.9805308935412154,
+        "blood.compare": 0.9805308935412154,
+        "blood.compare_many": 0.9805308935412154
       },
       "author": {
         "corpus": "LIVE/gblur",
@@ -3532,7 +5421,10 @@
         "wasm.compareMany": 0.6477097660212117,
         "wasm.compare": 0.6477097660212117,
         "wasm.ssim": 0.6477097660212117,
-        "rust": 0.6477097660212117
+        "rust": 0.6477097660212117,
+        "blood.ssim": 0.6477097660212117,
+        "blood.compare": 0.6477097660212117,
+        "blood.compare_many": 0.6477097660212117
       },
       "author": {
         "corpus": "LIVE/fastfading",
@@ -3558,7 +5450,10 @@
         "wasm.compareMany": 0.9512104251665076,
         "wasm.compare": 0.9512104251665076,
         "wasm.ssim": 0.9512104251665076,
-        "rust": 0.9512104251665076
+        "rust": 0.9512104251665076,
+        "blood.ssim": 0.9512104251665076,
+        "blood.compare": 0.9512104251665076,
+        "blood.compare_many": 0.9512104251665076
       },
       "author": {
         "corpus": "LIVE/fastfading",
@@ -3584,7 +5479,10 @@
         "wasm.compareMany": 0.9676330796362282,
         "wasm.compare": 0.9676330796362282,
         "wasm.ssim": 0.9676330796362282,
-        "rust": 0.9676330796362282
+        "rust": 0.9676330796362282,
+        "blood.ssim": 0.9676330796362282,
+        "blood.compare": 0.9676330796362282,
+        "blood.compare_many": 0.9676330796362282
       },
       "author": {
         "corpus": "LIVE/fastfading",
@@ -3610,7 +5508,10 @@
         "wasm.compareMany": 0.9787277012387375,
         "wasm.compare": 0.9787277012387375,
         "wasm.ssim": 0.9787277012387375,
-        "rust": 0.9787277012387375
+        "rust": 0.9787277012387375,
+        "blood.ssim": 0.9787277012387375,
+        "blood.compare": 0.9787277012387375,
+        "blood.compare_many": 0.9787277012387375
       },
       "author": {
         "corpus": "IVC",
@@ -3636,7 +5537,10 @@
         "wasm.compareMany": 0.8551239998231153,
         "wasm.compare": 0.8551239998231153,
         "wasm.ssim": 0.8551239998231153,
-        "rust": 0.8551239998231153
+        "rust": 0.8551239998231153,
+        "blood.ssim": 0.8551239998231153,
+        "blood.compare": 0.8551239998231153,
+        "blood.compare_many": 0.8551239998231153
       },
       "author": {
         "corpus": "IVC",
@@ -3662,7 +5566,10 @@
         "wasm.compareMany": 0.9673248268414365,
         "wasm.compare": 0.9673248268414365,
         "wasm.ssim": 0.9673248268414365,
-        "rust": 0.9673248268414365
+        "rust": 0.9673248268414365,
+        "blood.ssim": 0.9673248268414365,
+        "blood.compare": 0.9673248268414365,
+        "blood.compare_many": 0.9673248268414365
       },
       "author": {
         "corpus": "IVC",
@@ -3675,7 +5582,8 @@
       }
     }
   ],
-  "nativeSha256": "11eb2266952c949937810ab4f5207a413ad55b8a23bb43d05e1ea65b27223167",
+  "nativeSha256": "388d7d1d00788ffc76a2fefc7391d43dc68d9c0a6e7be41fa58a35daa3f593a1",
+  "bloodHostSha256": "5e6934686105717b44641499b43c9356b3014dbdd746f8a6bc4d10f30deb1d1b",
   "luminance": {
     "rgbVectors": 16777216,
     "mismatches": 0,
@@ -3951,6 +5859,27 @@
       "failures": 0
     },
     "rust": {
+      "checks": 18,
+      "bitExact": 0,
+      "nonFinite": 0,
+      "maxError": 1.3766765505351941e-14,
+      "failures": 0
+    },
+    "blood.ssim": {
+      "checks": 18,
+      "bitExact": 0,
+      "nonFinite": 0,
+      "maxError": 1.3766765505351941e-14,
+      "failures": 0
+    },
+    "blood.compare": {
+      "checks": 18,
+      "bitExact": 0,
+      "nonFinite": 0,
+      "maxError": 1.3766765505351941e-14,
+      "failures": 0
+    },
+    "blood.compare_many": {
       "checks": 18,
       "bitExact": 0,
       "nonFinite": 0,

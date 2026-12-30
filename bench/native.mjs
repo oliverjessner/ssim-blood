@@ -6,7 +6,7 @@ import {cpSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {cpus, release} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {ssim} from 'ssim.js';
-import {randomOrder} from './suite.mjs';
+import {checkVariants, counts, randomOrder} from './suite.mjs';
 import {variants} from './variants.mjs';
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
@@ -26,7 +26,7 @@ if (experiment) {
   // is modified by this private alternative compiler/kernel comparison.
   const tree = '../.local/rust' + suffix;
   dir = tree + '/bench/rust';
-  for (const [source, files] of [['../rust', ['Cargo.toml','core','src','README.md','build.rs']],
+  for (const [source, files] of [['../rust', ['Cargo.toml','ffi','blood','workspace.blood','src','README.md','build.rs']],
     ['rust', ['Cargo.toml','Cargo.lock','src']]]) {
     const dst = source === 'rust' ? dir : tree + '/rust';
     mkdirSync(dst,{recursive:true});
@@ -38,7 +38,7 @@ if (experiment) {
   assert.notEqual(fast,original);
   writeFileSync(build,fast);
   if (experiment === 'hybrid') {
-    const path = tree + '/rust/core/kernel.blood';
+    const path = tree + '/rust/blood/kernel.blood';
     writeFileSync(path,variants(readFileSync(path,'utf8')).hybrid);
   }
 }
@@ -51,7 +51,6 @@ const data = {cpu: cpus()[0].model, platform: process.platform, arch: process.ar
   manifestSha256: digest(manifest), binarySha256: digest(readFileSync(exe)), reference,
   experiment:experiment || 'shipped', started: new Date().toISOString(), cases: [], summary: []};
 
-const counts = [1, 2, 4, 8, 16];
 function run({width, height, files, expected}, ordinal) {
   const seed = (0x1234abcd ^ ordinal ^ width ^ (height << 16)) >>> 0;
   const shuffle = randomOrder(seed);
@@ -109,13 +108,13 @@ function summarize(id, runs, count) {
 }
 
 const report = ['# Supplementary Rust comparison' + (experiment ? ' · experimental ' + experiment : ''), '',
-  'The comparator is an in-house Rust implementation of the same Wang and Gaussian profile. It is an independent implementation for this test only. The oracle is ssim.js 5.0.1. Both timed paths run inside the same release executable and include preparation and allocation. N=1 uses JPEG Q85. Larger groups take the first N JPEG then WebP entries in manifest order and shuffle their order per round.', '',
+  'The comparator is an in-house Rust implementation of the same Wang and Gaussian profile. It is an independent implementation for this test only. The oracle is ssim.js 5.0.1. Both timed paths run inside the same release executable and include preparation and allocation. N=1 uses JPEG Q85. Larger groups take the first N entries in manifest order (two groups of eight JPEG and eight WebP files) and shuffle their order per round.', '',
   data.cpu + ' · ' + data.rustc + ' · ' + cpu + '. Each image ran in three fresh processes with five warm-ups and ten measured rounds per N in each process. The ratio is Rust time divided by Blood time. The 95% confidence interval uses a t interval across the three process means of paired log ratios. See [raw data](native.json) for all scores, orders, timing samples, p95, MAD, throughput and peak RSS including both methods and inputs.', '',
   '| Image | N | Rust p50 ms | Blood p50 ms | Rust / Blood [95% CI] | Faster |',
   '|---|---:|---:|---:|---:|---|'];
 for (const id of ['photo', 'ui']) {
   const {width, height, original, variants} = images.find(image => image.id === id);
-  assert(variants.length === 16 && variants[1].codec === 'jpeg' && variants[1].quality === 85);
+  checkVariants(variants);
   const read = item => {
     const data = readFileSync('data/' + item.rgba);
     assert.equal(digest(data), item.rgbaSha256);

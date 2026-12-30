@@ -107,7 +107,7 @@ for(const image of images){
   };
   image.original=read('data/'+image.id+'.png');
   image.variants=[];
-  for(const codec of ['jpeg','webp'])for(const quality of qualities){
+  for(const batch of [qualities,[98,90,80,70,60,45,30,20]])for(const codec of ['jpeg','webp'])for(const quality of batch){
     const file='data/'+image.id+'.'+quality+'.'+codec;
     const opts=codec==='jpeg'?['-sampling-factor','4:2:0']:['-define','webp:method=4','-define','webp:lossless=false'];
     magick([image.original.file,'-strip',...opts,'-quality',String(quality),file]);

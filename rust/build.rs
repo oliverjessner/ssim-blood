@@ -30,14 +30,22 @@ fn main() {
 
     // Blood must never modify the packaged sources, even on a clean build.
     let out = PathBuf::from(env::var_os("OUT_DIR").unwrap());
-    let core = out.join("core");
-    fs::create_dir_all(&core).unwrap();
-    for file in ["package.blood", "kernel.blood"] {
-        println!("cargo:rerun-if-changed=core/{file}");
-        fs::copy(format!("core/{file}"), core.join(file)).unwrap();
+    for package in ["blood", "ffi"] {
+        fs::create_dir_all(out.join(package)).unwrap();
+    }
+    for file in [
+        "workspace.blood",
+        "blood/package.blood",
+        "blood/kernel.blood",
+        "blood/api.blood",
+        "ffi/package.blood",
+        "ffi/adapter.blood",
+    ] {
+        println!("cargo:rerun-if-changed={file}");
+        fs::copy(file, out.join(file)).unwrap();
     }
     let status = Command::new(blood)
-        .current_dir(core)
+        .current_dir(&out)
         .env("BLOOD_OFFLINE", "1")
         .env("BLOOD_CPU", cpu)
         .args(["build", "ssimb", "--offline", "--release", "--opt", "s"])

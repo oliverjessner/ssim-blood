@@ -1,7 +1,8 @@
 // Check the unpacked crate offline. Both stripped hosts compile the same source.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync} from 'node:fs';
+import {mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync} from 'node:fs';
+import {brotliCompressSync, gzipSync} from 'node:zlib';
 import {resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
@@ -13,6 +14,10 @@ const run = (cmd, args, cwd = root) => execFileSync(cmd, args, {
   env: {...process.env, CARGO_NET_OFFLINE: 'true', BLOOD_OFFLINE: '1'}
 }).trim();
 const size = path => statSync(path).size;
+function compressed(path) {
+  const contents = readFileSync(path);
+  return {gzip: gzipSync(contents).length, brotli: brotliCompressSync(contents).length};
+}
 try {
   const name = 'ssim-blood-0.1.0';
   const unpacked = resolve(dir, name);
@@ -25,7 +30,8 @@ try {
     return path.slice(name.length + 1);
   }).sort();
   const required = ['Cargo.toml', 'Cargo.toml.orig', 'Cargo.lock', 'README.md', 'build.rs',
-    'core/kernel.blood', 'core/package.blood', 'src/lib.rs', 'tests/api.rs'];
+    'workspace.blood', 'blood/kernel.blood', 'blood/api.blood', 'blood/tests.blood',
+    'blood/package.blood', 'ffi/package.blood', 'ffi/adapter.blood', 'src/lib.rs', 'tests/api.rs'];
   assert.deepEqual(files.filter(path => path !== '.cargo_vcs_info.json'), required.sort());
   run('tar', ['-xzf', archive, '-C', dir]);
   const tree = run('cargo', ['tree', '--offline', '--locked', '--target', 'all',
@@ -47,7 +53,8 @@ try {
   const result = {
     rustc: run('rustc', ['--version']), platform: process.platform, arch: process.arch,
     crateBytes: size(archive), files, tree: tree.replace(/ \(.*\)$/, ' (<unpacked>)'),
-    flags, baseBytes: size(base), hostBytes: size(host), deltaBytes: size(host) - size(base), score
+    flags, baseBytes: size(base), hostBytes: size(host), deltaBytes: size(host) - size(base), score,
+    compressed: {base: compressed(base), host: compressed(host)}
   };
   mkdirSync(resolve(root, 'results'), {recursive: true});
   writeFileSync(resolve(root, 'results/rust-size.json'), JSON.stringify(result, null, 2) + '\n');

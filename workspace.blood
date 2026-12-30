@@ -1,0 +1,1 @@
+Workspace { members: ["rust/blood", "examples/blood"] }

@@ -4,6 +4,15 @@
 const now = () => performance.now();
 const warmups = 5;
 const samples = 10;
+export const counts = [1, 2, 4, 8, 16, 32];
+
+export function checkVariants(variants) {
+  if (variants.length !== 32 || variants[1].codec !== 'jpeg' || variants[1].quality !== 85 ||
+      variants.filter(v => v.codec === 'jpeg').length !== 16 ||
+      variants.filter(v => v.codec === 'webp').length !== 16 ||
+      new Set(variants.map(v => v.codec + ':' + v.quality)).size !== 32)
+    throw Error('Expected 16 distinct qualities per codec with JPEG Q85 at index 1');
+}
 
 export function randomOrder(seed) {
   return values => {
@@ -54,15 +63,17 @@ function weberProbe(ssim, original, candidate) {
   return {candidate: 1, score, ms};
 }
 
-export function suite(meta, data, ssim, blood, ordinal, browser) {
+export function suite(meta, data, ssim, blood, ordinal, browser, previous) {
   const {id, width, height, variants} = meta;
-  if (variants.length !== 16 || variants[1].codec !== 'jpeg' || variants[1].quality !== 85)
-    throw Error('Expected 8 JPEG variants followed by 8 WebP variants');
+  checkVariants(variants);
   const [original, ...items] = data.map(data => ({data, width, height}));
   const candidates = [...items, original];
   const expected = candidates.map(item => ssim(original, item).mssim);
   const seed = (0x1234abcd ^ ordinal ^ width ^ (height << 16)) >>> 0;
   const shuffle = randomOrder(seed);
+  // An extra independent RNG inserts the old implementation without changing
+  // any candidate order or the relative order of the three primary methods.
+  const position = randomOrder(seed ^ 0x5ca1ab1e);
   const result = {id, width, height, seed, ...reservation(width, height, browser)};
   const start = now();
   const initial = blood.prepare(original);
@@ -89,19 +100,21 @@ export function suite(meta, data, ssim, blood, ordinal, browser) {
     round.scores[key] = [...scores];
   }
   result.groups = [];
-  for (const count of [1, 2, 4, 8, 16]) {
+  for (const count of counts) {
     const indices = count === 1 ? [1] : Array.from({length: count}, (_, i) => i);
     const group = {count, warmup: [], rounds: []};
     for (let n = -warmups; n < samples; n++) {
       const seq = shuffle(indices);
       const selected = seq.map(i => items[i]);
       const order = shuffle(['js', 'pairwise', 'prepared']);
+      if (previous && (id === 'photo' || id === 'ui'))
+        order.splice(position([0, 1, 2, 3])[0], 0, 'previous');
       const round = {seq, order, ms: {}, scores: {}};
       for (const key of order) {
         const t = now();
         let out;
-        if (key === 'prepared') {
-          const ref = blood.prepare(original);
+        if (key === 'prepared' || key === 'previous') {
+          const ref = (key === 'previous' ? previous : blood).prepare(original);
           try { out = ref.compareMany(selected); } finally { ref.dispose(); }
         } else {
           out = new Float64Array(count);

@@ -1,0 +1,145 @@
+{
+  "platform": "darwin",
+  "arch": "arm64",
+  "playwright": "1.62.1",
+  "oracle": "ssim.js@5.0.1",
+  "expected": [
+    0.00009999000099990003,
+    1,
+    0.10477397366471293,
+    0.000005324228396132562
+  ],
+  "tolerance": 1e-10,
+  "packages": {
+    "node": {
+      "file": "oliverj-ssim-blood-0.1.0.tgz",
+      "sha256": "68f8d83b33f0dcbfe2b33a2d7483b357cebd107f49b407a2c3046e72c2710248",
+      "offline": true,
+      "scripts": false,
+      "transitiveDependencies": 0
+    },
+    "wasm": {
+      "file": "oliverj-ssim-wasm-0.1.0.tgz",
+      "sha256": "6dda506498577fea121895d518a1d2881c24b71b18a1d79627bfee91fb5d5511",
+      "offline": true,
+      "scripts": false,
+      "transitiveDependencies": 0
+    }
+  },
+  "browsers": {
+    "chromium": {
+      "version": "151.0.7922.34",
+      "customExecutable": false,
+      "scores": [
+        0.00009999000099990003,
+        1,
+        0.10477397366471293,
+        0.000005324228396132562
+      ],
+      "maxError": 0,
+      "bitExact": 4,
+      "checks": {
+        "batch": [
+          0.00009999000099990003,
+          1,
+          1,
+          0.00009999000099990003
+        ],
+        "largeScore": 1,
+        "rejected": 5
+      },
+      "loopbackRequests": [
+        "/",
+        "/main.mjs",
+        "/package/loader.mjs",
+        "/package/api.js",
+        "/package/ssim.wasm"
+      ],
+      "externalRequests": 0,
+      "offlineProbe": true
+    },
+    "firefox": {
+      "version": "159.0",
+      "customExecutable": true,
+      "scores": [
+        0.00009999000099990003,
+        1,
+        0.10477397366471293,
+        0.000005324228396132562
+      ],
+      "maxError": 0,
+      "bitExact": 4,
+      "checks": {
+        "batch": [
+          0.00009999000099990003,
+          1,
+          1,
+          0.00009999000099990003
+        ],
+        "largeScore": 1,
+        "rejected": 5
+      },
+      "loopbackRequests": [
+        "/",
+        "/main.mjs",
+        "/package/loader.mjs",
+        "/package/api.js",
+        "/package/ssim.wasm"
+      ],
+      "externalRequests": 0,
+      "offlineProbe": true
+    },
+    "webkit": {
+      "version": "26.5",
+      "customExecutable": false,
+      "scores": [
+        0.00009999000099990003,
+        1,
+        0.10477397366471293,
+        0.000005324228396132562
+      ],
+      "maxError": 0,
+      "bitExact": 4,
+      "checks": {
+        "batch": [
+          0.00009999000099990003,
+          1,
+          1,
+          0.00009999000099990003
+        ],
+        "largeScore": 1,
+        "rejected": 5
+      },
+      "loopbackRequests": [
+        "/",
+        "/main.mjs",
+        "/package/loader.mjs",
+        "/package/api.js",
+        "/package/ssim.wasm"
+      ],
+      "externalRequests": 0,
+      "offlineProbe": true
+    }
+  },
+  "node": {
+    "version": "v26.15.1",
+    "scores": [
+      0.00009999000099990003,
+      1,
+      0.10477397366471293,
+      0.000005324228396132562
+    ],
+    "maxError": 0,
+    "bitExact": 4,
+    "checks": {
+      "batch": [
+        0.00009999000099990003,
+        1,
+        1,
+        0.00009999000099990003
+      ],
+      "largeScore": 1,
+      "rejected": 5
+    }
+  }
+}

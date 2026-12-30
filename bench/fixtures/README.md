@@ -8,10 +8,12 @@ cargo build --manifest-path rust/Cargo.toml --release --offline
 node validate.mjs
 ```
 
-`--synthetic` skips the codec inputs. `--js-only` skips the Rust executable.
+`--synthetic` skips the codec inputs. `--js-only` skips the Rust and native Blood executables.
 These options write suffixed JSON files so quick checks preserve the full run.
 The default writes `../results/validation.json`. Counts are per API path.
 The Rust host also checks each single and pairwise score against its batch.
+The Blood host builds from the standalone package without the adapter and
+checks the three public entry points separately.
 The WebAssembly path here runs in Node. Browser timings use actual Chromium.
 
 ## What the oracle computes

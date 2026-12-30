@@ -28,7 +28,7 @@ for (const [file, names] of [['../node/darwin-arm64.node',neon],['../node/linux-
   for(const name of names.filter(n=>n!=='mla.4s')) assert(info.sites[name].count, file+' missing '+name)
 }
 for (const variant of ['scalar','auto','simd']) {
-  const file = '../.local/matrix/native-'+variant+'-3-off/test.node'
+  const file = '../.local/matrix/workspaces/native-'+variant+'-3-off/test.node'
   if (existsSync(file)) result[variant] = describe(file,process.arch==='arm64'?neon:avx)
 }
 writeFileSync('../results/assembly.json',JSON.stringify(result,null,2)+'\n')

@@ -1,0 +1,26 @@
+namespace consumer
+
+priv fn image(bytes: [u8]) -> ssim.Image {
+    ssim.Image { width: 11, height: 11, data: bytes }
+}
+
+priv fn scores() needs { std.sys.Stdio } fails { ssim.Error, std.sys.IoError } {
+    let black = std.Vec.filled<u8>(484, 0)
+    let white = std.Vec.filled<u8>(484, 255)
+    let a = std.Vec.with_capacity<u8>(484)
+    let b = std.Vec.with_capacity<u8>(484)
+    for i in 0u64..484 {
+        a.push(((i * 37 + 11) % 256).to_u8())
+        b.push(((i * 23 + 73) % 256).to_u8())
+    }
+
+    let reference = ssim.prepare(image(black))?
+    let first = reference.compare_many([image(white), image(black)])?
+    let pair = ssim.ssim(image(a), image(b))?
+    let last = reference.compare(image(b))?
+    std.sys.Stdio.write_out("${first[0]}\n${first[1]}\n$pair\n$last\n")?
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    try { scores()?; 0 } catch { _ => 1 }
+}

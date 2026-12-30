@@ -20,14 +20,14 @@
     "sha256": "1b3c17d46a56e27cd764291c0ceb8351bd659f29b50ee2ab15800b3de440fc06"
   },
   "wasm": {
-    "bytes": 3096,
-    "gzip": 1895,
-    "brotli": 1751,
-    "sha256": "8f7f21083e8842cc69132f780695095b66b8821c5ff0a3ec811534e916b8eafa"
+    "bytes": 3362,
+    "gzip": 2046,
+    "brotli": 1873,
+    "sha256": "5d28d91212455755881f9eb2349bfdc83ed6d9f52ec020fa5096205f96fed6e5"
   },
   "total": {
-    "bytes": 5145,
-    "gzip": 2942,
-    "brotli": 2704
+    "bytes": 5411,
+    "gzip": 3093,
+    "brotli": 2826
   }
 }

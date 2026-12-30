@@ -31,8 +31,8 @@ copy first to retain your earlier results.
   `BLOOD_WASM_LD` to an absolute path. CI uses the LLD 23 wrapper from
   Rust 1.99.1. LLVM's `llvm-objdump` is used only for the assembly report.
 - Browser builds target `wasm32-unknown-unknown`. Use a modern browser with
-  ES2022 modules and non-relaxed WebAssembly SIMD128. Only Chromium Headless
-  was exercised. The private development tools include Binaryen 125.0.0
+  ES2022 modules and non-relaxed WebAssembly SIMD128. Browser consumer tests
+  use Chromium, Firefox and WebKit. Only Chromium is timed. The private development tools include Binaryen 125.0.0
   for dead-code elimination, esbuild 0.28.2 for measurement and bundling,
   Playwright 1.62.1 and TypeScript 6.0.3. None ship in a library.
 - Full fixture generation needs curl and ImageMagick 7 with JPEG and WebP.
@@ -41,18 +41,24 @@ copy first to retain your earlier results.
   different files. The first run downloads the pinned NASA photo unless
   `bench/data/astronaut.png` is present. Synthetic images are rasterized
   locally. The authors' fixtures are a separate optional download.
+- Python 3's standard library and Git are used by the Blood source archive
+  test. The [Tauri example](../examples/tauri/) has its own lockfile and
+  platform prerequisites. Use Rust 1.99.1 to build this example.
 
 ## Local build
 
 ```bash
 # This checkout has a verified local compiler. Elsewhere install it on PATH.
 if [ -x .local/tools/blood ]; then export PATH="$PWD/.local/tools:$PATH"; fi
+export RUSTUP_TOOLCHAIN=1.99.1
 export NODE_INCLUDE="$(node -p "require('node:path').resolve(process.execPath,'../../include/node')")"
 # If wasm-ld is missing, use a matching installed Rust toolchain.
 host=$(rustc +1.99.1 -vV | sed -n 's/^host: //p')
 export BLOOD_WASM_LD="$(rustc +1.99.1 --print sysroot)/lib/rustlib/$host/bin/gcc-ld/wasm-ld"
 npm ci --prefix bench --ignore-scripts --no-audit --no-fund
 bash scripts/build.sh
+blood test --engine native
+blood run consumer.main
 cargo build --manifest-path bench/rust/Cargo.toml --release --offline --locked
 cargo test --manifest-path rust/Cargo.toml --offline --locked
 ```
@@ -68,6 +74,7 @@ present. Rust builds from the packaged Blood sources in Cargo's OUT_DIR.
 
 ```bash
 node bench/data/generate.cjs
+node tests/blood-consumers.mjs
 node bench/rust-size.mjs
 (
   cd bench
@@ -75,8 +82,37 @@ node bench/rust-size.mjs
   node sizes.mjs
   node pack.mjs
   # With both native files present use node pack.mjs --both
+  ./node_modules/.bin/playwright install --only-shell chromium firefox webkit
 )
+node tests/js-consumers.mjs
+cargo fetch --locked --manifest-path examples/tauri/Cargo.toml --target "$(rustc -vV | sed -n 's/^host: //p')"
+node tests/rust-consumers.mjs
+node tests/parity.mjs
 ```
+
+The Blood test creates a deterministic source archive, unpacks it, and
+builds the example twice. One build uses a sibling workspace dependency.
+The other pins an isolated local Git snapshot by full revision, takes the
+remote offline and builds from the frozen lock. No public remote is needed.
+The package has no FFI or host capabilities. The archive test checks these
+manifest properties and the content of each file.
+
+On Linux use Playwright's `--with-deps` flag if OS libraries are missing.
+The harness honors `CHROMIUM_PATH`, `FIREFOX_PATH` and `WEBKIT_PATH` for
+custom Playwright browser executables. The separate timing tool uses
+`CHROME_PATH`. Rust consumers use the unpacked crate, compile WRY and
+invoke the registered command via Tauri's test runtime. For a live desktop
+round trip use `SSIM_DESKTOP_SMOKE=1 node tests/rust-consumers.mjs` with
+a graphical session before the parity step.
+
+The [parity check](../tests/parity.mjs) verifies hashes, the four scores
+from each installed client, offline loading and dependency counts. It
+limits the Blood, Rust, Node and Wasm archives to 6, 12, 48 and 8 KiB
+respectively, individual Mac and Linux addons to 64 and 40 KiB, the Wasm
+module to 4 KiB and the stripped Rust host increase to 64 KiB. These
+regression ceilings supplement the relative npm and browser budgets.
+The raw, gzip and Brotli archive comparison uses the uncompressed tar
+stream. Original archive sizes are reported separately.
 
 For validation without codecs, run `(cd bench && node validate.mjs --synthetic)`.
 For published MATLAB data see [the LIVE and IVC checks](fixtures/README.md).
@@ -120,11 +156,13 @@ bash bench/baseline.sh
   cd bench
   node smoke-browser.mjs
   node matrix.mjs
+  node wasm-options.mjs
   node assembly.mjs
   node matrix-report.mjs
-  node run.mjs node browser rust
+  node run.mjs node browser rust blood
   node report.mjs
   node storage.mjs
+  node bindings.mjs
 )
 node bench/native.mjs
 node bench/native.mjs speed
@@ -142,18 +180,34 @@ It reads whichever platform binaries are present. `LLVM_OBJDUMP` overrides
 the tool. The [Linux smoke test](linux/README.md) can supply an x64 build
 from a Mac without relying on virtualized timing.
 
-The separate storage probe compares batches of one and sixteen in fresh
+The [Chromium comparison](../results/wasm-options.md) loads the three
+full-LTO builds from the matrix with the same ESM loader. To include the
+original binary, also set `BENCH_PREVIOUS=../.local/previous` for that command.
+The [initial z run](../results/wasm-z/benchmark.md) preserves the complete
+smaller build's browser measurements. Rebuild that report with
+`node report.mjs --wasm-z`. The current build uses s. Its browser runs
+include all six batch lengths and all four motifs.
+
+The separate storage probe compares all six batch lengths in fresh
 Node processes with the same two image buffers. This isolates growth from
 the number of distinct decoded fixtures. Its Wasm measurements use Node.
 The [raw memory samples](../results/storage.json) are process high-water
-marks and can vary with page commitment and the runtime.
+marks and can vary with page commitment and the runtime. It counts explicit JS
+result and workspace allocations, Wasm instances and growth, and Rust allocator
+requests. The Blood host records per-thread allocation and byte counters.
+The [binding probe](bindings.mjs) times blocks of 8,192 hot comparisons on
+11 × 11 images in randomized order. It estimates incremental wrapper costs by
+subtracting matched raw calls. Node's direct call includes Node-API, the
+Rust baseline includes the ABI and trap check, and native Blood has no FFI.
+Wasm copy and resident-buffer probes run in Node. Small signed differences
+include timing noise. These private diagnostics never replace consumer tests.
 
 The public benchmark retains each method and candidate order, warm-up, raw
-time and score in `results/{node,browser,rust}-{1,2,3}.json`. Inputs are
+time and score in `results/{node,browser,rust,blood}-{1,2,3}.json`. Inputs are
 decoded in advance. No complete transcoding time is claimed. Use
 `(cd bench && node report.mjs)` to validate and rebuild the tables from the
 recorded files without generating any images. Run a single named host
-with `node run.mjs node` or `node run.mjs browser` or `node run.mjs rust`
+with `node run.mjs node`, `node run.mjs browser`, `node run.mjs rust` or `node run.mjs blood`
 inside this folder, then pass the same names to `report.mjs`. The
 additional Rust comparison has its own output files. The default compares
 the packaged configuration to an in-house Rust reference. The `speed`
@@ -162,3 +216,24 @@ lets LLVM vectorize the filter and product loops. Both run on isolated
 source copies and retain explicit SIMD luminance. The workflow in
 [CI](../.github/workflows/ci.yml) checks behavior, package contents and
 sizes independently of the manual timings.
+
+### Previous implementation
+
+The [archived measurements](../results/previous/) and original 16-variant
+manifest are from `d7a2a549f98e74f5a93553804ad50bb3cc285761`. The expanded
+manifest keeps those entries first and adds JPEG and WebP at Q98, 90, 80,
+70, 60, 45, 30 and 20. The benchmark checks the decoded SHA-256 digests.
+For N=1 it selects JPEG Q85. For N>1 it shuffles the first N entries.
+
+To pair original builds on the same host, preserve the earlier built
+`node/` and `wasm/` folders under `.local/previous/`. Use
+`BENCH_PREVIOUS=../.local/previous node run.mjs node browser rust blood`
+from this directory. The old JS packages participate in each randomized
+photo and dashboard round. The earlier Rust library is extracted from that
+commit via `git archive` and built with the same variable-length timing host
+and compiler. Its original driver accepted only 16 variants. Run
+`node rust.mjs --previous-only` for this separate four-motif comparison.
+The harness verifies previous JS build hashes against the archive.
+Compilers, signing and linkers can affect these digests. Without
+the previous binaries, omit the variable and use the archived results for
+historical context. No earlier standalone Blood package existed.

@@ -1,19 +1,24 @@
 {
-  "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
   "platform": "darwin",
   "arch": "arm64",
-  "crateBytes": 7937,
+  "crateBytes": 9167,
   "files": [
     ".cargo_vcs_info.json",
     "Cargo.lock",
     "Cargo.toml",
     "Cargo.toml.orig",
     "README.md",
+    "blood/api.blood",
+    "blood/kernel.blood",
+    "blood/package.blood",
+    "blood/tests.blood",
     "build.rs",
-    "core/kernel.blood",
-    "core/package.blood",
+    "ffi/adapter.blood",
+    "ffi/package.blood",
     "src/lib.rs",
-    "tests/api.rs"
+    "tests/api.rs",
+    "workspace.blood"
   ],
   "tree": "ssim-blood v0.1.0 (<unpacked>)",
   "flags": [
@@ -22,8 +27,18 @@
     "-Cstrip=symbols",
     "-Ccodegen-units=1"
   ],
-  "baseBytes": 353664,
-  "hostBytes": 370832,
-  "deltaBytes": 17168,
-  "score": 0.00009999000099990003
+  "baseBytes": 359744,
+  "hostBytes": 376944,
+  "deltaBytes": 17200,
+  "score": 0.00009999000099990003,
+  "compressed": {
+    "base": {
+      "gzip": 164039,
+      "brotli": 135488
+    },
+    "host": {
+      "gzip": 173686,
+      "brotli": 144092
+    }
+  }
 }

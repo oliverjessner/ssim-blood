@@ -9,10 +9,10 @@ fn elapsed(start: Instant) -> f64 {
     start.elapsed().as_secs_f64() * 1_000.0
 }
 
-fn series(lines: &mut std::str::Lines<'_>, width: u32, height: u32) -> Result<()> {
+fn series(lines: &mut std::str::Lines<'_>, width: u32, height: u32, count: usize) -> Result<()> {
     let pixels = lines
         .by_ref()
-        .take(17)
+        .take(count)
         .map(fs::read)
         .collect::<io::Result<Vec<_>>>()?;
     let images: Vec<_> = pixels
@@ -90,8 +90,101 @@ fn main() -> Result<()> {
     let plan = io::read_to_string(io::stdin())?;
     let mut lines = plan.lines();
     while let Some(header) = lines.next() {
-        let (width, height) = header.split_once(' ').ok_or("missing dimensions")?;
-        series(&mut lines, width.parse()?, height.parse()?)?;
+        let mut fields = header.split_whitespace();
+        let width = fields.next().ok_or("missing width")?.parse()?;
+        let height = fields.next().ok_or("missing height")?.parse()?;
+        let count = fields.next().ok_or("missing input count")?.parse()?;
+        series(&mut lines, width, height, count)?;
     }
     Ok(())
+}
+
+// Only the separate storage probe builds this module. The timing executable
+// keeps its regular allocator. Count Rust allocation requests on this thread,
+// including zeroed allocations and reallocations, excluding foreign runtimes.
+#[cfg(test)]
+mod storage {
+    use super::*;
+    use std::alloc::{GlobalAlloc, Layout, System};
+    use std::cell::Cell;
+
+    struct Probe;
+    #[global_allocator]
+    static ALLOCATOR: Probe = Probe;
+    thread_local! {
+        static COUNTS: Cell<Option<(usize, usize)>> = const { Cell::new(None) };
+    }
+
+    fn record(size: usize) {
+        let _ = COUNTS.try_with(|cell| {
+            if let Some((count, bytes)) = cell.get() {
+                cell.set(Some((count + 1, bytes + size)));
+            }
+        });
+    }
+
+    // SAFETY: all requests are forwarded to System with the original layout
+    // and pointer. The counters use constant-initialized, non-allocating TLS.
+    unsafe impl GlobalAlloc for Probe {
+        unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
+            record(layout.size());
+            unsafe { System.alloc(layout) }
+        }
+        unsafe fn alloc_zeroed(&self, layout: Layout) -> *mut u8 {
+            record(layout.size());
+            unsafe { System.alloc_zeroed(layout) }
+        }
+        unsafe fn realloc(&self, ptr: *mut u8, layout: Layout, size: usize) -> *mut u8 {
+            record(size);
+            unsafe { System.realloc(ptr, layout, size) }
+        }
+        unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
+            unsafe { System.dealloc(ptr, layout) }
+        }
+    }
+
+    fn measure<T>(operation: impl FnOnce() -> T) -> (T, [usize; 2]) {
+        COUNTS.set(Some((0, 0)));
+        let value = operation();
+        let (calls, bytes) = COUNTS.take().unwrap();
+        (value, [calls, bytes])
+    }
+
+    #[test]
+    fn storage() -> Result<()> {
+        let Ok(plan) = std::env::var("SSIM_STORAGE_CASES") else {
+            return Ok(());
+        };
+        for line in plan.lines() {
+            let fields: Vec<_> = line.split('\t').collect();
+            let width = fields[0].parse()?;
+            let height = fields[1].parse()?;
+            let expected: f64 = fields[2].parse()?;
+            let a = fs::read(fields[3])?;
+            let b = fs::read(fields[4])?;
+            let original = Image {
+                width,
+                height,
+                data: &a,
+            };
+            let candidate = Image {
+                width,
+                height,
+                data: &b,
+            };
+            for count in [1, 2, 4, 8, 16, 32] {
+                let inputs = vec![candidate; count];
+                let (reference, prep) = measure(|| prepare(original));
+                let mut reference = reference?;
+                let (value, single) = measure(|| reference.compare(candidate));
+                assert!((value? - expected).abs() <= 1e-10);
+                let (values, many) = measure(|| reference.compare_many(&inputs));
+                let scores = values?;
+                assert_eq!(scores.len(), count);
+                assert!(scores.iter().all(|n| (n - expected).abs() <= 1e-10));
+                println!("SSIM_ALLOC=[{count},{prep:?},{single:?},{many:?}]");
+            }
+        }
+        Ok(())
+    }
 }

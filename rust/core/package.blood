@@ -1,5 +1,0 @@
-Package {
-    name: "ssimb"
-    version: "0.1.0"
-    ffi: Ffi { symbols: ["ssim_run"] }
-}

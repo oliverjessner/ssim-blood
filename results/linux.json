@@ -9,9 +9,10 @@
   "artifactSha256": {
     "index.js": "a5e72aa14cd9c6fd2fbcde70d1b4295a771a32a86ddf6a321554ebd1b7c4a0d4",
     "api.js": "f97d1e9e1a9ca6e663fc45328d3097e94a4309e381536c5106cc46ffb9a476f6",
-    "linux-x64.node": "f1f4e19bd9e6dcb40c3ebb04b6c96d2070d26567081da3eda24cbc415e6ea805"
+    "linux-x64.node": "47370b802c20c3461eeab5e173bcf799383d5d4d04dd7ab715b02fb096b6335e",
+    "node.tgz": "68f8d83b33f0dcbfe2b33a2d7483b357cebd107f49b407a2c3046e72c2710248"
   },
-  "addonBytes": 20256,
+  "addonBytes": 20640,
   "glibcImports": [
     "GLIBC_2.2.5",
     "GLIBC_2.14",
@@ -77,7 +78,21 @@
           }
         ]
       }
-    ]
+    ],
+    "consumers": {
+      "expected": [
+        0.00009999000099990003,
+        1,
+        0.10477397366471293,
+        0.000005324228396132562
+      ],
+      "node": [
+        0.00009999000099990003,
+        1,
+        0.10477397366471293,
+        0.000005324228396132562
+      ]
+    }
   },
   "negative": {
     "cpu": "max,-avx2",
@@ -91,5 +106,12 @@
   },
   "maxAbsError": 0,
   "bitExact": 6,
-  "nonFinite": 0
+  "nonFinite": 0,
+  "parity": {
+    "node": {
+      "bitExact": 4,
+      "maxAbsError": 0,
+      "nonFinite": 0
+    }
+  }
 }

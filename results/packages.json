@@ -85,9 +85,9 @@
   "node": {
     "package": "@oliverj/ssim-blood",
     "version": "0.1.0",
-    "packed": 23927,
-    "installed": 76764,
-    "sha256": "231d0c8a46c9ef4ea4e63d3203047673a3cdfca1f2aad31cdec3bfd9f0e676dc",
+    "packed": 24107,
+    "installed": 77148,
+    "sha256": "68f8d83b33f0dcbfe2b33a2d7483b357cebd107f49b407a2c3046e72c2710248",
     "files": [
       "README.md",
       "api.js",
@@ -100,16 +100,16 @@
     "dependencies": 0,
     "requiredBytes": {
       "darwin-arm64.node": 54401,
-      "linux-x64.node": 23425
+      "linux-x64.node": 23809
     },
     "artifacts": {
       "darwin-arm64.node": {
         "bytes": 51232,
-        "sha256": "11eb2266952c949937810ab4f5207a413ad55b8a23bb43d05e1ea65b27223167"
+        "sha256": "388d7d1d00788ffc76a2fefc7391d43dc68d9c0a6e7be41fa58a35daa3f593a1"
       },
       "linux-x64.node": {
-        "bytes": 20256,
-        "sha256": "f1f4e19bd9e6dcb40c3ebb04b6c96d2070d26567081da3eda24cbc415e6ea805"
+        "bytes": 20640,
+        "sha256": "47370b802c20c3461eeab5e173bcf799383d5d4d04dd7ab715b02fb096b6335e"
       }
     },
     "smokeTest": true,
@@ -118,9 +118,9 @@
   "wasm": {
     "package": "@oliverj/ssim-wasm",
     "version": "0.1.0",
-    "packed": 4682,
-    "installed": 9109,
-    "sha256": "df880eab1e8b0fb08bb1f67463a009b0ca262c31d454aca236fc2e1f9d274cc3",
+    "packed": 4832,
+    "installed": 9375,
+    "sha256": "6dda506498577fea121895d518a1d2881c24b71b18a1d79627bfee91fb5d5511",
     "files": [
       "README.md",
       "api.js",
@@ -131,12 +131,12 @@
     ],
     "dependencies": 0,
     "requiredBytes": {
-      "ssim.wasm": 7114
+      "ssim.wasm": 7380
     },
     "artifacts": {
       "ssim.wasm": {
-        "bytes": 3096,
-        "sha256": "8f7f21083e8842cc69132f780695095b66b8821c5ff0a3ec811534e916b8eafa"
+        "bytes": 3362,
+        "sha256": "5d28d91212455755881f9eb2349bfdc83ed6d9f52ec020fa5096205f96fed6e5"
       }
     },
     "smokeTest": true,

@@ -13,10 +13,14 @@ points. Do not mix them into the new paired analysis.
 
 | 16 variants, median ms | JS | Recompute | Prepared |
 |---|---:|---:|---:|
-| Node photo | 76.13 | 38.73 | 23.21 |
-| Node Full HD UI | 315.00 | 78.23 | 47.14 |
-| Chromium photo | 70.10 | 52.70 | 31.20 |
-| Chromium Full HD UI | 297.90 | 115.50 | 68.00 |
+| Node photo | 85.67 | 45.31 | 26.45 |
+| Node Full HD UI | 1054.20 | 247.20 | 141.05 |
+| Chromium photo | 71.10 | 53.20 | 31.40 |
+| Chromium Full HD UI | 299.60 | 114.80 | 68.10 |
+
+The Node dashboard measurement showed substantial variation. The median for
+16 images was over six times the median for eight in this replay. Retain the
+raw series for comparison with the [earlier replay](../previous/baseline/README.md).
 
 See [all timings](timings.csv), [scores](scores.csv), [correctness](validation.json),
 [payload sizes](sizes.json) and [offline packaging](pack.json). The unmodified

@@ -36,9 +36,19 @@ jobs:
           echo "$RUNNER_TEMP/blood" >> "$GITHUB_PATH"
       - name: Install only private test tools
         run: npm ci --prefix bench --ignore-scripts --no-audit --no-fund
+      - name: Install the Linux webview development libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev
+      - name: Fetch the isolated Tauri example dependencies
+        run: |
+          cargo fetch --manifest-path examples/tauri/Cargo.toml --locked --target "$(rustc -vV | sed -n 's/^host: //p')"
       - name: Build and verify the shared kernel
         run: |
           bash scripts/build.sh
+          blood test --engine native
+          node tests/blood-consumers.mjs
           cargo test --manifest-path rust/Cargo.toml --offline --locked
           cargo build --manifest-path bench/rust/Cargo.toml --release --offline --locked
       - name: Test RGB8, boundaries, traps, packaging and byte budgets
@@ -48,11 +58,27 @@ jobs:
           node sizes.mjs
           node pack.mjs
           node rust-size.mjs
-      - name: Exercise browser API in headless Chromium
+      - name: Install the browser engines and check the loader
         working-directory: bench
         run: |
-          ./node_modules/.bin/playwright install chromium --only-shell
+          ./node_modules/.bin/playwright install --with-deps --only-shell chromium firefox webkit
           node smoke-browser.mjs
+      - name: Verify installed packages, Tauri IPC and cross-language parity
+        run: |
+          node tests/js-consumers.mjs
+          node tests/rust-consumers.mjs
+          node tests/parity.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checks-${{ matrix.blood }}
+          path: |
+            results/*-consumers.json
+            results/parity.json
+            results/validation-synthetic.json
+            results/packages.json
+            results/rust-size.json
+            results/sizes-node24.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: addon-${{ matrix.blood }}
@@ -87,3 +113,9 @@ jobs:
           cp scripts/api.js wasm/
           cd bench
           node pack.mjs --both
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-tarballs
+          path: .local/packages/*.tgz
+          include-hidden-files: true
+          if-no-files-found: error

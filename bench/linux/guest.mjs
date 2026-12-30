@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import {existsSync, readFileSync} from 'node:fs';
 import {release} from 'node:os';
 import {ssim} from 'ssim.js';
@@ -24,21 +25,27 @@ if (result.avx2) {
       const a = pixels(3), b = pixels(5);
       return {a, b, expected: ssim(a, b).mssim};
     });
-  result.variants = [];
-  for (const opt of ['s']) {
-    const api = await import('/opt-' + opt + '/index.js');
-    const checks = images.map(({a, b, expected}) => {
-      const actual = api.ssim(a, b);
-      assert(Number.isFinite(actual) && Math.abs(actual - expected) <= 1e-10);
-      return {width: a.width, height: a.height, actual, expected};
-    });
-    result.variants.push({opt, ...safety(api), checks});
+  const api = await import('@oliverj/ssim-blood');
+  const checks = images.map(({a, b, expected}) => {
+    const actual = api.ssim(a, b);
+    assert(Number.isFinite(actual) && Math.abs(actual - expected) <= 1e-10);
+    return {width: a.width, height: a.height, actual, expected};
+  });
+  result.variants = [{opt: 's', ...safety(api), checks}];
+  const image = (step, offset) => ({width: 11, height: 11,
+    data: Uint8Array.from({length: 484}, (_, i) => step * i + offset)});
+  const black = image(0, 0), white = image(0, 255), a = image(37, 11), b = image(23, 73);
+  const pairs = [[black, white], [black, black], [a, b], [black, b]];
+  const expected = pairs.map(([x, y]) => ssim(x, y).mssim);
+  const node = JSON.parse(execFileSync(process.execPath, ['/bench/node-example.mjs']));
+  result.consumers = {expected, node};
+  if (extra) result.extra = await extra.extended(images, safety, pairs, result.consumers);
+  for (const scores of Object.values(result.consumers)) {
+    assert.equal(scores.length, 4);
+    scores.forEach((v, i) => assert(Number.isFinite(v) && Math.abs(v - expected[i]) <= 1e-10));
   }
-  if (extra) result.extra = await extra.extended(images, safety);
 } else {
-  for (const opt of ['s']) {
-    await assert.rejects(import('/opt-' + opt + '/index.js'), /requires x86-64-v3/);
-  }
+  await assert.rejects(import('@oliverj/ssim-blood'), /requires x86-64-v3/);
   result.rejectedWithoutAVX2 = true;
   if (extra) result.rustRefusal = extra.rejectRust();
 }

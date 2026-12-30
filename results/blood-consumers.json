@@ -1,0 +1,62 @@
+{
+  "platform": "darwin",
+  "arch": "arm64",
+  "compiler": "blood 0.0.28 (#43475fb3, store vintage #b6a0044a)",
+  "archive": {
+    "file": "ssim-0.1.0.tar.gz",
+    "sha256": "11f3aede54d3bc50a57d4cc57428fcaacb19e0757e667d7a3dec6fe364eaff69",
+    "files": {
+      "api.blood": {
+        "bytes": 1745,
+        "sha256": "68c6c957ab6fb025023fbf482bf8f0be50a41b5ee40383b3998af335187ea5ff"
+      },
+      "kernel.blood": {
+        "bytes": 5603,
+        "sha256": "32f5971c6c8ed638913b57e7846db0f27f1c465e5af82c7e13fac3c30990b270"
+      },
+      "package.blood": {
+        "bytes": 63,
+        "sha256": "cd3ca8d0e8955a5ceabc6f38b8e298b0d955e1c07354dc77aa483c07226ae26f"
+      },
+      "tests.blood": {
+        "bytes": 1913,
+        "sha256": "b70c87d95cd3d3ce8241d0fc85c158bdbacef69ff4270922cc01e564a05d6956"
+      }
+    },
+    "sourceBytes": 9324,
+    "tarBytes": 20480,
+    "gzip": 3395,
+    "brotli": 2958,
+    "reproducible": true,
+    "dependencies": 0
+  },
+  "git": {
+    "protocol": "file",
+    "revision": "55625346d008d848dbb3912d714f653db255fe5c",
+    "path": "rust/blood",
+    "locked": true
+  },
+  "frozen": true,
+  "reference": "5.0.1",
+  "expected": [
+    0.00009999000099990003,
+    1,
+    0.10477397366471293,
+    0.000005324228396132562
+  ],
+  "scores": [
+    0.00009999000099990003,
+    1,
+    0.10477397366471293,
+    0.000005324228396132562
+  ],
+  "gitScores": [
+    0.00009999000099990003,
+    1,
+    0.10477397366471293,
+    0.000005324228396132562
+  ],
+  "maxError": 0,
+  "bitIdentical": 8,
+  "total": 8
+}

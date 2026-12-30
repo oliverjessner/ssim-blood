@@ -1,160 +1,187 @@
-# SSIM Blood measurements
+# SSIM Blood verification
 
-The main comparison uses the [public ssim.js 5.0.1 API](https://github.com/obartra/ssim/tree/v5.0.1/src)
-and predecoded, byte-identical RGBA8 fixtures. The [npm version list](ssim-versions.json)
-ends at 5.0.1 on 2026-12-30. A [replay of the supplied prototype](baseline/README.md)
-preceded these measurements. The original [Linux results](../ssim/results/report.md)
-are preserved separately.
+These measurements use an Apple M2 Pro on macOS 27.2.1 with Blood 0.0.28,
+Rust 1.99.1, Node 26.15.1 and Chromium Headless 161.0.8219.4. The local
+[npm version query](ssim-versions.json) on 2026-12-30 identified 5.0.1 as
+the latest stable `ssim.js`, so the pinned and latest baselines coincide.
+The [original prototype replay](baseline/README.md) and [previous library
+measurements](previous/README.md) have separate protocols.
 
-## Correctness
+## Prepared batches
 
-The [validation run](validation.json) checked 202 pairs on seven paths
-(Node and Wasm single, prepared and batch, plus the Rust host). All 1,414
-recorded values were bit-identical to ssim.js. The maximum absolute error
-was 0 and there were no non-finite results. The Rust host additionally checks
-its other two entry points against each recorded batch. The 22-bit formula
-and the native conversion each matched all 16,777,216 RGB colors. All
-930,969 directly inspected reduced luminances matched, including partial
-boundary boxes. The two JS adapters each rejected 122 invalid calls. Five
-private Node-API guard cases and two intentionally trapped Wasm instances
-were exercised.
+The [complete report](benchmark.md) contains 1, 2, 4, 8, 16 and 32 variants,
+including one preparation per batch. These are elapsed milliseconds for
+32 decoded JPEG/WebP variants, **median / p95** over 30 measured rounds.
+All four callers saved work consistently from the second candidate onward.
+The reuse threshold compares each caller with its own pairwise calls.
 
-For 18 stratified LIVE and IVC pairs, the largest absolute difference from
-the [authors' published MATLAB results](https://ece.uwaterloo.ca/~z70wang/research/ssim/)
-was 1.377 × 10⁻¹⁴. None of the 18 was bit-identical to MATLAB. The same
-delta occurred for the JS oracle. This is a sample, not the complete
-databases. See [data provenance and arithmetic](../bench/fixtures/README.md).
-
-## BulkPixel workload on Apple M2 Pro
-
-The [paired results](benchmark.md) cover three fresh processes per host,
-five warm-ups and ten measured series per process, four motifs and N of
-1, 2, 4, 8 and 16. The timer includes original preparation. All methods
-run sequentially with matching candidate orders. A ratio above one favors
-the prepared path. These are geometric means of paired ratios with 95%
-intervals across process means. The p50 values are milliseconds for the
-whole series.
-
-| Host and 16 variants | ssim.js p50 | Recomputed p50 | Prepared p50 | JS / prepared [95% CI] |
+| Public path | Photo 512² | Full HD UI | Tiles 911 × 641 | Rings 4K |
 |---|---:|---:|---:|---:|
-| Node photo | 75.66 | 47.14 | 27.74 | 2.74 [2.36, 3.17] |
-| Node Full HD UI | 317.15 | 96.68 | 56.27 | 5.73 [5.49, 5.99] |
-| Node 4K rings | 967.21 | 164.86 | 91.48 | 10.85 [9.97, 11.80] |
-| Chromium photo | 71.05 | 57.36 | 33.61 | 2.12 [2.10, 2.14] |
-| Chromium Full HD UI | 328.38 | 140.06 | 80.77 | 4.06 [4.04, 4.09] |
-| Chromium 4K rings | 1004.50 | 266.89 | 148.24 | 6.81 [6.67, 6.95] |
+| Native Blood | 53.19 / 150.32 | 110.79 / 285.06 | 79.02 / 175.67 | 207.30 / 250.34 |
+| Node addon | 55.20 / 84.28 | 127.58 / 377.34 | 84.78 / 128.25 | 198.06 / 295.07 |
+| Chromium Wasm | 61.35 / 62.77 | 155.32 / 159.66 | 83.11 / 84.97 | 287.67 / 354.07 |
+| Rust crate | 56.32 / 60.36 | 118.22 / 907.74 | 81.11 / 179.90 | 181.91 / 211.91 |
 
-Prepared comparisons were faster than the JS oracle in all 20 cases on each
-JS host. The first consistent cache benefit over recomputing the original
-was at two candidates for all four motifs on Node, Chromium and Rust. A single
-candidate has no reuse opportunity. Comparisons include copying into Wasm.
-The harness checks every returned value, including warm-ups. It reports the
-different Weber profile separately. Timing results on other CPUs may differ.
+The large upper tails, particularly the Rust dashboard series, are real
+observations. All samples were retained. Do not rank hosts from separate
+sessions. [Timing data](timings.csv) include p95, median absolute deviation
+and throughput. [Paired ratios](ratios.csv) use 95% intervals over three
+independent process means, with five warm-ups and ten measured rounds per
+case per process. The raw JSON files retain orders, scores and individual
+times. Chromium includes copies to linear memory. No codec or disk time is
+included.
 
-Among the original and the 16 tested photo files, **WebP Q50 at 19,290 bytes**
-was smallest above 0.98 (SSIM 0.983566537). The original PNG won on the
-synthetic dashboard and checkerboard. These examples apply to the exact
-[encoder settings and fixtures](../bench/data/manifest.json) used here.
-They provide no guarantee about visible artifacts. The synthetic 4K zone
-plate is particularly sensitive to downsampling.
+The prepared path beat the default JS reference in all 24 paired cases
+each for Node and Chromium. At 32 variants on the dashboard the geometric
+mean ratios were 5.91 [5.14, 6.79] in Node and 4.26 [4.20, 4.33] in
+Chromium. Native Blood and Rust use the same validated inputs. Their
+comparisons to JS across hosts are descriptive only. For the photo the
+smallest tested file at SSIM ≥ 0.98 was WebP Q45, 18,356 bytes at
+0.982465440. See the [encoder settings](../bench/data/manifest.json) and
+[per-file scores](scores.csv). This threshold is specific to the example.
 
-## Size and compilation
+## Regression checks and optimization
 
-The [official Node 24.24.0 measurement](sizes-node24.json) reproduces the
-reference values with esbuild 0.28.2, complete ES2022 ESM exports, minification,
-no source maps and no legal comments. Loader and Wasm are separately compressed.
+The old and new npm entry points ran on shared inputs in randomized order
+for the photo and dashboard. No difference was conclusive in the twelve
+Node cases. The optimized Wasm build was faster in ten, with two
+inconclusive. The [historical medians](historical.csv) compare the
+unchanged first 16 entries across sessions.
 
-| Browser | Raw bytes | gzip | Brotli |
+The [initial smallest Wasm build](wasm-z/benchmark.md) lost four paired
+cases against the earlier package. The [Chromium experiment](wasm-options.md)
+checked three full-LTO builds on 32-image batches. Opt 3 was fastest. Opt s
+was the smallest build with a clear improvement on both images. It costs
+144 additional gzip bytes over z with the local Node 26 compressor.
+All 11,520 experimental outputs matched the oracle bit for bit. The
+subsequent full Chromium run uses opt s.
+
+The [build matrix](matrix.md) compares compiler settings and scalar,
+auto-vectorized, explicit SIMD, hybrid, line-buffer and filter variants.
+[Disassembly](assembly.json) counts static SIMD instruction sites. The
+smallest Apple Silicon addon uses opt s and ThinLTO. Native timings refer
+to the supported host only.
+
+## Memory and overhead
+
+The [setup data](setup.csv) cover first and repeated preparation,
+reservation, first comparison and process peaks. A 4K RGBA frame is
+33,177,600 bytes. The 33 decoded frames account for more than 1 GiB before
+the runtime and workspaces. Peak RSS includes those inputs. Chromium RSS
+is the largest sampled renderer at 250 ms intervals. It can miss spikes.
+The [storage probe](storage.json) isolates growth with two input buffers
+held fixed across all batch lengths.
+
+[Blood counters](blood-allocations.csv) recorded one allocation on
+preparation, zero on a hot single comparison and one for the hot result
+vector. The dashboard and 4K workspace both use 8,294,656 bytes of planes.
+Blood reported 8,294,664 bytes including overhead. A prepared 32-image
+series allocated 8,294,928 bytes in two requests, compared with 265,429,512
+cumulative bytes in 33 requests for pairwise calls. Cumulative requests and
+peak memory measure different things.
+
+The [binding probe](bindings.json) estimates paired differences over blocks
+of 8,192 calls on 11 × 11 images. Median differences were +36 ns for the
+Node public API over its guarded addon, +75 ns for the Wasm loader over
+a raw call with input copy and +21 ns for the copy over resident bytes.
+The Wasm probe uses Node. The native Blood API cost +80 ns over its kernel
+and has no foreign boundary. Rust's median was −160 ns over the checked
+ABI, with a positive p95. This noisy difference cannot isolate a positive
+Rust wrapper cost. Both underlying Node and Rust paths still cross their
+native boundaries. These differences are not additive.
+
+## Native alternatives
+
+The [earlier Rust library](rust-before.csv) was rebuilt from the baseline
+commit using today's compiler and driver because the old driver read
+exactly 17 files. At N=32 earlier and current medians were 56.51 and
+56.32 ms for the photo and 119.74 and 118.22 ms for the dashboard.
+These separate measurements cannot establish a speedup.
+
+The independent [Rust comparison](native.md) includes preparation and
+allocation for both methods. Pure Rust beat the crate in 11 of 12 cases.
+The remaining case, dashboard N=16, was inconclusive. The following
+paired experiments use the same SSIM definition and new processes for
+each configuration. Values are median milliseconds for 32 variants.
+
+| Configuration | Photo Rust | Photo Blood | UI Rust | UI Blood |
+|---|---:|---:|---:|---:|
+| [Shipped size build](native.md) | 23.11 | 58.46 | 109.50 | 149.18 |
+| [Speed optimization](native-speed.md) | 22.43 | 46.80 | 87.94 | 90.58 |
+| [SIMD luminance with compiler-vectorized filtering](native-hybrid.md) | 23.05 | 35.41 | 86.39 | 67.88 |
+
+Opt 3 narrowed the gap. The hybrid improved all six UI cases over Rust
+but still lost all six photo cases. Neither experiment replaces the shared
+production kernel. No universal speed advantage over native Rust has been
+demonstrated.
+
+## Accuracy and distribution integrity
+
+The [validator](validation.json) checked 116 synthetic pairs, 132
+compression and identity pairs and 18 LIVE/IVC pairs. All 2,660 recorded
+values matched `ssim.js` exactly. The Rust host checks its single and
+pairwise calls against its batch internally. Native Blood, Node and Wasm
+each report all three scoring methods separately. Every one of the
+136,080 results from the four timed implementations, including warm-ups
+and hot calls, was bit-identical. The largest error against the 18
+[authors' MATLAB values](../bench/fixtures/README.md) was 1.377 × 10⁻¹⁴.
+The JS oracle had the same error. These are sampled database pairs.
+
+All 16,777,216 RGB colors and 930,969 inspected downsampled pixels matched.
+Each JS integration rejected 122 invalid calls. The private checks cover
+five native guard failures and two discarded trapped Wasm instances.
+
+[Consumer parity](parity.json) covers four deterministic scores on nine paths.
+The [Blood archive](blood-consumers.json) was imported locally and from a
+temporary Git repository with a pinned revision. The [npm consumers](js-consumers.json)
+ran offline after loading local assets in Node 26.15.1, Chromium 151.0.7922.34,
+Firefox 159 and WebKit 26.5. Firefox 153 stalled during launch on this Mac.
+The test used an installed Playwright Firefox 159 through `FIREFOX_PATH`.
+The [Rust and Tauri clients](rust-consumers.json) used the unpacked crate.
+Both the test runtime and a hidden WRY webview invoked the command. Enabling
+serde_json's float_roundtrip feature inside the example removed a one-ULP
+difference in IPC decoding. The library has no serde or Tauri dependency.
+
+| Distribution | Actual archive bytes | Tar bytes | Tar gzip | Tar Brotli |
+|---|---:|---:|---:|---:|
+| Blood source | 3,395 | 20,480 | 3,395 | 2,958 |
+| Node, two binaries | 24,107 | 83,456 | 24,178 | 20,694 |
+| Wasm | 4,832 | 14,848 | 4,853 | 4,161 |
+| Cargo | 9,167 | 38,400 | 9,192 | 8,071 |
+
+Tar columns include headers and padding. Recompression uses Node 26
+defaults and can differ from npm or Cargo's original compressor.
+The [npm installation](packages.json) required 77,148 bytes for Node
+and 9,375 bytes for Wasm. The repacked JS reference required 77,375
+bytes packed and 321,356 installed. Runtime code alone is larger in Node
+at 54,401 bytes on macOS and 23,809 on Linux compared with 20,262 for
+the reference ESM. The [Rust host](rust-size.json) grew from 359,744 to
+376,944 stripped bytes. The new crate includes both Blood packages and
+tests, increasing the archive by 1,230 bytes over the earlier build.
+
+| Browser payload | Raw bytes | gzip | Brotli |
 |---|---:|---:|---:|
 | ssim.js | 9,231 | 4,019 | 3,525 |
-| Loader | 2,049 | 1,047 | 953 |
-| Wasm | 3,096 | 1,895 | 1,751 |
-| Combined | **5,145** | **2,942** | **2,704** |
+| ESM loader | 2,049 | 1,047 | 953 |
+| Wasm SIMD128 | 3,362 | 2,046 | 1,873 |
+| Combined | 5,411 | 3,093 | 2,826 |
 
-[Node 26.15.1 with zlib 1.2.12](sizes-node26.json) produced 3,950 gzip bytes
-for the same reference bytes and 2,918 for the combined payload. The SHA-256
-values are identical across compressors for each uncompressed component.
+The [official Node 24.24.0 build](sizes-node24.json) reproduces the
+reference sizes with esbuild 0.28.2, complete minified ES2022 exports and
+separate compression per asset. [Node 26 with local zlib](sizes-node26.json)
+measured 3,060 gzip bytes against 3,950. Raw bytes and Brotli agree.
 
-| [Offline npm installation](packages.json) | Packed | Installed | Runtime files on disk |
-|---|---:|---:|---:|
-| ssim.js 5.0.1, locally repacked | 77,375 | 321,356 | 20,262 ESM |
-| Node with both binaries | 23,927 | 76,764 | 54,401 Mac or 23,425 Linux |
-| Wasm package | 4,682 | 9,109 | 7,114 before bundling |
+## Platform limits
 
-The installed total sums package files, excluding filesystem allocation
-overhead. Each Node runtime figure includes the two unbundled JS files and
-only its required binary. The complete tarball and installed footprint are
-smaller than ssim.js. The required code on disk is **larger** by 34,139
-bytes on macOS and 3,163 on Linux. File sets and features differ. This is
-separate from the browser ESM budget.
+The [Linux x64 smoke test](linux.json) and [extended verification](linux-extended.json)
+used Debian under QEMU 11.1.0, Node 24.24.0 and glibc 2.41. All four
+package hashes match the Mac consumer tests. All 16 shared fixture scores
+and 18 additional synthetic scores were exact. The Node addon and Rust
+wrapper rejected a guest without AVX2. The native Blood example targets
+x86-64-v3 directly. Wasm ran in Linux Node. Guest Cargo, Linux Tauri,
+Linux browsers and native Linux performance remain unverified.
 
-The [Rust package probe](rust-size.json) measured a 7,937-byte crate with
-no dependency edges. A stripped host increased from 353,664 to 370,832 bytes
-when it actually prepared and compared images, a 17,168-byte delta. There
-was no numeric Rust size threshold. The crate compiled and passed release
-tests from the unpacked archive. The example Tauri command was excluded
-from doctests. No Tauri application was built.
-
-## Profiling and remaining gaps
-
-- [Build matrix](matrix.md) and [disassembly](assembly.json). Removing
-  non-API exports and stripping local symbols reduced the Mac addon from
-  188,104 bytes in the original replay to 67,696 in the current opt 3
-  build. Opt s with ThinLTO brought it to 51,232. Mach-O segments start
-  at 16 KiB boundaries. Its text section alone is 10,728 bytes. Further
-  shrinking the code does not necessarily remove a page. Linux uses
-  section garbage collection, hidden static symbols and a stripped ELF.
-- Wasm release builds require LTO. Full LTO and opt z minimized bytes.
-  Discarding unused allocator exports and eliminating dead code reduced
-  this module from 5,136 to 3,096 bytes. The kernel uses no heap and works
-  in host-reserved pages beyond initial linear memory.
-- For large factors the scalar RGB conversion was expensive. At F=8 the
-  opt 3 probe took 26.58 ms with scalar luminance and 7.77 ms using SIMD
-  spans. An 11-row ring tested at 7.99 ms. At F=2 no full four-pixel spans
-  fit within a box. The compiler-managed filter was quicker on this host.
-  The selected smaller builds beat the JS oracle but cost time compared
-  with the prototype on some cases. For example the 16-image Node UI
-  median went from 47.14 to 56.27 ms across the two different protocols.
-- The [independent Rust baseline](native.md) implements the same profile
-  and caches its own reference. Its results are bit-identical. It beat
-  the size-optimized Blood crate in all ten tested comparisons. At N=16
-  the photo took 11.12 ms versus 27.92 ms with Blood. The UI took 43.83
-  versus 57.40 ms. Switching to [opt 3](native-speed.md) brought Blood to
-  23.18 and 45.92 ms. The latter comparison was inconclusive. An
-  [experimental hybrid](native-hybrid.md) retained SIMD luminance and let
-  LLVM vectorize the other passes. At N=16 Blood took 17.21 ms for the
-  photo versus Rust's 11.44, and 31.69 ms for the UI versus Rust's 42.57.
-  Its UI result at N=2 was inconclusive. The two experiments live in the
-  private harness only. A single shared implementation and the smaller
-  build meeting the JS target were retained. No general native speed
-  advantage is established.
-
-## Memory and test boundaries
-
-The shared workspace for the Full HD UI is 8,294,656 bytes. The browser
-also copies 8,294,400 input bytes per image. The 4K case has the same
-reduced dimensions and uses 33,177,600 input bytes per image. Batch output
-grows from 8 to 128 bytes for N=1 to 16. The [isolated high-water
-probe](storage.json) held two buffers fixed. For the 4K pair, peak process
-RSS in KiB was 119,696 and 120,224 in native Node, 155,392 and 155,072
-with Wasm in Node. These are individual runs, not precise per-allocation
-measurements. The [main process peaks](setup.csv) include all decoded
-variants. The Chromium renderer was sampled at 250 ms intervals.
-
-| Target and comparison | Correctness | Speed | Size | External dependencies |
-|---|---|---|---|---|
-| Node ARM64 vs JS | Exact | Faster in 20/20 prepared cases | Smaller npm package, larger required code | 0 |
-| Chromium ARM64 vs JS | Exact | Faster in 20/20 prepared cases | Below all three budgets | 0 |
-| Rust ARM64 vs pairwise Blood | Exact | Consistent benefit from N=2 | Host delta measured | 0 |
-| Rust ARM64 vs in-house Rust | Exact | Slower in 10/10 cases | No equivalent package target | 0 |
-| Linux x64 Node, Rust, Wasm in Node | Six exact pairs each | Unmeasured | Node binary measured | 0 |
-
-All timings used an Apple M2 Pro on macOS 27.2.1, Node 26.15.1,
-Chromium Headless 161.0.8219.4 and rustc 1.93.0. Builds used Blood 0.0.28,
-Apple Clang 21 and LLD 23.1.1 for Wasm. Codec versions are in the manifest.
-The [Linux x64 smoke test](linux-extended.json) used Debian under QEMU,
-glibc 2.41, Node 24.24.0 and a cross-built Rust executable. Node and Rust
-rejected a guest with AVX2 disabled. Native Linux timings, a Linux browser
-and a native Linux Cargo build remain unverified. Emulation was excluded
-from speed comparisons. [Reproduction steps](../bench/README.md) include
-the optional Linux checks. CI is configured and has no hard timing limits.
+The [workflow](../.github/workflows/ci.yml) runs correctness, browser,
+package, byte-budget and integration checks separately from the manual
+timings. Its hosted runners were not exercised in this local verification.
+No release license has been selected and no package was published.

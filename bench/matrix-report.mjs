@@ -33,7 +33,7 @@ lines.push('', '## Interpretation', '',
   '- The shipped simd kernel uses eight separate padded Float64 planes. It processes complete four-pixel spans with integer SIMD and falls back at reflected edges and tails. Gaussian passes exploit symmetry and retain center-first addition order.',
   '- scalar uses non-inlined helper calls to inhibit vectorization. Their call overhead is included. fenced leaves the final reduction open to LLVM. auto removes all explicit SIMD and allows the compiler to vectorize. scalarY keeps the explicit Gaussian lanes but removes SIMD luminance. hybrid combines SIMD luminance and compiler-managed filtering.',
   '- rows substitutes two mirrored copies of an 11-line ring for the full horizontal temporary, keeping the same allocation to isolate access costs. allTaps multiplies each tap individually, changing rounding. These variants are generated only by the private harness.',
-  '- Blood rejects LTO off for Wasm release builds. The smallest Wasm choice is z with full LTO. Native macOS uses s with ThinLTO. Linux and the Rust static archive use s without linker LTO. See [instructions and binary sections](assembly.json).', '',
+  '- Blood rejects LTO off for Wasm release builds. The smallest Wasm choice is z with full LTO. We ship s with full LTO after the [Chromium comparison](wasm-options.md). Native macOS uses s with ThinLTO. Linux and the Rust static archive use s without linker LTO. See [instructions and binary sections](assembly.json).', '',
   '## Static SIMD instruction sites', '',
   '| File or experiment | Instructions and counts |', '|---|---|')
 for (const name of Object.keys(asm).filter(n=>n!=='llvm')) {

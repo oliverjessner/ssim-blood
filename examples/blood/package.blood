@@ -1,0 +1,6 @@
+Package {
+    name: "consumer"
+    entry: "consumer.main"
+    caps: [.Stdio]
+    deps: [Dep { name: "ssim", source: .Path { path: "../../rust/blood" }, caps: [] }]
+}

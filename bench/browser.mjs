@@ -3,6 +3,9 @@ import {createReadStream, statSync} from 'node:fs';
 import {createServer} from 'node:http';
 import {build} from 'esbuild';
 import {chromium} from 'playwright';
+import {resolve} from 'node:path';
+
+const prior = process.env.BENCH_PREVIOUS;
 
 async function bundle(entry) {
   const result = await build({entryPoints: [entry], bundle: true, minify: true,
@@ -22,6 +25,10 @@ async function serve(images) {
     ['/blood.mjs', await bundle('../wasm/index.js')],
     ['/js.mjs', await bundle('node_modules/ssim.js/dist/index.mjs')]
   ]);
+  if (prior) {
+    files.set('/previous.wasm', resolve(prior, 'wasm/ssim.wasm'));
+    scripts.set('/previous.mjs', await bundle(resolve(prior, 'wasm/index.js')));
+  }
   const server = createServer((request, response) => {
     const url = request.url;
     response.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
@@ -94,6 +101,10 @@ export async function inChromium(images, result) {
       return {jsImportMs: imported - start, bloodImportMs: loaded - imported,
         wasmFetchMs: fetched - loaded, initMs: performance.now() - fetched};
     });
+    if (prior) await page.evaluate(async () => {
+      globalThis.previous = await import('/previous.mjs');
+      await previous.init(await get('previous.wasm'));
+    });
     for (const image of images) {
       result.images.push(await page.evaluate(async ([meta, ordinal]) => {
         const data = [];
@@ -104,7 +115,7 @@ export async function inChromium(images, result) {
           if (hex !== entry.rgbaSha256) throw Error('Hash mismatch: ' + entry.rgba);
           data.push(new Uint8Array(bytes));
         }
-        return suite(meta, data, ssim, blood, ordinal, true);
+        return suite(meta, data, ssim, blood, ordinal, true, globalThis.previous);
       }, [image, result.process]));
     }
   } finally {

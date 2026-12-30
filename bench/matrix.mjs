@@ -10,8 +10,8 @@ import {optimize} from './optimize.mjs'
 import {variants} from './variants.mjs'
 import {randomOrder} from './suite.mjs'
 
-const root = resolve('..'), folder = resolve('../.local/matrix')
-const source = fs.readFileSync('../rust/core/kernel.blood', 'utf8')
+const root = resolve('..'), folder = resolve('../.local/matrix/workspaces')
+const source = fs.readFileSync('../rust/blood/kernel.blood', 'utf8')
 const blood = process.env.BLOOD || 'blood'
 const version = execFileSync(blood, ['--version'], {encoding:'utf8'}).trim()
 if (!version.startsWith('blood 0.0.28 ')) throw Error(version)
@@ -34,16 +34,22 @@ for (const item of cases) {
   const cwd = resolve(folder, id)
   fs.mkdirSync(cwd, {recursive:true})
   const src = alternatives[name] ?? source
-  const same = fs.existsSync(cwd+'/kernel.blood') && fs.readFileSync(cwd+'/kernel.blood','utf8') === src
-  fs.copyFileSync('../rust/core/package.blood',cwd+'/package.blood')
-  fs.writeFileSync(cwd+'/kernel.blood',src)
+  const sources = ['workspace.blood','blood/api.blood','blood/package.blood','ffi/package.blood','ffi/adapter.blood']
+    .map(file => [file, fs.readFileSync('../rust/'+file, 'utf8')])
+  sources.push(['blood/kernel.blood',src])
+  const same = sources.every(([file, text]) => fs.existsSync(cwd+'/'+file) && fs.readFileSync(cwd+'/'+file,'utf8') === text)
+  for (const dir of ['blood','ffi']) fs.mkdirSync(cwd+'/'+dir,{recursive:true})
+  for (const [file, text] of sources) fs.writeFileSync(cwd+'/'+file,text)
   const file = cwd+(native ? '/test.node' : '/test.wasm')
   if (!same || !process.argv.includes('--reuse') || !fs.existsSync(file)) {
     const args = ['build','ssimb','--offline','--release','--opt',opt,'--lto',lto]
     if (native) args.push('--emit','staticlib','--emit-header','ssim.h','-o','libssim.a')
     else args.push('--target','wasm32-unknown-unknown','--emit','cdylib','-o','raw.wasm')
     try {
-      execFileSync(blood,args,{cwd,stdio:'pipe'})
+      const env = {...process.env}
+      if (native) env.BLOOD_CPU = process.arch === 'arm64' ? 'apple-m1' : 'x86-64-v3'
+      else delete env.BLOOD_CPU
+      execFileSync(blood,args,{cwd,env,stdio:'pipe'})
       if (native) execFileSync('bash',['scripts/link.sh',cwd,file],{cwd:root,stdio:'pipe'})
       else {
         const raw = fs.readFileSync(cwd+'/raw.wasm')

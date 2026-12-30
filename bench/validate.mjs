@@ -27,12 +27,17 @@ const methods = {node, wasm};
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const read = path => fs.readFileSync(path);
 const binary = read('../wasm/ssim.wasm');
+const bloodHost = '../.local/series-blood/series';
 const result = {
   platform: process.platform, arch: process.arch, node: process.version,
   oracle: oracle.name + '@' + oracle.version, defaults, tolerance,
   wasmSha256: sha256(binary), vsSsimJs: {}, safety: {}, cases: [],
   nativeSha256: sha256(read(`../node/${process.platform}-${process.arch}.node`)),
 };
+if (!flags['js-only']) {
+  execFileSync(process.execPath, ['blood.mjs', '--smoke'], {stdio:'inherit'});
+  result.bloodHostSha256 = sha256(read(bloodHost));
+}
 const small = {width: 11, height: 11, data: new Uint8Array(484)};
 assert.throws(() => wasm.prepare(small), 'must initialize before use');
 await wasm.init(binary);
@@ -82,7 +87,7 @@ function record(stats, method, actual, expected) {
   if (delta > tolerance) s.failures++;
 }
 
-function rustScores(a, candidates) {
+function nativeScores(a, candidates, rows) {
   const temp = fs.mkdtempSync(join(tmpdir(), 'ssim-check-'));
   try {
     const paths = [a, ...candidates].map(({file, data}, i) => {
@@ -91,10 +96,17 @@ function rustScores(a, candidates) {
       fs.writeFileSync(path, data);
       return path;
     });
-    const scores = JSON.parse(execFileSync('rust/target/release/check-rust',
+    const rust = JSON.parse(execFileSync('rust/target/release/check-rust',
       [String(a.width), String(a.height), ...paths]));
-    assert.equal(scores.length, candidates.length);
-    return scores;
+    const input = [[a.width, a.height, paths.length].join(' '), ...paths, 'verify', ''].join('\n');
+    const blood = JSON.parse(execFileSync(bloodHost, [], {input}));
+    assert.equal(blood.length, 3);
+    for (const [name, values] of Object.entries({
+      rust, 'blood.ssim':blood[0], 'blood.compare':blood[1], 'blood.compare_many':blood[2],
+    })) {
+      assert.equal(values.length, candidates.length);
+      values.forEach((v, i) => { rows[i].scores[name] = v; });
+    }
   } finally {
     fs.rmSync(temp, {recursive: true, force: true});
   }
@@ -122,9 +134,7 @@ function check(id, a, candidates, author) {
       ref.dispose();
     }
   }
-  if (!flags['js-only']) {
-    rustScores(a, candidates).forEach((value, i) => { rows[i].scores.rust = value; });
-  }
+  if (!flags['js-only']) nativeScores(a, candidates, rows);
   for (const row of rows) {
     for (const [method, value] of Object.entries(row.scores)) {
       record(result.vsSsimJs, method, value, row.expected);

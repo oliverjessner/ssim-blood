@@ -5,6 +5,6 @@ edition = "2021"
 rust-version = "1.85"
 description = "Gaussian SSIM for decoded RGBA8 images using the Blood kernel"
 links = "ssim_blood"
-include = ["src/*.rs", "build.rs", "core/*.blood", "README.md", "tests/*.rs"]
+include = ["src/*.rs", "build.rs", "workspace.blood", "blood/*.blood", "ffi/*.blood", "README.md", "tests/*.rs"]
 
 [dependencies]

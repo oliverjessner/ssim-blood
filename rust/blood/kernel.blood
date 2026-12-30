@@ -1,4 +1,4 @@
-namespace ssimb
+namespace ssim.kernel
 
 // All three coefficients fit in 22 bits. For every RGB8 triple this
 // rounding is identical to the MATLAB luminance used by ssim.js 5.0.1.
@@ -115,16 +115,24 @@ priv fn mean(a: [f64], cols: u64, rows: u64, pitch: u64) -> f64 {
     total / ((cols-10)*(rows-10)).to_f64()
 }
 
+priv fn sampling(w: u64, h: u64) -> u64 {
+    let smaller = if w < h { w } else { h }
+    let f = (smaller + 128) / 256
+    if f == 0 { 1u64 } else { f }
+}
+
+pub fn words(w: u64, h: u64) -> u64 {
+    let f = sampling(w, h)
+    8 * (((w + f - 1) / f) * ((h + f - 1) / f) + 4)
+}
+
 // prepare=1 caches the downsampled reference, mean and second moment.
 // prepare=0 reuses those three planes and writes only the scratch planes.
-@export("ssim_run")
 pub fn run(rgba: [u8], mut work: [f64], width: u32, height: u32, prepare: u32) -> f64 {
     let w = width.to_u64()
     let h = height.to_u64()
     if w < 11 || h < 11 || w > 16384 || h > 16384 || rgba.len != 4*w*h || prepare > 1 { return -10.0 }
-    let smaller = if w < h { w } else { h }
-    let f = (smaller + 128) / 256
-    let factor = if f == 0 { 1u64 } else { f }
+    let factor = sampling(w, h)
     let cols = (w + factor - 1) / factor
     let rows = (h + factor - 1) / factor
     let n = cols * rows

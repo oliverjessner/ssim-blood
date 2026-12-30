@@ -1,16 +1,20 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {readFileSync, writeFileSync} from 'node:fs';
+import {existsSync, readFileSync, writeFileSync} from 'node:fs';
+import {counts as lengths} from './suite.mjs';
 
-const root = '../results/';
+const replay = process.argv.includes('--previous');
+const smallWasm = process.argv.includes('--wasm-z');
+const archive = '../results/previous/';
+const root = replay ? archive : smallWasm ? '../results/wasm-z/' : '../results/';
 const save = (name, data) => writeFileSync(root + name, data + '\n');
 const csv = (name, rows) => save(name + '.csv', rows.map(row => row.join(',')).join('\n'));
-const manifest = readFileSync('data/manifest.json');
+const manifest = readFileSync(replay ? archive + 'manifest.json' : 'data/manifest.json');
 const sha = createHash('sha256').update(manifest).digest('hex');
 const {images} = JSON.parse(manifest);
-const counts = [1, 2, 4, 8, 16];
-const selected = process.argv.slice(2);
-const hosts = selected.length ? selected : ['node', 'browser', 'rust'];
+const counts = replay ? lengths.slice(0, -1) : lengths;
+const selected = smallWasm ? ['browser'] : process.argv.slice(2).filter(host => host !== '--previous');
+const hosts = selected.length ? selected : ['node', 'browser', 'rust', ...(replay ? [] : ['blood'])];
 const methods = ['pairwise', 'prepared', 'hot'];
 const ordered = xs => [...xs].sort((a, b) => a - b);
 const median = xs => {
@@ -44,12 +48,12 @@ function paired(groups, numerator, denominator) {
     verdict: low > 1 ? denominator : high < 1 ? numerator : 'inconclusive'};
 }
 
-function readRuns(host) {
+function readRuns(host, dir = root, signature = sha) {
   const runs = [1, 2, 3].map(ordinal => {
-    const data = JSON.parse(readFileSync(root + host + '-' + ordinal + '.json'));
+    const data = JSON.parse(readFileSync(dir + host + '-' + ordinal + '.json'));
     assert.equal(data.host, host);
     assert.equal(data.process, ordinal);
-    assert.equal(data.manifestSha256, sha, 'Fixture manifest changed');
+    assert.equal(data.manifestSha256, signature, 'Fixture manifest changed');
     assert.equal(data.reference, '5.0.1');
     assert.equal(data.images.length, images.length);
     return data;
@@ -57,6 +61,7 @@ function readRuns(host) {
   for (const key of ['cpu', 'platform', 'arch', 'version', 'reference'])
     assert(runs.every(r => r[key] === runs[0][key]), 'Mixed runs for ' + key);
   for (const run of runs) assert.deepEqual(run.artifactSha256, runs[0].artifactSha256, 'Mixed builds');
+  for (const run of runs) assert.deepEqual(run.previousSha256, runs[0].previousSha256, 'Mixed prior builds');
   return runs;
 }
 
@@ -74,7 +79,7 @@ function checkGroup(group, count, scores, names, verification) {
         const expected = scores[row.seq[j]].js;
         const delta = Math.abs(value - expected);
         assert(Number.isFinite(value) && delta <= 1e-10);
-        if (name !== 'js') {
+        if (name !== 'js' && name !== 'previous') {
           verification.total++;
           if (Object.is(value, expected)) verification.exact++;
           verification.worst = Math.max(verification.worst, delta);
@@ -95,10 +100,27 @@ const report = ['# Bulk comparison timings', '',
 const thresholds = [];
 const weber = [];
 const canonical = new Map();
+const oldManifest = !replay && existsSync(archive + 'manifest.json') && readFileSync(archive + 'manifest.json');
+const oldImages = oldManifest && JSON.parse(oldManifest).images;
+const history = [['host', 'image', 'count', 'method', 'previous_p50_ms', 'current_p50_ms', 'previous_over_current']];
+const headToHead = [];
+const requests = [['image', 'count', 'operation', 'samples', 'min_calls', 'max_calls', 'min_bytes', 'max_bytes']];
+function allocationRange(id, count, operation, samples) {
+  for (const pair of samples)
+    assert(pair?.length === 2 && pair.every(n => Number.isSafeInteger(n) && n >= 0));
+  const calls = samples.map(a => a[0]);
+  const bytes = samples.map(a => a[1]);
+  requests.push([id, count, operation, samples.length,
+    Math.min(...calls), Math.max(...calls), Math.min(...bytes), Math.max(...bytes)]);
+}
 for (const host of hosts) {
   const runs = readRuns(host);
   const info = runs[0];
-  const names = host === 'rust' ? methods : ['js', ...methods];
+  const native = host === 'rust' || host === 'blood';
+  const oldRuns = oldManifest && host !== 'blood' &&
+    readRuns(host, archive, createHash('sha256').update(oldManifest).digest('hex'));
+  if (info.previousSha256 && oldRuns && info.platform === oldRuns[0].platform && info.arch === oldRuns[0].arch)
+    assert.deepEqual(info.previousSha256, oldRuns[0].artifactSha256, 'Unexpected previous implementation');
   report.push('## ' + host, '', [info.version, info.cpu, info.platform, info.arch, info.kernel].filter(Boolean).join(' · '), '');
   if (info.cold?.emptyProcessMs != null) {
     report.push('Launching a fresh, empty benchmark process took a median ' +
@@ -120,6 +142,13 @@ for (const host of hosts) {
   for (const [index, meta] of images.entries()) {
     const rows = runs.map(run => run.images[index]);
     const {id} = meta;
+    const names = native ? [...methods] : ['js', ...methods];
+    if (info.previousSha256 && (id === 'photo' || id === 'ui')) names.push('previous');
+    const older = oldRuns && oldImages[index];
+    const comparable = older && older.id === id && older.width === meta.width && older.height === meta.height &&
+      older.original.rgbaSha256 === meta.original.rgbaSha256 &&
+      older.variants.every((v, i) => v.rgbaSha256 === meta.variants[i].rgbaSha256) &&
+      ['platform', 'arch', 'cpu', 'version'].every(key => info[key] === oldRuns[0][key]);
     const entries = [...meta.variants, meta.original];
     for (const [p, image] of rows.entries()) {
       assert.equal(image.id, id);
@@ -155,6 +184,10 @@ for (const host of hosts) {
       const stats = summary(rows.flatMap(r => r.weber.ms), 1);
       weber.push(table([host, id, rows[0].weber.score.toFixed(9), fmt(stats.p50), fmt(stats.p95)]));
     }
+    if (host === 'blood') {
+      allocationRange(id, 1, 'first_prepare', rows.map(row => row.allocations.prepare));
+      allocationRange(id, 1, 'first_compare', rows.map(row => row.allocations.compare));
+    }
 
     const cacheWins = [];
     for (const [g, count] of counts.entries()) {
@@ -165,6 +198,13 @@ for (const host of hosts) {
         const xs = groups.flatMap(group => group.rounds.map(row => row.ms[name]));
         const s = stats[name] = summary(xs, count);
         timings.push([host, id, count, name, xs.length, s.p50, s.p95, s.mad, s.rate]);
+        if (host === 'blood')
+          allocationRange(id, count, name, groups.flatMap(group => group.rounds.map(r => r.allocations[name])));
+        if (comparable && count <= older.variants.length && name !== 'previous') {
+          const previous = oldRuns.map(run => run.images[index].groups[g]);
+          const old = summary(previous.flatMap(group => group.rounds.map(r => r.ms[name])), count);
+          history.push([host, id, count, name, old.p50, s.p50, old.p50 / s.p50]);
+        }
       }
       function compare(a, b) {
         const ci = paired(groups, a, b);
@@ -174,6 +214,11 @@ for (const host of hosts) {
       const cache = compare('pairwise', 'prepared');
       const js = stats.js && compare('js', 'prepared');
       if (stats.js) compare('js', 'pairwise');
+      if (stats.previous) {
+        const ratio = compare('previous', 'prepared');
+        headToHead.push(table([host, id, count, fmt(stats.previous.p50), fmt(stats.prepared.p50),
+          interval(ratio), ratio.verdict === 'prepared' ? 'current' : ratio.verdict]));
+      }
       cacheWins.push(cache.low > 1);
       report.push(table([id, count, fmt(stats.js?.p50), fmt(stats.pairwise.p50),
         fmt(stats.prepared.p50), fmt(stats.hot.rate), interval(js), interval(cache)]));
@@ -187,6 +232,47 @@ for (const host of hosts) {
     'In the timed Blood paths, including warm-ups and hot comparisons, ' + verification.exact + '/' +
     verification.total + ' scores were bit-identical. Maximum absolute error was ' + verification.worst +
     ' with zero invalid numbers.', '');
+}
+
+if (requests.length > 1) {
+  csv('blood-allocations', requests);
+  report.push('The [standalone Blood heap counters](blood-allocations.csv) report allocation requests and cumulative bytes per operation on the calling thread. They include the result vector. The Blood workspace column uses the first preparation’s observed allocation bytes, including runtime overhead. The independent reservation probe creates a zero-filled Float64 vector of that size.', '');
+}
+
+if (headToHead.length) report.push('## Previous and current packages', '',
+  'Both prepared paths ran on the same buffers in each randomized round. Each includes preparation, comparison and disposal. The previous loader and binary hashes are recorded in the raw results.', '',
+  '| Host | Image | N | Previous ms | Current ms | Previous / current [95% CI] | Faster |',
+  '|---|---|---:|---:|---:|---:|---|', ...headToHead, '');
+if (history.length > 1) {
+  csv('historical', history);
+  report.push('The [historical comparison](historical.csv) covers earlier three-process medians for identical decoded inputs, host CPU and runtime version through 16 variants. Separate sessions are descriptive only. The earlier implementation had no standalone Blood integration.', '');
+}
+
+if (!replay && hosts.includes('rust') && existsSync(root + 'rust-before-1.json')) {
+  const before = readRuns('rust-before');
+  const current = readRuns('rust');
+  for (const key of ['cpu', 'arch', 'platform','version']) assert.equal(before[0][key], current[0][key]);
+  for (const run of before) {
+    assert.equal(run.revision, 'd7a2a549f98e74f5a93553804ad50bb3cc285761');
+    assert.equal(run.driverSha256, createHash('sha256').update(readFileSync('rust/src/bin/series.rs')).digest('hex'));
+  }
+  const rows = [['image', 'count', 'method', 'previous_p50_ms', 'previous_p95_ms',
+    'previous_mad_ms', 'previous_variants_per_second', 'current_p50_ms', 'previous_over_current']];
+  const verified = {total:0, exact:0, worst:0};
+  for (const [i, image] of images.entries()) for (const [g, count] of counts.entries()) {
+    const groups = before.map(r => r.images[i].groups[g]);
+    groups.forEach((group, j) => checkGroup(group, count, current[j].images[i].scores, methods, verified));
+    for (const method of methods) {
+      const old = summary(groups.flatMap(group => group.rounds.map(r => r.ms[method])), count);
+      const next = summary(current.flatMap(r => r.images[i].groups[g].rounds.map(row => row.ms[method])), count);
+      rows.push([image.id, count, method, old.p50, old.p95, old.mad, old.rate, next.p50, old.p50 / next.p50]);
+    }
+  }
+  csv('rust-before', rows);
+  report.push('The [previous Rust library](rust-before.csv) from ' + before[0].revision +
+    ' was rebuilt for 32 candidates with the same driver and ' + current[0].version +
+    '. These are separate runs. Peak RSS for the earlier implementation was ' +
+    before.map(r => r.peakKiB).join(' / ') + ' KiB. Maximum absolute error was ' + verified.worst + '.', '');
 }
 
 report.push('## Smallest tested file at SSIM ≥ 0.98', '',

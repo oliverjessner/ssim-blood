@@ -18,7 +18,7 @@ while read -r sha url; do
   printf '%s  %s\n' "$sha" "$file" | shasum -a 256 -c -
   case "$file" in
     *.deb) bsdtar -xOf "$file" data.tar.xz | bsdtar -xf - -C "$sys" ;;
-    *.tar.xz) bsdtar -xf "$file" -C "$work" "$node/bin/node" "$node/include/node" ;;
+    */node-*.tar.xz) bsdtar -xf "$file" -C "$work" "$node/bin/node" "$node/include/node" ;;
   esac
 done < bench/linux/sources.txt
 
@@ -31,14 +31,15 @@ cp "$sys/usr/bin/busybox" "$work/$node/bin/node" "$root/bin/"
 cp bench/linux/init "$root/init"
 chmod +x "$root/init"
 cp bench/linux/guest.mjs "$root/bench/"
+cp examples/node/index.mjs "$root/bench/node-example.mjs"
 cp bench/fixtures/safety.mjs "$root/bench/fixtures/"
 cp -R bench/node_modules/ssim.js "$root/bench/node_modules/"
 
 for opt in s; do
   dir="$work/opt-$opt"
-  mkdir -p "$dir" "$root/opt-$opt"
+  mkdir -p "$dir"
   (
-    cd rust/core
+    cd rust
     BLOOD_OFFLINE=1 BLOOD_CPU=x86-64-v3 "$blood" build ssimb --offline --release --opt "$opt" \
       --lto off --target x86_64-unknown-linux-gnu --emit staticlib \
       --emit-header "$dir/ssim.h" -o "$dir/libssim.a"
@@ -48,11 +49,11 @@ for opt in s; do
     -isystem "$sys/usr/include/x86_64-linux-gnu" -I"$dir" -c node/addon.c -o "$dir/addon.o"
   "$lld" -shared --exclude-libs=ALL --gc-sections -s -z relro -z now \
     "$dir/addon.o" "$dir/libssim.a" "$lib/libc.so.6" -o "$dir/linux-x64.node"
-  cp "$dir/linux-x64.node" node/index.js scripts/api.js node/package.json "$root/opt-$opt/"
   "$llvm/llvm-readelf" --dyn-syms "$dir/linux-x64.node" > "$dir/dynamic.txt"
   "$llvm/llvm-objdump" -d "$dir/linux-x64.node" > "$dir/assembly.txt"
   wc -c "$dir/linux-x64.node"
 done
+node bench/linux/pack.mjs node
 cp "$work/opt-s/linux-x64.node" "$root/node/"
 (
   cd "$root"

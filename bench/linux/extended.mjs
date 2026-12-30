@@ -2,9 +2,12 @@ import assert from 'node:assert/strict';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {readFileSync, writeFileSync} from 'node:fs';
 
-export async function extended(images, safety) {
-  const wasm = await import('/wasm/index.js');
-  await wasm.init(readFileSync('/wasm/ssim.wasm'));
+export async function extended(images, safety, pairs, consumers) {
+  const wasm = await import('@oliverj/ssim-wasm');
+  await wasm.init(readFileSync(new URL(import.meta.resolve('@oliverj/ssim-wasm/ssim.wasm'))));
+  consumers.wasm = pairs.map(([a, b]) => wasm.ssim(a, b));
+  consumers.blood = execFileSync('/bin/blood-example', {encoding: 'utf8'}).trim().split(/\s+/).map(Number);
+  consumers.rust = JSON.parse(execFileSync('/bin/rust-example'));
   const checks = images.map(({a, b, expected}) => {
     const {width, height} = a;
     writeFileSync('/tmp/a', a.data);

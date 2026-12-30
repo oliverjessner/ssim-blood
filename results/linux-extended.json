@@ -1,5 +1,5 @@
 {
-  "scope": "Emulated Linux x64 Node-API, cross-built Rust host and Wasm in Node. No timings, Cargo or browser execution.",
+  "scope": "Emulated Linux x64 Node-API, cross-built Blood and Rust consumers and Wasm in Node. No timings, guest Cargo, Tauri or browser execution.",
   "emulator": "QEMU emulator version 11.1.0",
   "reference": "ssim.js@5.0.1",
   "blood": "0.0.28",
@@ -9,13 +9,19 @@
   "artifactSha256": {
     "index.js": "a5e72aa14cd9c6fd2fbcde70d1b4295a771a32a86ddf6a321554ebd1b7c4a0d4",
     "api.js": "f97d1e9e1a9ca6e663fc45328d3097e94a4309e381536c5106cc46ffb9a476f6",
-    "linux-x64.node": "f1f4e19bd9e6dcb40c3ebb04b6c96d2070d26567081da3eda24cbc415e6ea805",
-    "wasm/ssim.wasm": "8f7f21083e8842cc69132f780695095b66b8821c5ff0a3ec811534e916b8eafa",
+    "linux-x64.node": "47370b802c20c3461eeab5e173bcf799383d5d4d04dd7ab715b02fb096b6335e",
+    "node.tgz": "68f8d83b33f0dcbfe2b33a2d7483b357cebd107f49b407a2c3046e72c2710248",
+    "wasm/ssim.wasm": "5d28d91212455755881f9eb2349bfdc83ed6d9f52ec020fa5096205f96fed6e5",
     "wasm/api.js": "f97d1e9e1a9ca6e663fc45328d3097e94a4309e381536c5106cc46ffb9a476f6",
     "wasm/index.js": "e40270264ae44bebea35c2e30d6ba3d3c1ee1ea4c56f1fd66a43690e70424729",
-    "bin/check-rust": "861f3654a39c9f4d8d14e16437320b0ce60910c29e6286a701974f8629a0b02c"
+    "bin/check-rust": "19533ecc50a97ec9e6a9c50aa03921bef6ed0b2b4ee7802511ef7072e82d21d4",
+    "bin/rust-example": "85ccaf3d866f3d6f7db2033f684c282f97cf333bc04d4c4c94c692c231d12d29",
+    "bin/blood-example": "273b23f81ff256cc266507c26a6e52b6042c1517ff8f6624cc31f2ad3023f136",
+    "wasm.tgz": "6dda506498577fea121895d518a1d2881c24b71b18a1d79627bfee91fb5d5511",
+    "ssim-blood.crate": "565611296080be07dd1d24ba6daac5a9f5df75f5c67f54a7de84b0870582ad8d",
+    "ssim.tar.gz": "11f3aede54d3bc50a57d4cc57428fcaacb19e0757e667d7a3dec6fe364eaff69"
   },
-  "addonBytes": 20256,
+  "addonBytes": 20640,
   "glibcImports": [
     "GLIBC_2.2.5",
     "GLIBC_2.14",
@@ -82,6 +88,38 @@
         ]
       }
     ],
+    "consumers": {
+      "expected": [
+        0.00009999000099990003,
+        1,
+        0.10477397366471293,
+        0.000005324228396132562
+      ],
+      "node": [
+        0.00009999000099990003,
+        1,
+        0.10477397366471293,
+        0.000005324228396132562
+      ],
+      "wasm": [
+        0.00009999000099990003,
+        1,
+        0.10477397366471293,
+        0.000005324228396132562
+      ],
+      "blood": [
+        0.00009999000099990003,
+        1,
+        0.10477397366471293,
+        0.000005324228396132562
+      ],
+      "rust": [
+        0.00009999000099990003,
+        1,
+        0.10477397366471293,
+        0.000005324228396132562
+      ]
+    },
     "extra": {
       "checks": [
         {
@@ -155,6 +193,28 @@
     },
     "wasm": {
       "bitExact": 6,
+      "maxAbsError": 0,
+      "nonFinite": 0
+    }
+  },
+  "parity": {
+    "node": {
+      "bitExact": 4,
+      "maxAbsError": 0,
+      "nonFinite": 0
+    },
+    "blood": {
+      "bitExact": 4,
+      "maxAbsError": 0,
+      "nonFinite": 0
+    },
+    "rust": {
+      "bitExact": 4,
+      "maxAbsError": 0,
+      "nonFinite": 0
+    },
+    "wasm": {
+      "bitExact": 4,
       "maxAbsError": 0,
       "nonFinite": 0
     }

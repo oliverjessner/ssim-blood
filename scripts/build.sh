@@ -13,13 +13,13 @@ case "$(uname -s)-$(uname -m)" in
   *) echo "Unsupported native host" >&2; exit 1 ;;
 esac
 (
-  cd rust/core
+  cd rust
   "$blood" check --all-errors
   "$blood" test
   BLOOD_CPU=$cpu "$blood" build ssimb --offline --release --opt s --lto "$lto" --emit staticlib \
     --emit-header "$out/ssim.h" -o "$out/libssim.a"
   unset BLOOD_CPU
-  "$blood" build ssimb --offline --release --opt z --lto full --target wasm32-unknown-unknown \
+  "$blood" build ssimb --offline --release --opt s --lto full --target wasm32-unknown-unknown \
     --emit cdylib -o "$out/raw.wasm"
 )
 bash scripts/link.sh "$out" "node/$name.node"
