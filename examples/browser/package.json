@@ -1,0 +1,6 @@
+{
+  "name": "ssim-browser-example",
+  "private": true,
+  "type": "module",
+  "scripts": {"start": "node serve.mjs"}
+}

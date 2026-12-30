@@ -1,0 +1,7 @@
+Package {
+    name: "ssimb"
+    version: "0.1.0"
+    caps: []
+    deps: [Dep { name: "ssim", source: .Path { path: "../blood" }, caps: [] }]
+    ffi: Ffi { symbols: ["ssim_run"] }
+}

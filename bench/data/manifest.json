@@ -1,0 +1,2248 @@
+{
+  "versions": "Version: ImageMagick 7.1.2-31 Q16-HDRI aarch64 8309dc92a:20260903 https://imagemagick.org",
+  "codecs": [
+    "JPEG* JPEG      rw-   Joint Photographic Experts Group JFIF format (libjpeg-turbo 3.2.0)",
+    "PNG* PNG       rw-   Portable Network Graphics (libpng 1.6.58,1.6.59)",
+    "WEBP* WEBP      rw+   WebP Image Format (libwebp 1.6.0 [0210])"
+  ],
+  "images": [
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.24.0/skimage/data/astronaut.png",
+      "credit": "NASA Great Images, Eileen Collins. Public domain per scikit-image.",
+      "reference": "https://scikit-image.org/docs/0.24.x/api/skimage.data.html#skimage.data.astronaut",
+      "original": {
+        "file": "data/photo.png",
+        "rgba": "data/photo.png.rgba",
+        "bytes": 791555,
+        "sha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+        "rgbaSha256": "0df3c62c654dd5432e753a8d273e73ad3fb7d5826848b395afaead620b89bdd0"
+      },
+      "variants": [
+        {
+          "codec": "jpeg",
+          "quality": 95,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "95"
+          ],
+          "file": "data/photo.95.jpeg",
+          "rgba": "data/photo.95.jpeg.rgba",
+          "bytes": 95544,
+          "sha256": "01749888206b0782d528fe90570947a1e86bc46b48946f60dd4ffb729ade4fd3",
+          "rgbaSha256": "9d3d420c8ab5da7a2dffeaf1e506e85322ed7819d5ac41eb2e5ff2d8571f151a"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 85,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "85"
+          ],
+          "file": "data/photo.85.jpeg",
+          "rgba": "data/photo.85.jpeg.rgba",
+          "bytes": 53147,
+          "sha256": "7389711d6e9ccf8f9f18f2cc0de51ac1169f4475dcee05747bfe86fd64e7cb5b",
+          "rgbaSha256": "7317c1a7e0e12de465fd3454ba561b0c422a52acdd34bc0d39bdd8de41674d85"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 75,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "75"
+          ],
+          "file": "data/photo.75.jpeg",
+          "rgba": "data/photo.75.jpeg.rgba",
+          "bytes": 39686,
+          "sha256": "b57b3469217332ba370fc097cfc831cb545bbf515fe5a45f9994b28d1eb25688",
+          "rgbaSha256": "fb23aee33b35770dd9bc12399d96648f637d5d4bd9489d4cc6b91263617f6022"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 65,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "65"
+          ],
+          "file": "data/photo.65.jpeg",
+          "rgba": "data/photo.65.jpeg.rgba",
+          "bytes": 33141,
+          "sha256": "b5b1742c8d521fa11c840d68da3d4d6d7530ea1bf0844b6ab6aa12dafab9b614",
+          "rgbaSha256": "ae0c622b768a26027100e3e805ec827b8683260bab8f73030ff1a174a13c7965"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 50,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "50"
+          ],
+          "file": "data/photo.50.jpeg",
+          "rgba": "data/photo.50.jpeg.rgba",
+          "bytes": 27040,
+          "sha256": "fed92fcf4e2628f15becdd34e3d7238a3cbe844546d81b8850628f0d27e5b435",
+          "rgbaSha256": "207883548ad986a655944cc9de0d2f5521752265475bc893e74958c4741056bd"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 35,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "35"
+          ],
+          "file": "data/photo.35.jpeg",
+          "rgba": "data/photo.35.jpeg.rgba",
+          "bytes": 22011,
+          "sha256": "9ce66a465223eb37ce409cd11b5be7adb9254aacd2f0aac6a2669640fe56a8ba",
+          "rgbaSha256": "3d6f5169395148d89afeefa6edbdd14a6a88da70e9dbfcd87fdc322b8ef7db9b"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 25,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "25"
+          ],
+          "file": "data/photo.25.jpeg",
+          "rgba": "data/photo.25.jpeg.rgba",
+          "bytes": 17823,
+          "sha256": "4a2b115f1c66774cdff57dda619fab1091f0974de00156e6d8dcc2085ee1a071",
+          "rgbaSha256": "3348d5d86f4c83283ab8e7baf92d52d3e6e883c0351b2f31cc83715df946fb12"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 15,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "15"
+          ],
+          "file": "data/photo.15.jpeg",
+          "rgba": "data/photo.15.jpeg.rgba",
+          "bytes": 12799,
+          "sha256": "5e9d183d21149d92f1dcecc5296cebb73957424ae0a98bcbd5658d2caaf07780",
+          "rgbaSha256": "732c7b65af135226c8a38aa7c42aeec97a4208aa26fc5634bd7c8646cecdd846"
+        },
+        {
+          "codec": "webp",
+          "quality": 95,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "95"
+          ],
+          "file": "data/photo.95.webp",
+          "rgba": "data/photo.95.webp.rgba",
+          "bytes": 80056,
+          "sha256": "75240f68db76045e1e7eaf551087ccb0aea6462dd68a241d99a48a63d004d60f",
+          "rgbaSha256": "0d1c03410c272dda026fd8cc80c4013602957aa97adf758797e54abc8cf459a4"
+        },
+        {
+          "codec": "webp",
+          "quality": 85,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "85"
+          ],
+          "file": "data/photo.85.webp",
+          "rgba": "data/photo.85.webp.rgba",
+          "bytes": 39238,
+          "sha256": "dc889453b2698ec0ed85d9d8055b702d02cb29702a538fc5c7ace34f7b6e5363",
+          "rgbaSha256": "6e11294658a31b7f2a3de2a539edf8498568b2be8a816fb8d844ef4812aa0832"
+        },
+        {
+          "codec": "webp",
+          "quality": 75,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "75"
+          ],
+          "file": "data/photo.75.webp",
+          "rgba": "data/photo.75.webp.rgba",
+          "bytes": 25812,
+          "sha256": "4a55063abd8b039025173cd19aff875fa932d6a9e544c2cc77414f678daf8aa9",
+          "rgbaSha256": "9f4c0d8ffb211cddf35507cee458e5f7569ec27552b0e946d37fb1e5d52d7d5d"
+        },
+        {
+          "codec": "webp",
+          "quality": 65,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "65"
+          ],
+          "file": "data/photo.65.webp",
+          "rgba": "data/photo.65.webp.rgba",
+          "bytes": 23152,
+          "sha256": "2705fc838a956bd46c1163d72cd958a56dca8dbfe3e47b1e63fe0506e044d5e2",
+          "rgbaSha256": "93cc5400a90089f41731196245ea5fd34827a5d9eb35bbaa118e36f958f3a82a"
+        },
+        {
+          "codec": "webp",
+          "quality": 50,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "50"
+          ],
+          "file": "data/photo.50.webp",
+          "rgba": "data/photo.50.webp.rgba",
+          "bytes": 19290,
+          "sha256": "8d939b662dbbe7379d865f742c13dcb1c5329f1e73aaf9daa7932cd1771d18d5",
+          "rgbaSha256": "dbdbc123a26a5e1330fffc786797d353c804ce839f3f0821c0e635fcfb0a7907"
+        },
+        {
+          "codec": "webp",
+          "quality": 35,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "35"
+          ],
+          "file": "data/photo.35.webp",
+          "rgba": "data/photo.35.webp.rgba",
+          "bytes": 15754,
+          "sha256": "abb7f99f47a824fe561722f7452515282a874158cc62f3870831e0ad5b14f735",
+          "rgbaSha256": "b047a98bd7f3e5c53a4fbbd618b054fbb8de88297eb78a640f2469d4a5fd4ca6"
+        },
+        {
+          "codec": "webp",
+          "quality": 25,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "25"
+          ],
+          "file": "data/photo.25.webp",
+          "rgba": "data/photo.25.webp.rgba",
+          "bytes": 13208,
+          "sha256": "919c13d78fe4ef0be65cca81c532e3be0653f2d4b5254b2520d590b8fc107feb",
+          "rgbaSha256": "fffec2fcee875968eee5f17d8f6796804e9faaf60edde6fb8227b5be2a9c06dc"
+        },
+        {
+          "codec": "webp",
+          "quality": 15,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "15"
+          ],
+          "file": "data/photo.15.webp",
+          "rgba": "data/photo.15.webp.rgba",
+          "bytes": 10898,
+          "sha256": "bd07a0ead12dabe42cdd436e1a33c581fbbf914c0b179f462b854dab3431b1a9",
+          "rgbaSha256": "0d42629c7a7e444599d204de673cb2833e05326ccd36682b0ee4a6dfa6f52e01"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 98,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "98"
+          ],
+          "file": "data/photo.98.jpeg",
+          "rgba": "data/photo.98.jpeg.rgba",
+          "bytes": 141711,
+          "sha256": "881839b46d320b56458e81550b119cd9ca47db0a24fe4da1ce3e316e8ce772c9",
+          "rgbaSha256": "a591ac7d544cfb20ebb0a809f13e9c77b350017ca769698a41ac45684e5c9ff7"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 90,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "90"
+          ],
+          "file": "data/photo.90.jpeg",
+          "rgba": "data/photo.90.jpeg.rgba",
+          "bytes": 66598,
+          "sha256": "182f0f94a07db88be9fc3239ebb817061fadcd9c1ae68e2fb2d0c0d4b8c37814",
+          "rgbaSha256": "631c4fbd5cc14126a702634b676126cf41054b27cf85a618c39672c2508e3f4c"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 80,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "80"
+          ],
+          "file": "data/photo.80.jpeg",
+          "rgba": "data/photo.80.jpeg.rgba",
+          "bytes": 45298,
+          "sha256": "47cfea4ea8a78d3a9123448105c939bc014b6229bb99a5d46bf30274d10d5571",
+          "rgbaSha256": "2fa32bb2e1bb8861271fb6d44192fcd9c16aed78fa1cfe8fa79ae8c72db0a953"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 70,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "70"
+          ],
+          "file": "data/photo.70.jpeg",
+          "rgba": "data/photo.70.jpeg.rgba",
+          "bytes": 36225,
+          "sha256": "b1783564d77c67666c24bdee60fbf6dec2d43258b58334ab03cdc9fd895dc259",
+          "rgbaSha256": "529852ef6e9735ef51efe63fd8760d56b738c757e0c6a0725a5cd897b4ee6a8f"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 60,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "60"
+          ],
+          "file": "data/photo.60.jpeg",
+          "rgba": "data/photo.60.jpeg.rgba",
+          "bytes": 30684,
+          "sha256": "f6d059721df7413081d4ee0b1c4229420f645a4a73c3f7e5e3fc06c85d0375aa",
+          "rgbaSha256": "de0e9a4af2bbbdeebd47c843f8fb2b372858f7c56842036e3a4460f86ee74b92"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 45,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "45"
+          ],
+          "file": "data/photo.45.jpeg",
+          "rgba": "data/photo.45.jpeg.rgba",
+          "bytes": 25482,
+          "sha256": "c938b7ee4eb73afe0b2af925f75e18402f8471c02fbffcf4c1848274177fb818",
+          "rgbaSha256": "8633e695ff435eff1b0952e249fb68566aa6faf34453971ffc976cf9add53318"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 30,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "30"
+          ],
+          "file": "data/photo.30.jpeg",
+          "rgba": "data/photo.30.jpeg.rgba",
+          "bytes": 20025,
+          "sha256": "ad1354ac5c79aeb4fe140935b17554f2a61ec66e455a8502c14af8d2f9846df1",
+          "rgbaSha256": "cea64bc03c2a4cd1e000382ee3019f44e1c4f8b25f48f65a1f43d9b825c86d19"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 20,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "20"
+          ],
+          "file": "data/photo.20.jpeg",
+          "rgba": "data/photo.20.jpeg.rgba",
+          "bytes": 15412,
+          "sha256": "19c73cd0ac5d9076908bd3d883ef57591ef275e431ec59af059f0bd58620890c",
+          "rgbaSha256": "af161db9b887eec6ad19d08e2bc41e2bb810744d07a307d89a2f4a8bc5df1f97"
+        },
+        {
+          "codec": "webp",
+          "quality": 98,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "98"
+          ],
+          "file": "data/photo.98.webp",
+          "rgba": "data/photo.98.webp.rgba",
+          "bytes": 104774,
+          "sha256": "fd03af6a7f15600f2d14da7e6ae2004f06391b922344d3eb9982ab36b702c488",
+          "rgbaSha256": "68dcbb74399660f86ab3df2e935b29accab0209ec232c8fd4f8d88babeed3cfc"
+        },
+        {
+          "codec": "webp",
+          "quality": 90,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "90"
+          ],
+          "file": "data/photo.90.webp",
+          "rgba": "data/photo.90.webp.rgba",
+          "bytes": 52912,
+          "sha256": "ae7c1ab9f346ee60db14510d94db6f3607fffe7564568161da88d3f5e63d3aab",
+          "rgbaSha256": "e1b32b0135a25aef69c85f1dcd791147561acafd319b899a3e61b78a4032dcec"
+        },
+        {
+          "codec": "webp",
+          "quality": 80,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "80"
+          ],
+          "file": "data/photo.80.webp",
+          "rgba": "data/photo.80.webp.rgba",
+          "bytes": 31724,
+          "sha256": "5f3740ff33d87002e7a793446bf682015c943b70685eed65637b4973c15ddf59",
+          "rgbaSha256": "1db84b682f96857002a913b76c2d26ef76f26e9b2b495dc264f1fc89614c492b"
+        },
+        {
+          "codec": "webp",
+          "quality": 70,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "70"
+          ],
+          "file": "data/photo.70.webp",
+          "rgba": "data/photo.70.webp.rgba",
+          "bytes": 24506,
+          "sha256": "55455eb21d83dcb7febb722e99778763b74e694e444f5b426393019bf2b983c7",
+          "rgbaSha256": "f232732e619be95c0fcfd9b847db175f83b7eb807eee712c9e384330bca8d926"
+        },
+        {
+          "codec": "webp",
+          "quality": 60,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "60"
+          ],
+          "file": "data/photo.60.webp",
+          "rgba": "data/photo.60.webp.rgba",
+          "bytes": 21610,
+          "sha256": "c7a29478f31a0f3f6602a846591aec2e098b05a882de1d7b5d3b83cee041ee7c",
+          "rgbaSha256": "55d00afcd21d97cbe9e15b538ddf9e3a6434d136719a5cfd791d1f99dd5c9401"
+        },
+        {
+          "codec": "webp",
+          "quality": 45,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "45"
+          ],
+          "file": "data/photo.45.webp",
+          "rgba": "data/photo.45.webp.rgba",
+          "bytes": 18356,
+          "sha256": "005eb33b5c535e58a6697046ec795434541f92279c644dd1933faed66957bec9",
+          "rgbaSha256": "9c1413303d450aa10ba66a0438a5c054ae952c2fe02133429881d387dc1ed3ed"
+        },
+        {
+          "codec": "webp",
+          "quality": 30,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "30"
+          ],
+          "file": "data/photo.30.webp",
+          "rgba": "data/photo.30.webp.rgba",
+          "bytes": 14652,
+          "sha256": "5d9fe7aa67b88b0397d68f1a71f35540130a61675978f5c00b22584190a01184",
+          "rgbaSha256": "2c22cd273d7f309c3528193efac05021f29d1fd04314bb7430c10461b3a7c758"
+        },
+        {
+          "codec": "webp",
+          "quality": 20,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "20"
+          ],
+          "file": "data/photo.20.webp",
+          "rgba": "data/photo.20.webp.rgba",
+          "bytes": 12120,
+          "sha256": "6e265ff6cd80ec124d2573b19c2663d5ea7dc4d35e7669ed856145231c6a72f0",
+          "rgbaSha256": "fad5ebdc63cf71c3fc5558c9ab9d34d8efed55067e26ef522eee95e1d4062dfb"
+        }
+      ]
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "source": "Synthetic test pattern from dashboard()",
+      "original": {
+        "file": "data/ui.png",
+        "rgba": "data/ui.png.rgba",
+        "bytes": 22435,
+        "sha256": "bd0365b0cf6c03500a8354d534f76c1e1f36f8b0e4007554b4ba20cd2fc4ca5f",
+        "rgbaSha256": "9ffe4a7565002f07eb3509b4a7bf55981d8365ef2f44b4cc36a0fb7b3e57649b"
+      },
+      "variants": [
+        {
+          "codec": "jpeg",
+          "quality": 95,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "95"
+          ],
+          "file": "data/ui.95.jpeg",
+          "rgba": "data/ui.95.jpeg.rgba",
+          "bytes": 271320,
+          "sha256": "3915670258fd1f37227321b299e134f04baf68429096cf3568ab7fdef6100acb",
+          "rgbaSha256": "acbaf8314f98f80d6359485b96675d80246a68097b360c58c60a86ab0f534d38"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 85,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "85"
+          ],
+          "file": "data/ui.85.jpeg",
+          "rgba": "data/ui.85.jpeg.rgba",
+          "bytes": 192524,
+          "sha256": "939f53a2ddf356c0564eed5e64c70ccfae7b3e0a38f3d46cddae4f7471f779c4",
+          "rgbaSha256": "51a57afea60ea380c1372ee2c3809c5a367c0b39f058c5782f9318d09071958a"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 75,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "75"
+          ],
+          "file": "data/ui.75.jpeg",
+          "rgba": "data/ui.75.jpeg.rgba",
+          "bytes": 157746,
+          "sha256": "0b4f020c2f19d6f452c2680b886c272375e44504a65e86f19d7f8302ad60a112",
+          "rgbaSha256": "714878be394cf0c705a1e6b40c52f83230ae59f2bca0d7a1610da17fe7e5b3dd"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 65,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "65"
+          ],
+          "file": "data/ui.65.jpeg",
+          "rgba": "data/ui.65.jpeg.rgba",
+          "bytes": 136666,
+          "sha256": "9129a6c3a7da24033abeb6e7fbc194fbc54b97583288f5ce17429eac434e10a3",
+          "rgbaSha256": "d18e9c98084d6416b35593e2f09b6ce426e743235b1fe0cbb62df18316196956"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 50,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "50"
+          ],
+          "file": "data/ui.50.jpeg",
+          "rgba": "data/ui.50.jpeg.rgba",
+          "bytes": 116185,
+          "sha256": "746f5493838cf03e240005b91fefce68aa7763bac6ed021464fd002e15d1dce6",
+          "rgbaSha256": "ba34630fbba0e615f5d466be1790a7d2b0c4fcdf4e4ca1cb566a40a6deb59776"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 35,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "35"
+          ],
+          "file": "data/ui.35.jpeg",
+          "rgba": "data/ui.35.jpeg.rgba",
+          "bytes": 98426,
+          "sha256": "3b6b782378076a9d5f42766671f7728693387252d1b8f3fbfe60070691eba1fe",
+          "rgbaSha256": "3aba2131121e60f7b73b7d22a73fb7186b8bdf1216e66bab24b992004266523a"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 25,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "25"
+          ],
+          "file": "data/ui.25.jpeg",
+          "rgba": "data/ui.25.jpeg.rgba",
+          "bytes": 82562,
+          "sha256": "a1387a41e92cfb5644b82f4c88b07e160a0bbea60f364a807fa76de2a805114c",
+          "rgbaSha256": "886b26b738b5275c852740204a8508f83e194903e388ea98151169fc4028ae2e"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 15,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "15"
+          ],
+          "file": "data/ui.15.jpeg",
+          "rgba": "data/ui.15.jpeg.rgba",
+          "bytes": 64081,
+          "sha256": "3a832c92cfd96011e2cf660e8cd9d5d85392e6c5d9669ce4907829c78d78c7db",
+          "rgbaSha256": "78ab2518fd0321bc9fed42fdbe66a39a0a705366434d19e3a3e1d5e4e80ed559"
+        },
+        {
+          "codec": "webp",
+          "quality": 95,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "95"
+          ],
+          "file": "data/ui.95.webp",
+          "rgba": "data/ui.95.webp.rgba",
+          "bytes": 98622,
+          "sha256": "ae01b5dff5b813c12b0a9054e084e7e2dbe958693bbc4433e5286f6c16289ad2",
+          "rgbaSha256": "10264e037b520b25ac1adc75eda71ae7944666142dea051b4e07fbc6fbcbc405"
+        },
+        {
+          "codec": "webp",
+          "quality": 85,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "85"
+          ],
+          "file": "data/ui.85.webp",
+          "rgba": "data/ui.85.webp.rgba",
+          "bytes": 71272,
+          "sha256": "9ac7fc1af9a921b3cde9e2246c0f6ca808f03f988b347eec743032baa1415284",
+          "rgbaSha256": "aa3be6460facb255b07c43bddf2319e8dea4d4191061cfda7e1a42fc2a595764"
+        },
+        {
+          "codec": "webp",
+          "quality": 75,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "75"
+          ],
+          "file": "data/ui.75.webp",
+          "rgba": "data/ui.75.webp.rgba",
+          "bytes": 56286,
+          "sha256": "f579c3293732c1a370510641fe6d453d5d5bb2d586266331253f8d7f213b3625",
+          "rgbaSha256": "6886543d50d79c726c21800b45ccbbe46f76484bd1073fa04cace2dd4f6dc0c7"
+        },
+        {
+          "codec": "webp",
+          "quality": 65,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "65"
+          ],
+          "file": "data/ui.65.webp",
+          "rgba": "data/ui.65.webp.rgba",
+          "bytes": 52930,
+          "sha256": "a4975bdb0a48288ed1535387b049f9f95ca8fa0b911569cebfd38abb01d4eed1",
+          "rgbaSha256": "7c1ca47c354542eae00ead68907c6e637aa4604e72f4c653c81b0e791fbe461a"
+        },
+        {
+          "codec": "webp",
+          "quality": 50,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "50"
+          ],
+          "file": "data/ui.50.webp",
+          "rgba": "data/ui.50.webp.rgba",
+          "bytes": 48776,
+          "sha256": "152be40435a9ddd74e3252bf362eb6173e8b66d6b3d5c792c29a7bc4678fb901",
+          "rgbaSha256": "773dc4c472f06188d8c115fa244937ff3c3fff2578ebaa908636de7e1b03368b"
+        },
+        {
+          "codec": "webp",
+          "quality": 35,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "35"
+          ],
+          "file": "data/ui.35.webp",
+          "rgba": "data/ui.35.webp.rgba",
+          "bytes": 43824,
+          "sha256": "262ee7993d0d1a32938c627f8575e30d8c740b7e7eec09c879de88489ad023a0",
+          "rgbaSha256": "09ec40972b47b95aa6779b96e512bb3e064d501ab19c5c32b05c6258312d56c5"
+        },
+        {
+          "codec": "webp",
+          "quality": 25,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "25"
+          ],
+          "file": "data/ui.25.webp",
+          "rgba": "data/ui.25.webp.rgba",
+          "bytes": 40248,
+          "sha256": "e228630ca1d0c1339e551807f1cbfca8d126fd6b59e35b7cbc135e343d45506c",
+          "rgbaSha256": "9371bbe9dae8b9a7b74d0de7b4dcf8c3e7ee4c5b9d5f00c38b5497ece62f6ff7"
+        },
+        {
+          "codec": "webp",
+          "quality": 15,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "15"
+          ],
+          "file": "data/ui.15.webp",
+          "rgba": "data/ui.15.webp.rgba",
+          "bytes": 36800,
+          "sha256": "77ab77b26fee8252c09f4808d3ced3288b13f4b67257e82ed3d40aada1f7a65f",
+          "rgbaSha256": "09d4716c156bd7d192bfdcda12d0ebe928c1cc5fc81c40e598ca304fde92f117"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 98,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "98"
+          ],
+          "file": "data/ui.98.jpeg",
+          "rgba": "data/ui.98.jpeg.rgba",
+          "bytes": 333280,
+          "sha256": "a47a39a0412164d39a4fa57b861d1b3e8e2b533557e20e0aa3aca158550b64c3",
+          "rgbaSha256": "715b8dfcb68bf09d1ec245ca97c1d1b2413573f3b13896001668c061cabead84"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 90,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "90"
+          ],
+          "file": "data/ui.90.jpeg",
+          "rgba": "data/ui.90.jpeg.rgba",
+          "bytes": 219819,
+          "sha256": "f4f0ccae7f51909b19a44a5519e06859cbdecfe3afb9db8ca80a137e34dda88d",
+          "rgbaSha256": "59ea01253b4ad851ad310d3f6ecfa7afd8eb9ee765af5eb5063a0060a435aaa8"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 80,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "80"
+          ],
+          "file": "data/ui.80.jpeg",
+          "rgba": "data/ui.80.jpeg.rgba",
+          "bytes": 171765,
+          "sha256": "a74f0ff49d8d14365281dd6e1c8abbc88ed3401fab603083fba08f444602cb88",
+          "rgbaSha256": "430a9a4688658783d7045e1ad8a2e0b9287e04c5e664a3b72deaa80cbf5aecb9"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 70,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "70"
+          ],
+          "file": "data/ui.70.jpeg",
+          "rgba": "data/ui.70.jpeg.rgba",
+          "bytes": 146479,
+          "sha256": "396a84b8353370689e53316237e2d0e5ccdf30a1f91fd2b9b23680eed951e143",
+          "rgbaSha256": "1fc903c1d8c4fcffbd867e64d6b20b9f24dbab86e68e74d97edc19052aade47f"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 60,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "60"
+          ],
+          "file": "data/ui.60.jpeg",
+          "rgba": "data/ui.60.jpeg.rgba",
+          "bytes": 128306,
+          "sha256": "1cfcb618a14e26df0e9ff3a9273b86d78dc613ba60d4e5bc92bceb731f437176",
+          "rgbaSha256": "e776297ace9787cde0ee50d469f8436f8df7fc8326ce42534c1b1bbec84eb9a9"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 45,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "45"
+          ],
+          "file": "data/ui.45.jpeg",
+          "rgba": "data/ui.45.jpeg.rgba",
+          "bytes": 110860,
+          "sha256": "ce294ff0ef1dbf268e9c67e81799a213449987dde4f4b1975f31b4b8460ce0cb",
+          "rgbaSha256": "663dcc0bd42dbb71b45b6767c7e1ce58fdf587d69d73c45c34c6f61fdd1b020a"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 30,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "30"
+          ],
+          "file": "data/ui.30.jpeg",
+          "rgba": "data/ui.30.jpeg.rgba",
+          "bytes": 91856,
+          "sha256": "4d99e06cbd65f6aee0aabf9d9f33476104a42d4f24a9b4ec6b019817171a3e91",
+          "rgbaSha256": "7746a13b8a1cecaa049bc1f7d2797c6361abdcdd97cb548a6845384d8c76c809"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 20,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "20"
+          ],
+          "file": "data/ui.20.jpeg",
+          "rgba": "data/ui.20.jpeg.rgba",
+          "bytes": 74451,
+          "sha256": "bb725c718126a2ea286251a08ffb7ea2429a3c8901d32424235c6d57629ff0b7",
+          "rgbaSha256": "840cc471b210c4a622933978f9de0169c55cb48a226b35038535c0ccd213203b"
+        },
+        {
+          "codec": "webp",
+          "quality": 98,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "98"
+          ],
+          "file": "data/ui.98.webp",
+          "rgba": "data/ui.98.webp.rgba",
+          "bytes": 110212,
+          "sha256": "dd8e59ec8de7baa7ab761eb964653deaff0433b533da4420d9816fef0787698d",
+          "rgbaSha256": "e181bc7db20e92ba46f0ec0cdd2cc84ffc0095b5893b7a6e21b4c36f49ef2e40"
+        },
+        {
+          "codec": "webp",
+          "quality": 90,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "90"
+          ],
+          "file": "data/ui.90.webp",
+          "rgba": "data/ui.90.webp.rgba",
+          "bytes": 81454,
+          "sha256": "39b4d7c8e01e7fef59014696b168de84ee5a4cb1f51c2c00e2ebadfa3c492e97",
+          "rgbaSha256": "b597eef4c48737b5d600d6f0adef02a65e89a34ad9c3f53cd699e1c66aa18560"
+        },
+        {
+          "codec": "webp",
+          "quality": 80,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "80"
+          ],
+          "file": "data/ui.80.webp",
+          "rgba": "data/ui.80.webp.rgba",
+          "bytes": 63012,
+          "sha256": "14603aebadc9564d7aa5bed9c57dfd1a3b41a3814f9161c1b4223e2f865e7b53",
+          "rgbaSha256": "1ec46ec2e62697bbf154562a33862a53b34b4b352f3cfbda3a99095e40448dd9"
+        },
+        {
+          "codec": "webp",
+          "quality": 70,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "70"
+          ],
+          "file": "data/ui.70.webp",
+          "rgba": "data/ui.70.webp.rgba",
+          "bytes": 54862,
+          "sha256": "22c0dec36075a6abc9e820e927d65c027e436f6124af8e9c9ccdf962d4de069d",
+          "rgbaSha256": "4acdcb723d47d6fa3a11154366377e815a3b455b8d9660effdf491c144a2c81e"
+        },
+        {
+          "codec": "webp",
+          "quality": 60,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "60"
+          ],
+          "file": "data/ui.60.webp",
+          "rgba": "data/ui.60.webp.rgba",
+          "bytes": 51432,
+          "sha256": "da93acdfa28d7b9caa5664315d44d359535c2ba13a08549a87d2ab2ce23e5f0e",
+          "rgbaSha256": "06215f1a32b6d1f23721dcf032735fd490a733259bc4e36ff2a09acb5d0d0222"
+        },
+        {
+          "codec": "webp",
+          "quality": 45,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "45"
+          ],
+          "file": "data/ui.45.webp",
+          "rgba": "data/ui.45.webp.rgba",
+          "bytes": 46742,
+          "sha256": "03e480f4d27942001e2d024912ca9e64776c2e571fe40e654c3fff3dcb3b69dc",
+          "rgbaSha256": "0af09dcc153136f073c48ce72d0ebf0922e15a2fb1e83dd05545098961a95316"
+        },
+        {
+          "codec": "webp",
+          "quality": 30,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "30"
+          ],
+          "file": "data/ui.30.webp",
+          "rgba": "data/ui.30.webp.rgba",
+          "bytes": 41650,
+          "sha256": "1c346be7c794f972b976a393ddd0a4355976ab425263888bd872b0d50253229d",
+          "rgbaSha256": "77cc43fe492c780e9c2a737eab80bce6e77ec7700a770cd4d63ac7fd810c4b27"
+        },
+        {
+          "codec": "webp",
+          "quality": 20,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "20"
+          ],
+          "file": "data/ui.20.webp",
+          "rgba": "data/ui.20.webp.rgba",
+          "bytes": 38636,
+          "sha256": "7557ed63577929e81c54ae8be6c97b518cc5ed2c3e7f8066f86d9601a4e606e5",
+          "rgbaSha256": "c8fcad139ad2c6fbfea2f7901cffd92898262a6ababc65d2026c27a43376ea07"
+        }
+      ]
+    },
+    {
+      "id": "tiles",
+      "width": 911,
+      "height": 641,
+      "source": "Synthetic checkerboard and RGB ramps in generate.cjs",
+      "original": {
+        "file": "data/tiles.png",
+        "rgba": "data/tiles.png.rgba",
+        "bytes": 10852,
+        "sha256": "b83f390f3e799cddae6951823fb93824a1bc9cc8b1e14a635524661524c225d1",
+        "rgbaSha256": "f30b7cadff48b250b83f420b8502c6236d60a2cac81d89ead572de44984952b9"
+      },
+      "variants": [
+        {
+          "codec": "jpeg",
+          "quality": 95,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "95"
+          ],
+          "file": "data/tiles.95.jpeg",
+          "rgba": "data/tiles.95.jpeg.rgba",
+          "bytes": 493201,
+          "sha256": "af55535d3cc5cf568b47ac53c5dfcce79330f2bb269fd339074c334939a37aa7",
+          "rgbaSha256": "cec6be0bdd0a31ae42fc97cb9a386c62f0a48331e338b53d9001c8f6752635c0"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 85,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "85"
+          ],
+          "file": "data/tiles.85.jpeg",
+          "rgba": "data/tiles.85.jpeg.rgba",
+          "bytes": 320134,
+          "sha256": "305370fe12f9b42c5b63a098b0f11c4dbbbd6e99538ead8fe69e974d5c6c48ee",
+          "rgbaSha256": "d2b5bdc131086fb8a7cf785234524b965dcf39edf07bfed39ca8b2f2c598e4db"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 75,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "75"
+          ],
+          "file": "data/tiles.75.jpeg",
+          "rgba": "data/tiles.75.jpeg.rgba",
+          "bytes": 248847,
+          "sha256": "d5308f6f2c83c647f1bcab8e31f55c16a32b1a5dafbf51a0fb781a4fdf795101",
+          "rgbaSha256": "d56fac251b2fdd771d40c744e9dc960417702f96ffb8ee96472a2efdaf788270"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 65,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "65"
+          ],
+          "file": "data/tiles.65.jpeg",
+          "rgba": "data/tiles.65.jpeg.rgba",
+          "bytes": 208189,
+          "sha256": "b855e48f54fbe5585acfdde333e3827a70454fdfa4ae0b15131d2cd07ab72b13",
+          "rgbaSha256": "16cc663f7701533097deac4a432330cd7fdfbff541144aaeeda996808eae943c"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 50,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "50"
+          ],
+          "file": "data/tiles.50.jpeg",
+          "rgba": "data/tiles.50.jpeg.rgba",
+          "bytes": 165230,
+          "sha256": "b6f9a55cbe7334f61f42c5817e149a4ce68230d48a1e3d98435800360dcb220e",
+          "rgbaSha256": "e9b894bdf92368ed5b4824d447d7d782ec691124fe8918abc703d3556984b5f9"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 35,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "35"
+          ],
+          "file": "data/tiles.35.jpeg",
+          "rgba": "data/tiles.35.jpeg.rgba",
+          "bytes": 133140,
+          "sha256": "4773e14698996274a34587146b68096b712b6a323c3a233004fb278f286c5bab",
+          "rgbaSha256": "31f9bf1c8a5f35608b390c1afae3b1034fe47f431132c1a175a607bdfc1ff72d"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 25,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "25"
+          ],
+          "file": "data/tiles.25.jpeg",
+          "rgba": "data/tiles.25.jpeg.rgba",
+          "bytes": 99506,
+          "sha256": "69be294d3c3edbc13edb0d98a41a29b103273dd80ce524b83d4f981ea9a33caa",
+          "rgbaSha256": "8ae0348ca9c9adb5112d04b453dc35a54aab617ec3a5e00fa6ad66dac0f5c8aa"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 15,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "15"
+          ],
+          "file": "data/tiles.15.jpeg",
+          "rgba": "data/tiles.15.jpeg.rgba",
+          "bytes": 62219,
+          "sha256": "731df6efa2a58afad36fece461171f3b0f1e481b9915a36f4d048b1ba4ad60d0",
+          "rgbaSha256": "df3998aee39998c4077395b7f414b507e01ef1e7e06a643bb6cc6a5fe676ab28"
+        },
+        {
+          "codec": "webp",
+          "quality": 95,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "95"
+          ],
+          "file": "data/tiles.95.webp",
+          "rgba": "data/tiles.95.webp.rgba",
+          "bytes": 433806,
+          "sha256": "88f1e30a63e5d89b019df4aa9849560bdd1f1f3e21bce892811afe8ea7b50747",
+          "rgbaSha256": "b8f02870d43ad9728ae6f9178f4b88c4d9311be5f512a5e0ce2f568696b88fd8"
+        },
+        {
+          "codec": "webp",
+          "quality": 85,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "85"
+          ],
+          "file": "data/tiles.85.webp",
+          "rgba": "data/tiles.85.webp.rgba",
+          "bytes": 345908,
+          "sha256": "950d5aee652054afc3b7479089fb5f62195b94e86c4b846048caca969de1bc30",
+          "rgbaSha256": "a9fe3efb6ff8be06d6d8ba6b4befe756d3e30a6d8825b9fd6af2a1d29a30ff9d"
+        },
+        {
+          "codec": "webp",
+          "quality": 75,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "75"
+          ],
+          "file": "data/tiles.75.webp",
+          "rgba": "data/tiles.75.webp.rgba",
+          "bytes": 260968,
+          "sha256": "72832a7b891db433e6d4bf66a92d630532459cfd853cdbda2f4b89bbe73b6051",
+          "rgbaSha256": "c383845feb923ab66e8fa70cb008154cdac706649d16dd8fc2cc2f82d62d842a"
+        },
+        {
+          "codec": "webp",
+          "quality": 65,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "65"
+          ],
+          "file": "data/tiles.65.webp",
+          "rgba": "data/tiles.65.webp.rgba",
+          "bytes": 243404,
+          "sha256": "e0f54c457fbe55e36671e89ea91c534f4ce50b83f5deeb15a21ca1f8c86fb397",
+          "rgbaSha256": "f945e792915795a15ce38161e88036c29cad863cfefa9b6a9468ff1dccf8d4c0"
+        },
+        {
+          "codec": "webp",
+          "quality": 50,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "50"
+          ],
+          "file": "data/tiles.50.webp",
+          "rgba": "data/tiles.50.webp.rgba",
+          "bytes": 227598,
+          "sha256": "d611100adfc3d14debb194e120bfbc80ce051f323775f3e8d3ea3de2e5db66b4",
+          "rgbaSha256": "1900f9756d62604662f5a54a4260771cf1b5a242b562123748f19367ee9fc173"
+        },
+        {
+          "codec": "webp",
+          "quality": 35,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "35"
+          ],
+          "file": "data/tiles.35.webp",
+          "rgba": "data/tiles.35.webp.rgba",
+          "bytes": 203854,
+          "sha256": "cd248e985afaa448136f74451c81811eacadbf7d8cd59e023b2b8d75920aa57a",
+          "rgbaSha256": "6cfe5d7935946900531942dde830f112112d616c65188f743fafe28adc1b076c"
+        },
+        {
+          "codec": "webp",
+          "quality": 25,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "25"
+          ],
+          "file": "data/tiles.25.webp",
+          "rgba": "data/tiles.25.webp.rgba",
+          "bytes": 181664,
+          "sha256": "fdb3dd220663dcc523642037aad17dba3d09130b8a99850f516ce73db8f41773",
+          "rgbaSha256": "55126edb333f8e55c028c0fc3926eb008552c1d617b52500d0a690e568a659fc"
+        },
+        {
+          "codec": "webp",
+          "quality": 15,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "15"
+          ],
+          "file": "data/tiles.15.webp",
+          "rgba": "data/tiles.15.webp.rgba",
+          "bytes": 151858,
+          "sha256": "3c96256c08bcbbc08aaf5f3d620e23f0d9f182ec36728e3ed3b036fa6ac90c6d",
+          "rgbaSha256": "f535ef96ec5ecdc8d8ca2dd848c562445cb0f20ff6315f8b8839df2b5d19fc3d"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 98,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "98"
+          ],
+          "file": "data/tiles.98.jpeg",
+          "rgba": "data/tiles.98.jpeg.rgba",
+          "bytes": 620996,
+          "sha256": "98807d01031db212a4387063bf1d843fd39b1dadc6599adeed0d51da74691b43",
+          "rgbaSha256": "1b133090840d826a356f7ba27d0bbf8fdf82acb5ec27b4fa8189429f26935805"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 90,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "90"
+          ],
+          "file": "data/tiles.90.jpeg",
+          "rgba": "data/tiles.90.jpeg.rgba",
+          "bytes": 385733,
+          "sha256": "91346664040bf140c80518d38c31e0101923da8da8c09024e0f7ef0d50e79ac8",
+          "rgbaSha256": "2da6c9ac85c155751b1e536c9d32153bfb984b8ac5211bbe6280cdedeca2f58a"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 80,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "80"
+          ],
+          "file": "data/tiles.80.jpeg",
+          "rgba": "data/tiles.80.jpeg.rgba",
+          "bytes": 283166,
+          "sha256": "6d3b3f3b268b0248e2584347f71ff692de9313f87ca252a7b488730b9325a635",
+          "rgbaSha256": "988cf80f5df4dc379b1697d8a01c612654a95a8e1e9256158f22d294e6b4209c"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 70,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "70"
+          ],
+          "file": "data/tiles.70.jpeg",
+          "rgba": "data/tiles.70.jpeg.rgba",
+          "bytes": 225497,
+          "sha256": "80c088fbae7baebb2b6de97fa70e116dba35151ff67172e9a514264086886113",
+          "rgbaSha256": "63a8e15d1dce89bf2589d03181e71d1834619857938177105c5b1f199f024ae7"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 60,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "60"
+          ],
+          "file": "data/tiles.60.jpeg",
+          "rgba": "data/tiles.60.jpeg.rgba",
+          "bytes": 193375,
+          "sha256": "d5d314c48048249732b76610ce1dd0b95d9dbb295de063a1f7561004a5a6b915",
+          "rgbaSha256": "8cc004ab51f96775f93052c87b098c0830b684c2cc1f2db4dc83ee0ec0b4868d"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 45,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "45"
+          ],
+          "file": "data/tiles.45.jpeg",
+          "rgba": "data/tiles.45.jpeg.rgba",
+          "bytes": 155230,
+          "sha256": "e564d3bdb97f58bd7a6206416761c7e7d7ec899a95b858e4681f500dcf67d231",
+          "rgbaSha256": "072a19ca8deefee3f5c3accb7b39d58afa81984b079552d39f22e7121dc5c8fc"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 30,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "30"
+          ],
+          "file": "data/tiles.30.jpeg",
+          "rgba": "data/tiles.30.jpeg.rgba",
+          "bytes": 117960,
+          "sha256": "6516efc49f9c46a86bea257f8e8fbcc10cbab81158e02157f58ef47eb1b23b76",
+          "rgbaSha256": "9c859c9ce20c811c6027ff115af2a5c95735a35c35a1e8cd8263ad2f48f489c7"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 20,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "20"
+          ],
+          "file": "data/tiles.20.jpeg",
+          "rgba": "data/tiles.20.jpeg.rgba",
+          "bytes": 79289,
+          "sha256": "6f2ab861956246c968179dc5cbb80aa6d1df4eb04952c81aa2f64fc01469fdcf",
+          "rgbaSha256": "0903be2671bec649f6fc48c18d196b09758862f72e22338e968a30372cb85368"
+        },
+        {
+          "codec": "webp",
+          "quality": 98,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "98"
+          ],
+          "file": "data/tiles.98.webp",
+          "rgba": "data/tiles.98.webp.rgba",
+          "bytes": 490854,
+          "sha256": "7184d7350f1ddabbc6a4b351878602004bacafc986f750e2a065a029943c16a4",
+          "rgbaSha256": "111d1f93e13a149d0dea6c51cb535016639a8b3be6b89124041229cac0f88e95"
+        },
+        {
+          "codec": "webp",
+          "quality": 90,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "90"
+          ],
+          "file": "data/tiles.90.webp",
+          "rgba": "data/tiles.90.webp.rgba",
+          "bytes": 387864,
+          "sha256": "2b2a523964a50d61c28974374f1aedd3d8debc4edc856961106272f53e92583c",
+          "rgbaSha256": "3bc79016d9647117bc92469c70dbabcd20ff1ad9c9cb2e2e975d200f43bf6f81"
+        },
+        {
+          "codec": "webp",
+          "quality": 80,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "80"
+          ],
+          "file": "data/tiles.80.webp",
+          "rgba": "data/tiles.80.webp.rgba",
+          "bytes": 299790,
+          "sha256": "d6d6472ca20ac073362c59d5d81fb904b835ef331e30150ba6570e98701b10a5",
+          "rgbaSha256": "75ccff1713eae11b7dfdcb53cf352791974e95f30cab7572995f28db306cceef"
+        },
+        {
+          "codec": "webp",
+          "quality": 70,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "70"
+          ],
+          "file": "data/tiles.70.webp",
+          "rgba": "data/tiles.70.webp.rgba",
+          "bytes": 253668,
+          "sha256": "9a748efcfd76135a2243db0c29db6858d38c8bd6546ec1f5000e5a78529e82e6",
+          "rgbaSha256": "5b32ad95d82b36721f2aa1b7deee60171edaf1aa86fcaa500278778bf7693b58"
+        },
+        {
+          "codec": "webp",
+          "quality": 60,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "60"
+          ],
+          "file": "data/tiles.60.webp",
+          "rgba": "data/tiles.60.webp.rgba",
+          "bytes": 227652,
+          "sha256": "923d06e51989c33dbaed3f8c25b385accc155d24a66d630888208543d61c2684",
+          "rgbaSha256": "ed809e6a8b2087f1b709d4ae093161cd47c6db3de6d6b58fd1711f1a8c70fb3b"
+        },
+        {
+          "codec": "webp",
+          "quality": 45,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "45"
+          ],
+          "file": "data/tiles.45.webp",
+          "rgba": "data/tiles.45.webp.rgba",
+          "bytes": 215936,
+          "sha256": "710889d2e8347dcdc1c376ce418aebfa05038c3ad4cc3580c54e0377017246ea",
+          "rgbaSha256": "2a43903759c4ed917b3dab215fc2225647c6415db941926e2267bf1965c9db3b"
+        },
+        {
+          "codec": "webp",
+          "quality": 30,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "30"
+          ],
+          "file": "data/tiles.30.webp",
+          "rgba": "data/tiles.30.webp.rgba",
+          "bytes": 193254,
+          "sha256": "b57bda32e1f012b366fd2bedea7ccd20a04ec88d539da4c0e811cde968b90a98",
+          "rgbaSha256": "56fcbcfd6da9ffc07db03ed1028272726131d63f5b478423447be1bb035910a5"
+        },
+        {
+          "codec": "webp",
+          "quality": 20,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "20"
+          ],
+          "file": "data/tiles.20.webp",
+          "rgba": "data/tiles.20.webp.rgba",
+          "bytes": 166486,
+          "sha256": "73c494dbae99c4e6cf7ffc0ab1ca4aef16f3e350e8e99f393f980b1f3c01bedc",
+          "rgbaSha256": "dcea47ae900bbaf463ebd7f11d206bae35005125da92a3893b0068f75e579ea1"
+        }
+      ]
+    },
+    {
+      "id": "rings",
+      "width": 3840,
+      "height": 2160,
+      "source": "Synthetic zone plate in generate.cjs",
+      "original": {
+        "file": "data/rings.png",
+        "rgba": "data/rings.png.rgba",
+        "bytes": 1621441,
+        "sha256": "1a19775c308390bcb03cf54c660da18a0fd6d33c3c59dacaf5e6e6f7d12aa70a",
+        "rgbaSha256": "74c1ed5b7d8909f7a1755e3b2cc2be2eefacf0ab78319b25d110deb7293833e5"
+      },
+      "variants": [
+        {
+          "codec": "jpeg",
+          "quality": 95,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "95"
+          ],
+          "file": "data/rings.95.jpeg",
+          "rgba": "data/rings.95.jpeg.rgba",
+          "bytes": 3240661,
+          "sha256": "a82d870a2a253df3fbb4f2b96e79a48d64752468611da926606b8c54849d8536",
+          "rgbaSha256": "aa10199587d93ea5f55b2512d45a5fbb18a77a3d1cee586ef621465ef5583f27"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 85,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "85"
+          ],
+          "file": "data/rings.85.jpeg",
+          "rgba": "data/rings.85.jpeg.rgba",
+          "bytes": 1998422,
+          "sha256": "60b42a8d753b2be549a3dd660e181c9511a83daf167f3d458546ce0f17082e80",
+          "rgbaSha256": "9a1be657852850312eb4e249d90af8eabbebcef28b809082a1d77390b8d894e8"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 75,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "75"
+          ],
+          "file": "data/rings.75.jpeg",
+          "rgba": "data/rings.75.jpeg.rgba",
+          "bytes": 1543318,
+          "sha256": "e513eb23b42db32a6876df6fd8184e11b463301a28ec46056915a1d02690a4e1",
+          "rgbaSha256": "154b3788f54c42ddb613ec1d35015606643d8f55cbce2ad4ad5c3cff88b66aed"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 65,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "65"
+          ],
+          "file": "data/rings.65.jpeg",
+          "rgba": "data/rings.65.jpeg.rgba",
+          "bytes": 1276578,
+          "sha256": "a211d3055f0c297368f0be4d6e98ceefa30452de1a313e6fddb2db09fc5cc332",
+          "rgbaSha256": "221293347659ada7d1582221da417d747244805b69bf3cb02f6bc46d8f99a828"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 50,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "50"
+          ],
+          "file": "data/rings.50.jpeg",
+          "rgba": "data/rings.50.jpeg.rgba",
+          "bytes": 1034371,
+          "sha256": "5bda3307efa7c3fbb268c365bc6c25d5802e29c623cdced75ce86a2a608ff698",
+          "rgbaSha256": "fcdb9f671091d7b8412599f104e0694767c9f667a6191571eb77c191496ccaf5"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 35,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "35"
+          ],
+          "file": "data/rings.35.jpeg",
+          "rgba": "data/rings.35.jpeg.rgba",
+          "bytes": 829216,
+          "sha256": "ad0c2f4fc275a82b029d18e11614f0143318ff389c1bd66876128aae55287978",
+          "rgbaSha256": "38564e4822b3b1b47c1e58b6f5e5d564211d5550a27314a434ea7513f3e87298"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 25,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "25"
+          ],
+          "file": "data/rings.25.jpeg",
+          "rgba": "data/rings.25.jpeg.rgba",
+          "bytes": 682428,
+          "sha256": "62dab0357e9a68eb33a9095d2d1a3147172cf5373ffbec672bdf0b4b1f9d941a",
+          "rgbaSha256": "0bcf44eb7ce6a03bc8e587d3cc477b9c99442fae905cbb58fb5664067a4c384d"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 15,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "15"
+          ],
+          "file": "data/rings.15.jpeg",
+          "rgba": "data/rings.15.jpeg.rgba",
+          "bytes": 501356,
+          "sha256": "15a061b1697a601306910caa3d4a2bf476d2e0a1559578a012d3585700f81abd",
+          "rgbaSha256": "5098af033f4ce9302b3702ab0a953112ff2f412986175869903d775124760e20"
+        },
+        {
+          "codec": "webp",
+          "quality": 95,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "95"
+          ],
+          "file": "data/rings.95.webp",
+          "rgba": "data/rings.95.webp.rgba",
+          "bytes": 1613540,
+          "sha256": "a40b9bfcc27202b9e6d4c8d4803d4647c4c4a7cfff1f00b1245eed8b0150c251",
+          "rgbaSha256": "77a9fda1158defb2d6351d9c4e7ce98899e8f83fed04033a7b93da095f168a24"
+        },
+        {
+          "codec": "webp",
+          "quality": 85,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "85"
+          ],
+          "file": "data/rings.85.webp",
+          "rgba": "data/rings.85.webp.rgba",
+          "bytes": 1214136,
+          "sha256": "9e571a2376f062b90ce5ec3c99c8e6fe131671f7386e22ff06508595e50ea178",
+          "rgbaSha256": "fb50a7b77038dbe787c23c142eb3dd442f93d159d6ccd767392f4dba67e0c76f"
+        },
+        {
+          "codec": "webp",
+          "quality": 75,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "75"
+          ],
+          "file": "data/rings.75.webp",
+          "rgba": "data/rings.75.webp.rgba",
+          "bytes": 977558,
+          "sha256": "80a6016d91d9808e000f48b3d1b7f1601cc7738d5b35f1f729787bbf0f613f7a",
+          "rgbaSha256": "71350d122800d488dc7ee9dea2d2fafa479b9c9491bf6379c55ace2d332b5e60"
+        },
+        {
+          "codec": "webp",
+          "quality": 65,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "65"
+          ],
+          "file": "data/rings.65.webp",
+          "rgba": "data/rings.65.webp.rgba",
+          "bytes": 903564,
+          "sha256": "00b1fe43a59e04b14fc1afec716b8aa7cef5df95e170e425d7dbe0607386dab9",
+          "rgbaSha256": "857c9f2a79ecc74b2a09d327221dfdb6c528c29311edfdb566478abbf7fad3d5"
+        },
+        {
+          "codec": "webp",
+          "quality": 50,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "50"
+          ],
+          "file": "data/rings.50.webp",
+          "rgba": "data/rings.50.webp.rgba",
+          "bytes": 805906,
+          "sha256": "87df29ed40b47584e1b377c3d8188f7e9ae120902028bacdfc8b15780a9a2d35",
+          "rgbaSha256": "a22dfe3ace1972bab891b4d5f173357260b498059a9705e1ab81bacea8d4d59d"
+        },
+        {
+          "codec": "webp",
+          "quality": 35,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "35"
+          ],
+          "file": "data/rings.35.webp",
+          "rgba": "data/rings.35.webp.rgba",
+          "bytes": 704450,
+          "sha256": "0788e19efc218a49fbc70e09157bd47ef6ad5aca1fc60c07065b5a9a6ce0707e",
+          "rgbaSha256": "28e60cfe5ccdba8d26f792d6910665905efed8d4249af4d9cdb3f0ffedb58432"
+        },
+        {
+          "codec": "webp",
+          "quality": 25,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "25"
+          ],
+          "file": "data/rings.25.webp",
+          "rgba": "data/rings.25.webp.rgba",
+          "bytes": 618856,
+          "sha256": "7558380cbb5087895f3184eb02079cda256fec490300d675d404843299dd8d57",
+          "rgbaSha256": "13794b1f3f5f42a87c7fbd7dc124b7d358f6ea68370928f9d992aa9d1fa83807"
+        },
+        {
+          "codec": "webp",
+          "quality": 15,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "15"
+          ],
+          "file": "data/rings.15.webp",
+          "rgba": "data/rings.15.webp.rgba",
+          "bytes": 516828,
+          "sha256": "237cbb1441fd5595539fd4c26547694dc390d97f4f73d22b10ec6f1bc07cffe5",
+          "rgbaSha256": "230dde2a884a0f1b2623339f1ab5253a9ded105bc6adbeedeac57c4b484d677e"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 98,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "98"
+          ],
+          "file": "data/rings.98.jpeg",
+          "rgba": "data/rings.98.jpeg.rgba",
+          "bytes": 4274130,
+          "sha256": "6b9a70fb31ca9d58ffe831769e18b5d750dee71673e1a404cdeea136c717c90d",
+          "rgbaSha256": "c64ba41cf1bd4a7ed5aaf2f4e5e8e9fd00c7a6210f9c2971cb503cadb32bf481"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 90,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "90"
+          ],
+          "file": "data/rings.90.jpeg",
+          "rgba": "data/rings.90.jpeg.rgba",
+          "bytes": 2404581,
+          "sha256": "bba2eadede12717f0abff6234abac07c8b4dccae6a0fc3ca0faa92be085a6fac",
+          "rgbaSha256": "714543d1d21ce312848d503d9b407482ef2127276df209689dc05297111fc276"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 80,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "80"
+          ],
+          "file": "data/rings.80.jpeg",
+          "rgba": "data/rings.80.jpeg.rgba",
+          "bytes": 1741805,
+          "sha256": "96afe0ba1d97b13f9683417e78a7cacf06da743ba6cdffdaaccda0055850d8a8",
+          "rgbaSha256": "fc6f4215d490bc3d73a2c90602012725170ed58245274c4555a57756a0c1668e"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 70,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "70"
+          ],
+          "file": "data/rings.70.jpeg",
+          "rgba": "data/rings.70.jpeg.rgba",
+          "bytes": 1399413,
+          "sha256": "3c20e2dcfadc25b557159263eebd8feac3211eba74408009fea96b2aa60f8e6d",
+          "rgbaSha256": "600c798bfbd4738b6c929cb0c4edf88bebccd0a3bb0f56f525e661a142d43880"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 60,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "60"
+          ],
+          "file": "data/rings.60.jpeg",
+          "rgba": "data/rings.60.jpeg.rgba",
+          "bytes": 1181078,
+          "sha256": "c306344339a4d8d267668ad226de9322cc76a875d9bdd217060ff787edbd208e",
+          "rgbaSha256": "cf32b4933529b3c6ed4c27d69cd7dc97f93f913ccd4af58d1fa86b04b9fe9603"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 45,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "45"
+          ],
+          "file": "data/rings.45.jpeg",
+          "rgba": "data/rings.45.jpeg.rgba",
+          "bytes": 972495,
+          "sha256": "8d1688f3e60ae242537e4d51bd0d6766a9696150e35280eb5a1be2ce9646c784",
+          "rgbaSha256": "9b10464b33712aea2feb0ddf39be0d25afda54c8024b03c3e6ca832e68ad7d79"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 30,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "30"
+          ],
+          "file": "data/rings.30.jpeg",
+          "rgba": "data/rings.30.jpeg.rgba",
+          "bytes": 757408,
+          "sha256": "8c2d2bde871b5bb541eb4eaa5e97372ac8b1ef826ee4f9b7a53dbdd025f47ee0",
+          "rgbaSha256": "0bbe7207a4c3ec0f0e4882738d51e22a68b11304c786de74aef270562c824326"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 20,
+          "options": [
+            "-strip",
+            "-sampling-factor",
+            "4:2:0",
+            "-quality",
+            "20"
+          ],
+          "file": "data/rings.20.jpeg",
+          "rgba": "data/rings.20.jpeg.rgba",
+          "bytes": 595319,
+          "sha256": "aacec0f020cb767c5a26408fc3f4fc13b7194fc9a29e821d40bfbee2a82748fe",
+          "rgbaSha256": "ed9e6f644da1fef6d0a14e12c12d0abe9cc14533309a958e89891ec2c5fba689"
+        },
+        {
+          "codec": "webp",
+          "quality": 98,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "98"
+          ],
+          "file": "data/rings.98.webp",
+          "rgba": "data/rings.98.webp.rgba",
+          "bytes": 1952870,
+          "sha256": "eec86523589bceecc6d701c0b8987cff427286d38343b91685766dd4d7d5f85e",
+          "rgbaSha256": "bc60893fdf752e83c872efc7a93fac6fc3c58737abbde453cc465d58f94bba08"
+        },
+        {
+          "codec": "webp",
+          "quality": 90,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "90"
+          ],
+          "file": "data/rings.90.webp",
+          "rgba": "data/rings.90.webp.rgba",
+          "bytes": 1387206,
+          "sha256": "85178a30a8346a2146d83d02a908f0a1c8af0da2db25952481b9217e9600fcb4",
+          "rgbaSha256": "38b9992f4ce0c9eb3f91cec738cdf1892b54897181bb60abfd840cb5dbfb50ca"
+        },
+        {
+          "codec": "webp",
+          "quality": 80,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "80"
+          ],
+          "file": "data/rings.80.webp",
+          "rgba": "data/rings.80.webp.rgba",
+          "bytes": 1089942,
+          "sha256": "13358a368324303aacff2a274102777fc458a0207358c1683445774a84a6a722",
+          "rgbaSha256": "3fdfcf22fa5a4cf3ae92f00ab78b9162b73a445ecb5b9244daafcb5caca1b726"
+        },
+        {
+          "codec": "webp",
+          "quality": 70,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "70"
+          ],
+          "file": "data/rings.70.webp",
+          "rgba": "data/rings.70.webp.rgba",
+          "bytes": 935140,
+          "sha256": "6174540afae170b28822eed7a400304cbeddddde57d82092a31d219f8cd782c1",
+          "rgbaSha256": "d5401a79d8a7df9656b1817ccc50a269eec72360129589a7265a406bf0a8daa4"
+        },
+        {
+          "codec": "webp",
+          "quality": 60,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "60"
+          ],
+          "file": "data/rings.60.webp",
+          "rgba": "data/rings.60.webp.rgba",
+          "bytes": 879344,
+          "sha256": "febe333fdaa5cddf1cf7d54116037bae9f3ba745f95dead04a8ac91681634e4d",
+          "rgbaSha256": "3791ca1f3e435f103586f26c9533ad586e27d7a422e5828f1ba55ec4920cd884"
+        },
+        {
+          "codec": "webp",
+          "quality": 45,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "45"
+          ],
+          "file": "data/rings.45.webp",
+          "rgba": "data/rings.45.webp.rgba",
+          "bytes": 774872,
+          "sha256": "9e16acb1f62114081a5bddcfd696afebc5cccfefbe602f0ec4937b1e5d1f50f0",
+          "rgbaSha256": "ab93845994ec3371288ef4112409fe386bc914fd5ac1d1b4fc654adee05ad4e4"
+        },
+        {
+          "codec": "webp",
+          "quality": 30,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "30"
+          ],
+          "file": "data/rings.30.webp",
+          "rgba": "data/rings.30.webp.rgba",
+          "bytes": 659228,
+          "sha256": "fff835e25ef80ba3f528b76663826a5c0440b190a8f4201b90df9d1ec096c2aa",
+          "rgbaSha256": "550078c87c246b16cf67ffe342fc98120ef32a975acde4f8444fe66e83b923c8"
+        },
+        {
+          "codec": "webp",
+          "quality": 20,
+          "options": [
+            "-strip",
+            "-define",
+            "webp:method=4",
+            "-define",
+            "webp:lossless=false",
+            "-quality",
+            "20"
+          ],
+          "file": "data/rings.20.webp",
+          "rgba": "data/rings.20.webp.rgba",
+          "bytes": 568146,
+          "sha256": "d0f30cc03912e9672f2dfce40842e7e88b87ad46aed5bc5d150ea0fb38d9d737",
+          "rgbaSha256": "52ffe383ee9c5a1a64499c503b1c938b6e31572734ffccb8a68805e6d6c3fe05"
+        }
+      ]
+    }
+  ]
+}

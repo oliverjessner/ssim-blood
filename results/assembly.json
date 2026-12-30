@@ -1,0 +1,222 @@
+{
+  "llvm": "Homebrew LLVM version 22.1.8",
+  "darwin-arm64.node": {
+    "bytes": 51232,
+    "sha256": "388d7d1d00788ffc76a2fefc7391d43dc68d9c0a6e7be41fa58a35daa3f593a1",
+    "sections": [
+      "0 __text          00002a04 0000000000000768 TEXT",
+      "1 __stubs         000000f0 000000000000316c TEXT",
+      "2 __stub_helper   00000108 000000000000325c TEXT",
+      "3 __cstring       00000344 0000000000003364 DATA",
+      "4 __const         00000040 00000000000036b0 DATA",
+      "5 __blood_loc     00000200 00000000000036f0 DATA",
+      "6 __blood_blame   0000020d 00000000000038f0 DATA",
+      "7 __unwind_info   000000d8 0000000000003b00 DATA",
+      "8 __got           00000010 0000000000004000 DATA",
+      "9 __la_symbol_ptr 000000a0 0000000000008000 DATA",
+      "10 __data          00000008 00000000000080a0 DATA",
+      "11 __thread_vars   00000228 00000000000080a8 DATA",
+      "12 __thread_data   00000018 00000000000082d0 DATA",
+      "13 __thread_bss    000006a0 00000000000082f0 DATA",
+      "14 __common        00000400 00000000000089c0 BSS"
+    ],
+    "sites": {
+      "mul.4s": {
+        "count": 1,
+        "example": "12e0: 4ea59c00     \tmul.4s\tv0, v0, v5"
+      },
+      "mla.4s": {
+        "count": 2,
+        "example": "12e4: 4ea49420     \tmla.4s\tv0, v1, v4"
+      },
+      "fmul.2d": {
+        "count": 6,
+        "example": "c08: 6e60dc21     \tfmul.2d\tv1, v1, v0"
+      },
+      "fadd.2d": {
+        "count": 4,
+        "example": "c58: 4e66d484     \tfadd.2d\tv4, v4, v6"
+      }
+    }
+  },
+  "linux-x64.node": {
+    "bytes": 20640,
+    "sha256": "47370b802c20c3461eeab5e173bcf799383d5d4d04dd7ab715b02fb096b6335e",
+    "sections": [
+      "0                00000000 0000000000000000",
+      "1 .dynsym        000002d0 0000000000000238 DATA",
+      "2 .gnu.version   0000003c 0000000000000508 DATA",
+      "3 .gnu.version_r 00000050 0000000000000544 DATA",
+      "4 .gnu.hash      00000024 0000000000000598 DATA",
+      "5 .hash          000000f8 00000000000005bc DATA",
+      "6 .dynstr        000001b2 00000000000006b4 DATA",
+      "7 .rela.dyn      00000198 0000000000000868 DATA",
+      "8 .rela.plt      00000108 0000000000000a00 DATA",
+      "9 .rodata        00000434 0000000000000b20 DATA",
+      "10 .blood_loc     00000200 0000000000000f54 DATA",
+      "11 .blood_blame   000001fb 0000000000001154 DATA",
+      "12 .eh_frame      000000ec 0000000000001350 DATA",
+      "13 .text          000031d3 000000000000243c TEXT",
+      "14 .plt           000000c0 0000000000005610 TEXT",
+      "15 .tdata         00000018 00000000000066d0 DATA",
+      "16 .tbss          00000690 00000000000066f0 BSS",
+      "17 .dynamic       00000140 00000000000066e8 DATA",
+      "18 .got           00000090 0000000000006828 DATA",
+      "19 .got.plt       00000070 00000000000068b8 DATA",
+      "20 .relro_padding 000006d8 0000000000006928 BSS",
+      "21 .bss           00000400 0000000000007940 BSS",
+      "22 .comment       0000008b 0000000000000000",
+      "23 .shstrtab      000000d1 0000000000000000"
+    ],
+    "sites": {
+      "vpmulld": {
+        "count": 3,
+        "example": "50be: c4 e2 71 40 cc               \tvpmulld\t%xmm4, %xmm1, %xmm1"
+      },
+      "vmulpd": {
+        "count": 3,
+        "example": "4941: c5 fd 59 0c c8               \tvmulpd\t(%rax,%rcx,8), %ymm0, %ymm1"
+      },
+      "vaddpd": {
+        "count": 2,
+        "example": "4988: c4 a1 6d 58 14 d0            \tvaddpd\t(%rax,%r10,8), %ymm2, %ymm2"
+      }
+    }
+  },
+  "ssim.wasm": {
+    "bytes": 3362,
+    "sha256": "5d28d91212455755881f9eb2349bfdc83ed6d9f52ec020fa5096205f96fed6e5",
+    "sections": [
+      "0 TYPE          0000002c 0000000a",
+      "1 FUNCTION      00000009 00000038",
+      "2 MEMORY        00000003 00000043",
+      "3 GLOBAL        00000009 00000048",
+      "4 EXPORT        00000029 00000053",
+      "5 DATACOUNT     00000001 0000007e",
+      "6 CODE          00000c85 00000082 TEXT",
+      "7 DATA          00000019 00000d09 DATA"
+    ],
+    "sites": {
+      "i32x4.mul": {
+        "count": 3,
+        "example": "36a: fd b5 01     \ti32x4.mul"
+      },
+      "f64x2.mul": {
+        "count": 6,
+        "example": "9b5: fd f2 01     \tf64x2.mul"
+      },
+      "f64x2.add": {
+        "count": 4,
+        "example": "c09: fd f0 01     \tf64x2.add"
+      }
+    }
+  },
+  "scalar": {
+    "bytes": 67696,
+    "sha256": "2da744d86cca42ba95907e7ae7ff1b02b68098f65af6019c75fd8a4c6e4a47a3",
+    "sections": [
+      "0 __text          00003788 0000000000000740 TEXT",
+      "1 __stubs         000000f0 0000000000003ec8 TEXT",
+      "2 __stub_helper   00000108 0000000000003fb8 TEXT",
+      "3 __cstring       00000344 00000000000040c0 DATA",
+      "4 __blood_loc     000001ea 0000000000004404 DATA",
+      "5 __blood_blame   000001d8 00000000000045f0 DATA",
+      "6 __unwind_info   00000188 00000000000047c8 DATA",
+      "7 __got           00000010 0000000000008000 DATA",
+      "8 __la_symbol_ptr 000000a0 000000000000c000 DATA",
+      "9 __data          00000008 000000000000c0a0 DATA",
+      "10 __thread_vars   00000228 000000000000c0a8 DATA",
+      "11 __thread_data   00000018 000000000000c2d0 DATA",
+      "12 __thread_bss    000006b0 000000000000c2f0 DATA",
+      "13 __common        00000400 000000000000c9c0 BSS"
+    ],
+    "sites": {
+      "mul.4s": {
+        "count": 0
+      },
+      "mla.4s": {
+        "count": 0
+      },
+      "fmul.2d": {
+        "count": 0
+      },
+      "fadd.2d": {
+        "count": 0
+      }
+    }
+  },
+  "auto": {
+    "bytes": 67680,
+    "sha256": "fd1dc571fbe224d8e6f190db3bd0a5f64f06f3674731b1811a1ec51473ee9048",
+    "sections": [
+      "0 __text          00003cf4 0000000000000740 TEXT",
+      "1 __stubs         000000f0 0000000000004434 TEXT",
+      "2 __stub_helper   00000108 0000000000004524 TEXT",
+      "3 __cstring       00000344 000000000000462c DATA",
+      "4 __blood_loc     000001e8 0000000000004970 DATA",
+      "5 __blood_blame   000001d8 0000000000004b58 DATA",
+      "6 __unwind_info   00000178 0000000000004d30 DATA",
+      "7 __got           00000010 0000000000008000 DATA",
+      "8 __la_symbol_ptr 000000a0 000000000000c000 DATA",
+      "9 __data          00000008 000000000000c0a0 DATA",
+      "10 __thread_vars   00000228 000000000000c0a8 DATA",
+      "11 __thread_data   00000018 000000000000c2d0 DATA",
+      "12 __thread_bss    000006b0 000000000000c2f0 DATA",
+      "13 __common        00000400 000000000000c9c0 BSS"
+    ],
+    "sites": {
+      "mul.4s": {
+        "count": 0
+      },
+      "mla.4s": {
+        "count": 0
+      },
+      "fmul.2d": {
+        "count": 34,
+        "example": "1070: 6e60dcc6     \tfmul.2d\tv6, v6, v0"
+      },
+      "fadd.2d": {
+        "count": 42,
+        "example": "1074: 4e70d4e7     \tfadd.2d\tv7, v7, v16"
+      }
+    }
+  },
+  "simd": {
+    "bytes": 67696,
+    "sha256": "67b229011e2383ef10ac7416aa1a3291c3a16f2d3863629000fb68ad4cdbbd5c",
+    "sections": [
+      "0 __text          000039ec 0000000000000740 TEXT",
+      "1 __stubs         000000f0 000000000000412c TEXT",
+      "2 __stub_helper   00000108 000000000000421c TEXT",
+      "3 __cstring       00000344 0000000000004324 DATA",
+      "4 __blood_loc     00000200 0000000000004668 DATA",
+      "5 __blood_blame   000001fb 0000000000004868 DATA",
+      "6 __unwind_info   000001a8 0000000000004a64 DATA",
+      "7 __got           00000010 0000000000008000 DATA",
+      "8 __la_symbol_ptr 000000a0 000000000000c000 DATA",
+      "9 __data          00000008 000000000000c0a0 DATA",
+      "10 __thread_vars   00000228 000000000000c0a8 DATA",
+      "11 __thread_data   00000018 000000000000c2d0 DATA",
+      "12 __thread_bss    000006b0 000000000000c2f0 DATA",
+      "13 __common        00000400 000000000000c9c0 BSS"
+    ],
+    "sites": {
+      "mul.4s": {
+        "count": 1,
+        "example": "1978: 4ea39cc6     \tmul.4s\tv6, v6, v3"
+      },
+      "mla.4s": {
+        "count": 2,
+        "example": "197c: 4ea294e6     \tmla.4s\tv6, v7, v2"
+      },
+      "fmul.2d": {
+        "count": 36,
+        "example": "1064: 6e60dce7     \tfmul.2d\tv7, v7, v0"
+      },
+      "fadd.2d": {
+        "count": 52,
+        "example": "107c: 4e73d631     \tfadd.2d\tv17, v17, v19"
+      }
+    }
+  }
+}

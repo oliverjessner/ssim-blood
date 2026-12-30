@@ -1,0 +1,29 @@
+{
+  "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+  "platform": "darwin",
+  "arch": "arm64",
+  "crateBytes": 7937,
+  "files": [
+    ".cargo_vcs_info.json",
+    "Cargo.lock",
+    "Cargo.toml",
+    "Cargo.toml.orig",
+    "README.md",
+    "build.rs",
+    "core/kernel.blood",
+    "core/package.blood",
+    "src/lib.rs",
+    "tests/api.rs"
+  ],
+  "tree": "ssim-blood v0.1.0 (<unpacked>)",
+  "flags": [
+    "--edition=2021",
+    "-Copt-level=3",
+    "-Cstrip=symbols",
+    "-Ccodegen-units=1"
+  ],
+  "baseBytes": 353664,
+  "hostBytes": 370832,
+  "deltaBytes": 17168,
+  "score": 0.00009999000099990003
+}

@@ -1,0 +1,7 @@
+#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/node /bench/guest.mjs
+echo "SSIM-STATUS=$?"
+/bin/busybox poweroff -f

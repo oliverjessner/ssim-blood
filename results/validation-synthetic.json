@@ -1,0 +1,2431 @@
+{
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v26.15.1",
+  "oracle": "ssim.js@5.0.1",
+  "defaults": {
+    "map": false,
+    "windowSize": 11,
+    "k1": 0.01,
+    "k2": 0.03,
+    "bitDepth": 8,
+    "downsample": "wang",
+    "ssim": "gaussian",
+    "maxSize": 256,
+    "rgb2grayVersion": "matlab"
+  },
+  "tolerance": 1e-10,
+  "wasmSha256": "5d28d91212455755881f9eb2349bfdc83ed6d9f52ec020fa5096205f96fed6e5",
+  "vsSsimJs": {
+    "node.compareMany": {
+      "checks": 116,
+      "bitExact": 116,
+      "nonFinite": 0,
+      "maxError": 0,
+      "failures": 0
+    },
+    "node.compare": {
+      "checks": 116,
+      "bitExact": 116,
+      "nonFinite": 0,
+      "maxError": 0,
+      "failures": 0
+    },
+    "node.ssim": {
+      "checks": 116,
+      "bitExact": 116,
+      "nonFinite": 0,
+      "maxError": 0,
+      "failures": 0
+    },
+    "wasm.compareMany": {
+      "checks": 116,
+      "bitExact": 116,
+      "nonFinite": 0,
+      "maxError": 0,
+      "failures": 0
+    },
+    "wasm.compare": {
+      "checks": 116,
+      "bitExact": 116,
+      "nonFinite": 0,
+      "maxError": 0,
+      "failures": 0
+    },
+    "wasm.ssim": {
+      "checks": 116,
+      "bitExact": 116,
+      "nonFinite": 0,
+      "maxError": 0,
+      "failures": 0
+    },
+    "rust": {
+      "checks": 116,
+      "bitExact": 116,
+      "nonFinite": 0,
+      "maxError": 0,
+      "failures": 0
+    },
+    "blood.ssim": {
+      "checks": 116,
+      "bitExact": 116,
+      "nonFinite": 0,
+      "maxError": 0,
+      "failures": 0
+    },
+    "blood.compare": {
+      "checks": 116,
+      "bitExact": 116,
+      "nonFinite": 0,
+      "maxError": 0,
+      "failures": 0
+    },
+    "blood.compare_many": {
+      "checks": 116,
+      "bitExact": 116,
+      "nonFinite": 0,
+      "maxError": 0,
+      "failures": 0
+    }
+  },
+  "safety": {
+    "node": {
+      "rejections": 122,
+      "nativeRejections": 5
+    },
+    "wasm": {
+      "rejections": 122,
+      "discardedTrappedInstances": 2
+    }
+  },
+  "cases": [
+    {
+      "id": "noise",
+      "width": 11,
+      "height": 11,
+      "factor": 1,
+      "candidate": "random",
+      "expected": -0.2580618046426729,
+      "scores": {
+        "node.compareMany": -0.2580618046426729,
+        "node.compare": -0.2580618046426729,
+        "node.ssim": -0.2580618046426729,
+        "wasm.compareMany": -0.2580618046426729,
+        "wasm.compare": -0.2580618046426729,
+        "wasm.ssim": -0.2580618046426729,
+        "rust": -0.2580618046426729,
+        "blood.ssim": -0.2580618046426729,
+        "blood.compare": -0.2580618046426729,
+        "blood.compare_many": -0.2580618046426729
+      }
+    },
+    {
+      "id": "noise",
+      "width": 11,
+      "height": 11,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 11,
+      "height": 11,
+      "factor": 1,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 11,
+      "height": 11,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": -0.2580618046426729,
+      "scores": {
+        "node.compareMany": -0.2580618046426729,
+        "node.compare": -0.2580618046426729,
+        "node.ssim": -0.2580618046426729,
+        "wasm.compareMany": -0.2580618046426729,
+        "wasm.compare": -0.2580618046426729,
+        "wasm.ssim": -0.2580618046426729,
+        "rust": -0.2580618046426729,
+        "blood.ssim": -0.2580618046426729,
+        "blood.compare": -0.2580618046426729,
+        "blood.compare_many": -0.2580618046426729
+      }
+    },
+    {
+      "id": "flat",
+      "width": 11,
+      "height": 11,
+      "factor": 1,
+      "candidate": "black",
+      "expected": 0.00009999000099990003,
+      "scores": {
+        "node.compareMany": 0.00009999000099990003,
+        "node.compare": 0.00009999000099990003,
+        "node.ssim": 0.00009999000099990003,
+        "wasm.compareMany": 0.00009999000099990003,
+        "wasm.compare": 0.00009999000099990003,
+        "wasm.ssim": 0.00009999000099990003,
+        "rust": 0.00009999000099990003,
+        "blood.ssim": 0.00009999000099990003,
+        "blood.compare": 0.00009999000099990003,
+        "blood.compare_many": 0.00009999000099990003
+      }
+    },
+    {
+      "id": "flat",
+      "width": 11,
+      "height": 11,
+      "factor": 1,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 11,
+      "height": 22,
+      "factor": 1,
+      "candidate": "random",
+      "expected": 0.1491949436444769,
+      "scores": {
+        "node.compareMany": 0.1491949436444769,
+        "node.compare": 0.1491949436444769,
+        "node.ssim": 0.1491949436444769,
+        "wasm.compareMany": 0.1491949436444769,
+        "wasm.compare": 0.1491949436444769,
+        "wasm.ssim": 0.1491949436444769,
+        "rust": 0.1491949436444769,
+        "blood.ssim": 0.1491949436444769,
+        "blood.compare": 0.1491949436444769,
+        "blood.compare_many": 0.1491949436444769
+      }
+    },
+    {
+      "id": "noise",
+      "width": 11,
+      "height": 22,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 11,
+      "height": 22,
+      "factor": 1,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 11,
+      "height": 22,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": 0.1491949436444769,
+      "scores": {
+        "node.compareMany": 0.1491949436444769,
+        "node.compare": 0.1491949436444769,
+        "node.ssim": 0.1491949436444769,
+        "wasm.compareMany": 0.1491949436444769,
+        "wasm.compare": 0.1491949436444769,
+        "wasm.ssim": 0.1491949436444769,
+        "rust": 0.1491949436444769,
+        "blood.ssim": 0.1491949436444769,
+        "blood.compare": 0.1491949436444769,
+        "blood.compare_many": 0.1491949436444769
+      }
+    },
+    {
+      "id": "flat",
+      "width": 11,
+      "height": 22,
+      "factor": 1,
+      "candidate": "black",
+      "expected": 0.00009999000099990003,
+      "scores": {
+        "node.compareMany": 0.00009999000099990003,
+        "node.compare": 0.00009999000099990003,
+        "node.ssim": 0.00009999000099990003,
+        "wasm.compareMany": 0.00009999000099990003,
+        "wasm.compare": 0.00009999000099990003,
+        "wasm.ssim": 0.00009999000099990003,
+        "rust": 0.00009999000099990003,
+        "blood.ssim": 0.00009999000099990003,
+        "blood.compare": 0.00009999000099990003,
+        "blood.compare_many": 0.00009999000099990003
+      }
+    },
+    {
+      "id": "flat",
+      "width": 11,
+      "height": 22,
+      "factor": 1,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 12,
+      "height": 13,
+      "factor": 1,
+      "candidate": "random",
+      "expected": 0.022026702213988395,
+      "scores": {
+        "node.compareMany": 0.022026702213988395,
+        "node.compare": 0.022026702213988395,
+        "node.ssim": 0.022026702213988395,
+        "wasm.compareMany": 0.022026702213988395,
+        "wasm.compare": 0.022026702213988395,
+        "wasm.ssim": 0.022026702213988395,
+        "rust": 0.022026702213988395,
+        "blood.ssim": 0.022026702213988395,
+        "blood.compare": 0.022026702213988395,
+        "blood.compare_many": 0.022026702213988395
+      }
+    },
+    {
+      "id": "noise",
+      "width": 12,
+      "height": 13,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 12,
+      "height": 13,
+      "factor": 1,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 12,
+      "height": 13,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": 0.022026702213988395,
+      "scores": {
+        "node.compareMany": 0.022026702213988395,
+        "node.compare": 0.022026702213988395,
+        "node.ssim": 0.022026702213988395,
+        "wasm.compareMany": 0.022026702213988395,
+        "wasm.compare": 0.022026702213988395,
+        "wasm.ssim": 0.022026702213988395,
+        "rust": 0.022026702213988395,
+        "blood.ssim": 0.022026702213988395,
+        "blood.compare": 0.022026702213988395,
+        "blood.compare_many": 0.022026702213988395
+      }
+    },
+    {
+      "id": "flat",
+      "width": 12,
+      "height": 13,
+      "factor": 1,
+      "candidate": "black",
+      "expected": 0.00009999000099990003,
+      "scores": {
+        "node.compareMany": 0.00009999000099990003,
+        "node.compare": 0.00009999000099990003,
+        "node.ssim": 0.00009999000099990003,
+        "wasm.compareMany": 0.00009999000099990003,
+        "wasm.compare": 0.00009999000099990003,
+        "wasm.ssim": 0.00009999000099990003,
+        "rust": 0.00009999000099990003,
+        "blood.ssim": 0.00009999000099990003,
+        "blood.compare": 0.00009999000099990003,
+        "blood.compare_many": 0.00009999000099990003
+      }
+    },
+    {
+      "id": "flat",
+      "width": 12,
+      "height": 13,
+      "factor": 1,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 15,
+      "height": 11,
+      "factor": 1,
+      "candidate": "random",
+      "expected": -0.14665407431169983,
+      "scores": {
+        "node.compareMany": -0.14665407431169983,
+        "node.compare": -0.14665407431169983,
+        "node.ssim": -0.14665407431169983,
+        "wasm.compareMany": -0.14665407431169983,
+        "wasm.compare": -0.14665407431169983,
+        "wasm.ssim": -0.14665407431169983,
+        "rust": -0.14665407431169983,
+        "blood.ssim": -0.14665407431169983,
+        "blood.compare": -0.14665407431169983,
+        "blood.compare_many": -0.14665407431169983
+      }
+    },
+    {
+      "id": "noise",
+      "width": 15,
+      "height": 11,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 15,
+      "height": 11,
+      "factor": 1,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 15,
+      "height": 11,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": -0.14665407431169983,
+      "scores": {
+        "node.compareMany": -0.14665407431169983,
+        "node.compare": -0.14665407431169983,
+        "node.ssim": -0.14665407431169983,
+        "wasm.compareMany": -0.14665407431169983,
+        "wasm.compare": -0.14665407431169983,
+        "wasm.ssim": -0.14665407431169983,
+        "rust": -0.14665407431169983,
+        "blood.ssim": -0.14665407431169983,
+        "blood.compare": -0.14665407431169983,
+        "blood.compare_many": -0.14665407431169983
+      }
+    },
+    {
+      "id": "flat",
+      "width": 15,
+      "height": 11,
+      "factor": 1,
+      "candidate": "black",
+      "expected": 0.00009999000099990003,
+      "scores": {
+        "node.compareMany": 0.00009999000099990003,
+        "node.compare": 0.00009999000099990003,
+        "node.ssim": 0.00009999000099990003,
+        "wasm.compareMany": 0.00009999000099990003,
+        "wasm.compare": 0.00009999000099990003,
+        "wasm.ssim": 0.00009999000099990003,
+        "rust": 0.00009999000099990003,
+        "blood.ssim": 0.00009999000099990003,
+        "blood.compare": 0.00009999000099990003,
+        "blood.compare_many": 0.00009999000099990003
+      }
+    },
+    {
+      "id": "flat",
+      "width": 15,
+      "height": 11,
+      "factor": 1,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 25,
+      "height": 32,
+      "factor": 1,
+      "candidate": "random",
+      "expected": 0.07371416123787791,
+      "scores": {
+        "node.compareMany": 0.07371416123787791,
+        "node.compare": 0.07371416123787791,
+        "node.ssim": 0.07371416123787791,
+        "wasm.compareMany": 0.07371416123787791,
+        "wasm.compare": 0.07371416123787791,
+        "wasm.ssim": 0.07371416123787791,
+        "rust": 0.07371416123787791,
+        "blood.ssim": 0.07371416123787791,
+        "blood.compare": 0.07371416123787791,
+        "blood.compare_many": 0.07371416123787791
+      }
+    },
+    {
+      "id": "noise",
+      "width": 25,
+      "height": 32,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 25,
+      "height": 32,
+      "factor": 1,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 25,
+      "height": 32,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": 0.07371416123787791,
+      "scores": {
+        "node.compareMany": 0.07371416123787791,
+        "node.compare": 0.07371416123787791,
+        "node.ssim": 0.07371416123787791,
+        "wasm.compareMany": 0.07371416123787791,
+        "wasm.compare": 0.07371416123787791,
+        "wasm.ssim": 0.07371416123787791,
+        "rust": 0.07371416123787791,
+        "blood.ssim": 0.07371416123787791,
+        "blood.compare": 0.07371416123787791,
+        "blood.compare_many": 0.07371416123787791
+      }
+    },
+    {
+      "id": "flat",
+      "width": 25,
+      "height": 32,
+      "factor": 1,
+      "candidate": "black",
+      "expected": 0.00009999000099989965,
+      "scores": {
+        "node.compareMany": 0.00009999000099989965,
+        "node.compare": 0.00009999000099989965,
+        "node.ssim": 0.00009999000099989965,
+        "wasm.compareMany": 0.00009999000099989965,
+        "wasm.compare": 0.00009999000099989965,
+        "wasm.ssim": 0.00009999000099989965,
+        "rust": 0.00009999000099989965,
+        "blood.ssim": 0.00009999000099989965,
+        "blood.compare": 0.00009999000099989965,
+        "blood.compare_many": 0.00009999000099989965
+      }
+    },
+    {
+      "id": "flat",
+      "width": 25,
+      "height": 32,
+      "factor": 1,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 56,
+      "height": 41,
+      "factor": 1,
+      "candidate": "random",
+      "expected": -0.04859977785613779,
+      "scores": {
+        "node.compareMany": -0.04859977785613779,
+        "node.compare": -0.04859977785613779,
+        "node.ssim": -0.04859977785613779,
+        "wasm.compareMany": -0.04859977785613779,
+        "wasm.compare": -0.04859977785613779,
+        "wasm.ssim": -0.04859977785613779,
+        "rust": -0.04859977785613779,
+        "blood.ssim": -0.04859977785613779,
+        "blood.compare": -0.04859977785613779,
+        "blood.compare_many": -0.04859977785613779
+      }
+    },
+    {
+      "id": "noise",
+      "width": 56,
+      "height": 41,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 56,
+      "height": 41,
+      "factor": 1,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 56,
+      "height": 41,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": -0.04859977785613779,
+      "scores": {
+        "node.compareMany": -0.04859977785613779,
+        "node.compare": -0.04859977785613779,
+        "node.ssim": -0.04859977785613779,
+        "wasm.compareMany": -0.04859977785613779,
+        "wasm.compare": -0.04859977785613779,
+        "wasm.ssim": -0.04859977785613779,
+        "rust": -0.04859977785613779,
+        "blood.ssim": -0.04859977785613779,
+        "blood.compare": -0.04859977785613779,
+        "blood.compare_many": -0.04859977785613779
+      }
+    },
+    {
+      "id": "flat",
+      "width": 56,
+      "height": 41,
+      "factor": 1,
+      "candidate": "black",
+      "expected": 0.0000999900009999003,
+      "scores": {
+        "node.compareMany": 0.0000999900009999003,
+        "node.compare": 0.0000999900009999003,
+        "node.ssim": 0.0000999900009999003,
+        "wasm.compareMany": 0.0000999900009999003,
+        "wasm.compare": 0.0000999900009999003,
+        "wasm.ssim": 0.0000999900009999003,
+        "rust": 0.0000999900009999003,
+        "blood.ssim": 0.0000999900009999003,
+        "blood.compare": 0.0000999900009999003,
+        "blood.compare_many": 0.0000999900009999003
+      }
+    },
+    {
+      "id": "flat",
+      "width": 56,
+      "height": 41,
+      "factor": 1,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 383,
+      "height": 387,
+      "factor": 1,
+      "candidate": "random",
+      "expected": 0.010340492694751291,
+      "scores": {
+        "node.compareMany": 0.010340492694751291,
+        "node.compare": 0.010340492694751291,
+        "node.ssim": 0.010340492694751291,
+        "wasm.compareMany": 0.010340492694751291,
+        "wasm.compare": 0.010340492694751291,
+        "wasm.ssim": 0.010340492694751291,
+        "rust": 0.010340492694751291,
+        "blood.ssim": 0.010340492694751291,
+        "blood.compare": 0.010340492694751291,
+        "blood.compare_many": 0.010340492694751291
+      }
+    },
+    {
+      "id": "noise",
+      "width": 383,
+      "height": 387,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 383,
+      "height": 387,
+      "factor": 1,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 383,
+      "height": 387,
+      "factor": 1,
+      "candidate": "identity",
+      "expected": 0.010340492694751291,
+      "scores": {
+        "node.compareMany": 0.010340492694751291,
+        "node.compare": 0.010340492694751291,
+        "node.ssim": 0.010340492694751291,
+        "wasm.compareMany": 0.010340492694751291,
+        "wasm.compare": 0.010340492694751291,
+        "wasm.ssim": 0.010340492694751291,
+        "rust": 0.010340492694751291,
+        "blood.ssim": 0.010340492694751291,
+        "blood.compare": 0.010340492694751291,
+        "blood.compare_many": 0.010340492694751291
+      }
+    },
+    {
+      "id": "flat",
+      "width": 383,
+      "height": 387,
+      "factor": 1,
+      "candidate": "black",
+      "expected": 0.0000999900009995334,
+      "scores": {
+        "node.compareMany": 0.0000999900009995334,
+        "node.compare": 0.0000999900009995334,
+        "node.ssim": 0.0000999900009995334,
+        "wasm.compareMany": 0.0000999900009995334,
+        "wasm.compare": 0.0000999900009995334,
+        "wasm.ssim": 0.0000999900009995334,
+        "rust": 0.0000999900009995334,
+        "blood.ssim": 0.0000999900009995334,
+        "blood.compare": 0.0000999900009995334,
+        "blood.compare_many": 0.0000999900009995334
+      }
+    },
+    {
+      "id": "flat",
+      "width": 383,
+      "height": 387,
+      "factor": 1,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 384,
+      "height": 391,
+      "factor": 2,
+      "candidate": "random",
+      "expected": 0.04973871591375301,
+      "scores": {
+        "node.compareMany": 0.04973871591375301,
+        "node.compare": 0.04973871591375301,
+        "node.ssim": 0.04973871591375301,
+        "wasm.compareMany": 0.04973871591375301,
+        "wasm.compare": 0.04973871591375301,
+        "wasm.ssim": 0.04973871591375301,
+        "rust": 0.04973871591375301,
+        "blood.ssim": 0.04973871591375301,
+        "blood.compare": 0.04973871591375301,
+        "blood.compare_many": 0.04973871591375301
+      }
+    },
+    {
+      "id": "noise",
+      "width": 384,
+      "height": 391,
+      "factor": 2,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 384,
+      "height": 391,
+      "factor": 2,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 384,
+      "height": 391,
+      "factor": 2,
+      "candidate": "identity",
+      "expected": 0.04973871591375301,
+      "scores": {
+        "node.compareMany": 0.04973871591375301,
+        "node.compare": 0.04973871591375301,
+        "node.ssim": 0.04973871591375301,
+        "wasm.compareMany": 0.04973871591375301,
+        "wasm.compare": 0.04973871591375301,
+        "wasm.ssim": 0.04973871591375301,
+        "rust": 0.04973871591375301,
+        "blood.ssim": 0.04973871591375301,
+        "blood.compare": 0.04973871591375301,
+        "blood.compare_many": 0.04973871591375301
+      }
+    },
+    {
+      "id": "flat",
+      "width": 384,
+      "height": 391,
+      "factor": 2,
+      "candidate": "black",
+      "expected": 0.00009999000099991505,
+      "scores": {
+        "node.compareMany": 0.00009999000099991505,
+        "node.compare": 0.00009999000099991505,
+        "node.ssim": 0.00009999000099991505,
+        "wasm.compareMany": 0.00009999000099991505,
+        "wasm.compare": 0.00009999000099991505,
+        "wasm.ssim": 0.00009999000099991505,
+        "rust": 0.00009999000099991505,
+        "blood.ssim": 0.00009999000099991505,
+        "blood.compare": 0.00009999000099991505,
+        "blood.compare_many": 0.00009999000099991505
+      }
+    },
+    {
+      "id": "flat",
+      "width": 384,
+      "height": 391,
+      "factor": 2,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 407,
+      "height": 512,
+      "factor": 2,
+      "candidate": "random",
+      "expected": 0.04100998083225252,
+      "scores": {
+        "node.compareMany": 0.04100998083225252,
+        "node.compare": 0.04100998083225252,
+        "node.ssim": 0.04100998083225252,
+        "wasm.compareMany": 0.04100998083225252,
+        "wasm.compare": 0.04100998083225252,
+        "wasm.ssim": 0.04100998083225252,
+        "rust": 0.04100998083225252,
+        "blood.ssim": 0.04100998083225252,
+        "blood.compare": 0.04100998083225252,
+        "blood.compare_many": 0.04100998083225252
+      }
+    },
+    {
+      "id": "noise",
+      "width": 407,
+      "height": 512,
+      "factor": 2,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 407,
+      "height": 512,
+      "factor": 2,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 407,
+      "height": 512,
+      "factor": 2,
+      "candidate": "identity",
+      "expected": 0.04100998083225252,
+      "scores": {
+        "node.compareMany": 0.04100998083225252,
+        "node.compare": 0.04100998083225252,
+        "node.ssim": 0.04100998083225252,
+        "wasm.compareMany": 0.04100998083225252,
+        "wasm.compare": 0.04100998083225252,
+        "wasm.ssim": 0.04100998083225252,
+        "rust": 0.04100998083225252,
+        "blood.ssim": 0.04100998083225252,
+        "blood.compare": 0.04100998083225252,
+        "blood.compare_many": 0.04100998083225252
+      }
+    },
+    {
+      "id": "flat",
+      "width": 407,
+      "height": 512,
+      "factor": 2,
+      "candidate": "black",
+      "expected": 0.0000999900009999155,
+      "scores": {
+        "node.compareMany": 0.0000999900009999155,
+        "node.compare": 0.0000999900009999155,
+        "node.ssim": 0.0000999900009999155,
+        "wasm.compareMany": 0.0000999900009999155,
+        "wasm.compare": 0.0000999900009999155,
+        "wasm.ssim": 0.0000999900009999155,
+        "rust": 0.0000999900009999155,
+        "blood.ssim": 0.0000999900009999155,
+        "blood.compare": 0.0000999900009999155,
+        "blood.compare_many": 0.0000999900009999155
+      }
+    },
+    {
+      "id": "flat",
+      "width": 407,
+      "height": 512,
+      "factor": 2,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 639,
+      "height": 649,
+      "factor": 2,
+      "candidate": "random",
+      "expected": 0.05385216944572631,
+      "scores": {
+        "node.compareMany": 0.05385216944572631,
+        "node.compare": 0.05385216944572631,
+        "node.ssim": 0.05385216944572631,
+        "wasm.compareMany": 0.05385216944572631,
+        "wasm.compare": 0.05385216944572631,
+        "wasm.ssim": 0.05385216944572631,
+        "rust": 0.05385216944572631,
+        "blood.ssim": 0.05385216944572631,
+        "blood.compare": 0.05385216944572631,
+        "blood.compare_many": 0.05385216944572631
+      }
+    },
+    {
+      "id": "noise",
+      "width": 639,
+      "height": 649,
+      "factor": 2,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 639,
+      "height": 649,
+      "factor": 2,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 639,
+      "height": 649,
+      "factor": 2,
+      "candidate": "identity",
+      "expected": 0.05385216944572631,
+      "scores": {
+        "node.compareMany": 0.05385216944572631,
+        "node.compare": 0.05385216944572631,
+        "node.ssim": 0.05385216944572631,
+        "wasm.compareMany": 0.05385216944572631,
+        "wasm.compare": 0.05385216944572631,
+        "wasm.ssim": 0.05385216944572631,
+        "rust": 0.05385216944572631,
+        "blood.ssim": 0.05385216944572631,
+        "blood.compare": 0.05385216944572631,
+        "blood.compare_many": 0.05385216944572631
+      }
+    },
+    {
+      "id": "flat",
+      "width": 639,
+      "height": 649,
+      "factor": 2,
+      "candidate": "black",
+      "expected": 0.00009999000099975561,
+      "scores": {
+        "node.compareMany": 0.00009999000099975561,
+        "node.compare": 0.00009999000099975561,
+        "node.ssim": 0.00009999000099975561,
+        "wasm.compareMany": 0.00009999000099975561,
+        "wasm.compare": 0.00009999000099975561,
+        "wasm.ssim": 0.00009999000099975561,
+        "rust": 0.00009999000099975561,
+        "blood.ssim": 0.00009999000099975561,
+        "blood.compare": 0.00009999000099975561,
+        "blood.compare_many": 0.00009999000099975561
+      }
+    },
+    {
+      "id": "flat",
+      "width": 639,
+      "height": 649,
+      "factor": 2,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 640,
+      "height": 705,
+      "factor": 3,
+      "candidate": "random",
+      "expected": 0.09832335183552503,
+      "scores": {
+        "node.compareMany": 0.09832335183552503,
+        "node.compare": 0.09832335183552503,
+        "node.ssim": 0.09832335183552503,
+        "wasm.compareMany": 0.09832335183552503,
+        "wasm.compare": 0.09832335183552503,
+        "wasm.ssim": 0.09832335183552503,
+        "rust": 0.09832335183552503,
+        "blood.ssim": 0.09832335183552503,
+        "blood.compare": 0.09832335183552503,
+        "blood.compare_many": 0.09832335183552503
+      }
+    },
+    {
+      "id": "noise",
+      "width": 640,
+      "height": 705,
+      "factor": 3,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 640,
+      "height": 705,
+      "factor": 3,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 640,
+      "height": 705,
+      "factor": 3,
+      "candidate": "identity",
+      "expected": 0.09832335183552503,
+      "scores": {
+        "node.compareMany": 0.09832335183552503,
+        "node.compare": 0.09832335183552503,
+        "node.ssim": 0.09832335183552503,
+        "wasm.compareMany": 0.09832335183552503,
+        "wasm.compare": 0.09832335183552503,
+        "wasm.ssim": 0.09832335183552503,
+        "rust": 0.09832335183552503,
+        "blood.ssim": 0.09832335183552503,
+        "blood.compare": 0.09832335183552503,
+        "blood.compare_many": 0.09832335183552503
+      }
+    },
+    {
+      "id": "flat",
+      "width": 640,
+      "height": 705,
+      "factor": 3,
+      "candidate": "black",
+      "expected": 0.00009999000099991545,
+      "scores": {
+        "node.compareMany": 0.00009999000099991545,
+        "node.compare": 0.00009999000099991545,
+        "node.ssim": 0.00009999000099991545,
+        "wasm.compareMany": 0.00009999000099991545,
+        "wasm.compare": 0.00009999000099991545,
+        "wasm.ssim": 0.00009999000099991545,
+        "rust": 0.00009999000099991545,
+        "blood.ssim": 0.00009999000099991545,
+        "blood.compare": 0.00009999000099991545,
+        "blood.compare_many": 0.00009999000099991545
+      }
+    },
+    {
+      "id": "flat",
+      "width": 640,
+      "height": 705,
+      "factor": 3,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 866,
+      "height": 783,
+      "factor": 3,
+      "candidate": "random",
+      "expected": 0.10102965353499166,
+      "scores": {
+        "node.compareMany": 0.10102965353499166,
+        "node.compare": 0.10102965353499166,
+        "node.ssim": 0.10102965353499166,
+        "wasm.compareMany": 0.10102965353499166,
+        "wasm.compare": 0.10102965353499166,
+        "wasm.ssim": 0.10102965353499166,
+        "rust": 0.10102965353499166,
+        "blood.ssim": 0.10102965353499166,
+        "blood.compare": 0.10102965353499166,
+        "blood.compare_many": 0.10102965353499166
+      }
+    },
+    {
+      "id": "noise",
+      "width": 866,
+      "height": 783,
+      "factor": 3,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 866,
+      "height": 783,
+      "factor": 3,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 866,
+      "height": 783,
+      "factor": 3,
+      "candidate": "identity",
+      "expected": 0.10102965353499166,
+      "scores": {
+        "node.compareMany": 0.10102965353499166,
+        "node.compare": 0.10102965353499166,
+        "node.ssim": 0.10102965353499166,
+        "wasm.compareMany": 0.10102965353499166,
+        "wasm.compare": 0.10102965353499166,
+        "wasm.ssim": 0.10102965353499166,
+        "rust": 0.10102965353499166,
+        "blood.ssim": 0.10102965353499166,
+        "blood.compare": 0.10102965353499166,
+        "blood.compare_many": 0.10102965353499166
+      }
+    },
+    {
+      "id": "flat",
+      "width": 866,
+      "height": 783,
+      "factor": 3,
+      "candidate": "black",
+      "expected": 0.00009999000099991586,
+      "scores": {
+        "node.compareMany": 0.00009999000099991586,
+        "node.compare": 0.00009999000099991586,
+        "node.ssim": 0.00009999000099991586,
+        "wasm.compareMany": 0.00009999000099991586,
+        "wasm.compare": 0.00009999000099991586,
+        "wasm.ssim": 0.00009999000099991586,
+        "rust": 0.00009999000099991586,
+        "blood.ssim": 0.00009999000099991586,
+        "blood.compare": 0.00009999000099991586,
+        "blood.compare_many": 0.00009999000099991586
+      }
+    },
+    {
+      "id": "flat",
+      "width": 866,
+      "height": 783,
+      "factor": 3,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 895,
+      "height": 901,
+      "factor": 3,
+      "candidate": "random",
+      "expected": 0.10793222938144631,
+      "scores": {
+        "node.compareMany": 0.10793222938144631,
+        "node.compare": 0.10793222938144631,
+        "node.ssim": 0.10793222938144631,
+        "wasm.compareMany": 0.10793222938144631,
+        "wasm.compare": 0.10793222938144631,
+        "wasm.ssim": 0.10793222938144631,
+        "rust": 0.10793222938144631,
+        "blood.ssim": 0.10793222938144631,
+        "blood.compare": 0.10793222938144631,
+        "blood.compare_many": 0.10793222938144631
+      }
+    },
+    {
+      "id": "noise",
+      "width": 895,
+      "height": 901,
+      "factor": 3,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 895,
+      "height": 901,
+      "factor": 3,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 895,
+      "height": 901,
+      "factor": 3,
+      "candidate": "identity",
+      "expected": 0.10793222938144631,
+      "scores": {
+        "node.compareMany": 0.10793222938144631,
+        "node.compare": 0.10793222938144631,
+        "node.ssim": 0.10793222938144631,
+        "wasm.compareMany": 0.10793222938144631,
+        "wasm.compare": 0.10793222938144631,
+        "wasm.ssim": 0.10793222938144631,
+        "rust": 0.10793222938144631,
+        "blood.ssim": 0.10793222938144631,
+        "blood.compare": 0.10793222938144631,
+        "blood.compare_many": 0.10793222938144631
+      }
+    },
+    {
+      "id": "flat",
+      "width": 895,
+      "height": 901,
+      "factor": 3,
+      "candidate": "black",
+      "expected": 0.00009999000099987277,
+      "scores": {
+        "node.compareMany": 0.00009999000099987277,
+        "node.compare": 0.00009999000099987277,
+        "node.ssim": 0.00009999000099987277,
+        "wasm.compareMany": 0.00009999000099987277,
+        "wasm.compare": 0.00009999000099987277,
+        "wasm.ssim": 0.00009999000099987277,
+        "rust": 0.00009999000099987277,
+        "blood.ssim": 0.00009999000099987277,
+        "blood.compare": 0.00009999000099987277,
+        "blood.compare_many": 0.00009999000099987277
+      }
+    },
+    {
+      "id": "flat",
+      "width": 895,
+      "height": 901,
+      "factor": 3,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 897,
+      "height": 896,
+      "factor": 4,
+      "candidate": "random",
+      "expected": 0.1731165715163137,
+      "scores": {
+        "node.compareMany": 0.1731165715163137,
+        "node.compare": 0.1731165715163137,
+        "node.ssim": 0.1731165715163137,
+        "wasm.compareMany": 0.1731165715163137,
+        "wasm.compare": 0.1731165715163137,
+        "wasm.ssim": 0.1731165715163137,
+        "rust": 0.1731165715163137,
+        "blood.ssim": 0.1731165715163137,
+        "blood.compare": 0.1731165715163137,
+        "blood.compare_many": 0.1731165715163137
+      }
+    },
+    {
+      "id": "noise",
+      "width": 897,
+      "height": 896,
+      "factor": 4,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 897,
+      "height": 896,
+      "factor": 4,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 897,
+      "height": 896,
+      "factor": 4,
+      "candidate": "identity",
+      "expected": 0.1731165715163137,
+      "scores": {
+        "node.compareMany": 0.1731165715163137,
+        "node.compare": 0.1731165715163137,
+        "node.ssim": 0.1731165715163137,
+        "wasm.compareMany": 0.1731165715163137,
+        "wasm.compare": 0.1731165715163137,
+        "wasm.ssim": 0.1731165715163137,
+        "rust": 0.1731165715163137,
+        "blood.ssim": 0.1731165715163137,
+        "blood.compare": 0.1731165715163137,
+        "blood.compare_many": 0.1731165715163137
+      }
+    },
+    {
+      "id": "flat",
+      "width": 897,
+      "height": 896,
+      "factor": 4,
+      "candidate": "black",
+      "expected": 0.00009999000099991547,
+      "scores": {
+        "node.compareMany": 0.00009999000099991547,
+        "node.compare": 0.00009999000099991547,
+        "node.ssim": 0.00009999000099991547,
+        "wasm.compareMany": 0.00009999000099991547,
+        "wasm.compare": 0.00009999000099991547,
+        "wasm.ssim": 0.00009999000099991547,
+        "rust": 0.00009999000099991547,
+        "blood.ssim": 0.00009999000099991547,
+        "blood.compare": 0.00009999000099991547,
+        "blood.compare_many": 0.00009999000099991547
+      }
+    },
+    {
+      "id": "flat",
+      "width": 897,
+      "height": 896,
+      "factor": 4,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1107,
+      "height": 925,
+      "factor": 4,
+      "candidate": "random",
+      "expected": 0.1726519359320917,
+      "scores": {
+        "node.compareMany": 0.1726519359320917,
+        "node.compare": 0.1726519359320917,
+        "node.ssim": 0.1726519359320917,
+        "wasm.compareMany": 0.1726519359320917,
+        "wasm.compare": 0.1726519359320917,
+        "wasm.ssim": 0.1726519359320917,
+        "rust": 0.1726519359320917,
+        "blood.ssim": 0.1726519359320917,
+        "blood.compare": 0.1726519359320917,
+        "blood.compare_many": 0.1726519359320917
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1107,
+      "height": 925,
+      "factor": 4,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1107,
+      "height": 925,
+      "factor": 4,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 1107,
+      "height": 925,
+      "factor": 4,
+      "candidate": "identity",
+      "expected": 0.1726519359320917,
+      "scores": {
+        "node.compareMany": 0.1726519359320917,
+        "node.compare": 0.1726519359320917,
+        "node.ssim": 0.1726519359320917,
+        "wasm.compareMany": 0.1726519359320917,
+        "wasm.compare": 0.1726519359320917,
+        "wasm.ssim": 0.1726519359320917,
+        "rust": 0.1726519359320917,
+        "blood.ssim": 0.1726519359320917,
+        "blood.compare": 0.1726519359320917,
+        "blood.compare_many": 0.1726519359320917
+      }
+    },
+    {
+      "id": "flat",
+      "width": 1107,
+      "height": 925,
+      "factor": 4,
+      "candidate": "black",
+      "expected": 0.00009999000099991572,
+      "scores": {
+        "node.compareMany": 0.00009999000099991572,
+        "node.compare": 0.00009999000099991572,
+        "node.ssim": 0.00009999000099991572,
+        "wasm.compareMany": 0.00009999000099991572,
+        "wasm.compare": 0.00009999000099991572,
+        "wasm.ssim": 0.00009999000099991572,
+        "rust": 0.00009999000099991572,
+        "blood.ssim": 0.00009999000099991572,
+        "blood.compare": 0.00009999000099991572,
+        "blood.compare_many": 0.00009999000099991572
+      }
+    },
+    {
+      "id": "flat",
+      "width": 1107,
+      "height": 925,
+      "factor": 4,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1151,
+      "height": 1157,
+      "factor": 4,
+      "candidate": "random",
+      "expected": 0.17230993396513475,
+      "scores": {
+        "node.compareMany": 0.17230993396513475,
+        "node.compare": 0.17230993396513475,
+        "node.ssim": 0.17230993396513475,
+        "wasm.compareMany": 0.17230993396513475,
+        "wasm.compare": 0.17230993396513475,
+        "wasm.ssim": 0.17230993396513475,
+        "rust": 0.17230993396513475,
+        "blood.ssim": 0.17230993396513475,
+        "blood.compare": 0.17230993396513475,
+        "blood.compare_many": 0.17230993396513475
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1151,
+      "height": 1157,
+      "factor": 4,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1151,
+      "height": 1157,
+      "factor": 4,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 1151,
+      "height": 1157,
+      "factor": 4,
+      "candidate": "identity",
+      "expected": 0.17230993396513475,
+      "scores": {
+        "node.compareMany": 0.17230993396513475,
+        "node.compare": 0.17230993396513475,
+        "node.ssim": 0.17230993396513475,
+        "wasm.compareMany": 0.17230993396513475,
+        "wasm.compare": 0.17230993396513475,
+        "wasm.ssim": 0.17230993396513475,
+        "rust": 0.17230993396513475,
+        "blood.ssim": 0.17230993396513475,
+        "blood.compare": 0.17230993396513475,
+        "blood.compare_many": 0.17230993396513475
+      }
+    },
+    {
+      "id": "flat",
+      "width": 1151,
+      "height": 1157,
+      "factor": 4,
+      "candidate": "black",
+      "expected": 0.00009999000099991593,
+      "scores": {
+        "node.compareMany": 0.00009999000099991593,
+        "node.compare": 0.00009999000099991593,
+        "node.ssim": 0.00009999000099991593,
+        "wasm.compareMany": 0.00009999000099991593,
+        "wasm.compare": 0.00009999000099991593,
+        "wasm.ssim": 0.00009999000099991593,
+        "rust": 0.00009999000099991593,
+        "blood.ssim": 0.00009999000099991593,
+        "blood.compare": 0.00009999000099991593,
+        "blood.compare_many": 0.00009999000099991593
+      }
+    },
+    {
+      "id": "flat",
+      "width": 1151,
+      "height": 1157,
+      "factor": 4,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1152,
+      "height": 1167,
+      "factor": 5,
+      "candidate": "random",
+      "expected": 0.241575236446077,
+      "scores": {
+        "node.compareMany": 0.241575236446077,
+        "node.compare": 0.241575236446077,
+        "node.ssim": 0.241575236446077,
+        "wasm.compareMany": 0.241575236446077,
+        "wasm.compare": 0.241575236446077,
+        "wasm.ssim": 0.241575236446077,
+        "rust": 0.241575236446077,
+        "blood.ssim": 0.241575236446077,
+        "blood.compare": 0.241575236446077,
+        "blood.compare_many": 0.241575236446077
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1152,
+      "height": 1167,
+      "factor": 5,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1152,
+      "height": 1167,
+      "factor": 5,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 1152,
+      "height": 1167,
+      "factor": 5,
+      "candidate": "identity",
+      "expected": 0.241575236446077,
+      "scores": {
+        "node.compareMany": 0.241575236446077,
+        "node.compare": 0.241575236446077,
+        "node.ssim": 0.241575236446077,
+        "wasm.compareMany": 0.241575236446077,
+        "wasm.compare": 0.241575236446077,
+        "wasm.ssim": 0.241575236446077,
+        "rust": 0.241575236446077,
+        "blood.ssim": 0.241575236446077,
+        "blood.compare": 0.241575236446077,
+        "blood.compare_many": 0.241575236446077
+      }
+    },
+    {
+      "id": "flat",
+      "width": 1152,
+      "height": 1167,
+      "factor": 5,
+      "candidate": "black",
+      "expected": 0.00009999000099991555,
+      "scores": {
+        "node.compareMany": 0.00009999000099991555,
+        "node.compare": 0.00009999000099991555,
+        "node.ssim": 0.00009999000099991555,
+        "wasm.compareMany": 0.00009999000099991555,
+        "wasm.compare": 0.00009999000099991555,
+        "wasm.ssim": 0.00009999000099991555,
+        "rust": 0.00009999000099991555,
+        "blood.ssim": 0.00009999000099991555,
+        "blood.compare": 0.00009999000099991555,
+        "blood.compare_many": 0.00009999000099991555
+      }
+    },
+    {
+      "id": "flat",
+      "width": 1152,
+      "height": 1167,
+      "factor": 5,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1205,
+      "height": 1277,
+      "factor": 5,
+      "candidate": "random",
+      "expected": 0.24466880216938572,
+      "scores": {
+        "node.compareMany": 0.24466880216938572,
+        "node.compare": 0.24466880216938572,
+        "node.ssim": 0.24466880216938572,
+        "wasm.compareMany": 0.24466880216938572,
+        "wasm.compare": 0.24466880216938572,
+        "wasm.ssim": 0.24466880216938572,
+        "rust": 0.24466880216938572,
+        "blood.ssim": 0.24466880216938572,
+        "blood.compare": 0.24466880216938572,
+        "blood.compare_many": 0.24466880216938572
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1205,
+      "height": 1277,
+      "factor": 5,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1205,
+      "height": 1277,
+      "factor": 5,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 1205,
+      "height": 1277,
+      "factor": 5,
+      "candidate": "identity",
+      "expected": 0.24466880216938572,
+      "scores": {
+        "node.compareMany": 0.24466880216938572,
+        "node.compare": 0.24466880216938572,
+        "node.ssim": 0.24466880216938572,
+        "wasm.compareMany": 0.24466880216938572,
+        "wasm.compare": 0.24466880216938572,
+        "wasm.ssim": 0.24466880216938572,
+        "rust": 0.24466880216938572,
+        "blood.ssim": 0.24466880216938572,
+        "blood.compare": 0.24466880216938572,
+        "blood.compare_many": 0.24466880216938572
+      }
+    },
+    {
+      "id": "flat",
+      "width": 1205,
+      "height": 1277,
+      "factor": 5,
+      "candidate": "black",
+      "expected": 0.00009999000099991568,
+      "scores": {
+        "node.compareMany": 0.00009999000099991568,
+        "node.compare": 0.00009999000099991568,
+        "node.ssim": 0.00009999000099991568,
+        "wasm.compareMany": 0.00009999000099991568,
+        "wasm.compare": 0.00009999000099991568,
+        "wasm.ssim": 0.00009999000099991568,
+        "rust": 0.00009999000099991568,
+        "blood.ssim": 0.00009999000099991568,
+        "blood.compare": 0.00009999000099991568,
+        "blood.compare_many": 0.00009999000099991568
+      }
+    },
+    {
+      "id": "flat",
+      "width": 1205,
+      "height": 1277,
+      "factor": 5,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1411,
+      "height": 1409,
+      "factor": 6,
+      "candidate": "random",
+      "expected": 0.31296999545256904,
+      "scores": {
+        "node.compareMany": 0.31296999545256904,
+        "node.compare": 0.31296999545256904,
+        "node.ssim": 0.31296999545256904,
+        "wasm.compareMany": 0.31296999545256904,
+        "wasm.compare": 0.31296999545256904,
+        "wasm.ssim": 0.31296999545256904,
+        "rust": 0.31296999545256904,
+        "blood.ssim": 0.31296999545256904,
+        "blood.compare": 0.31296999545256904,
+        "blood.compare_many": 0.31296999545256904
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1411,
+      "height": 1409,
+      "factor": 6,
+      "candidate": "identity",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "noise",
+      "width": 1411,
+      "height": 1409,
+      "factor": 6,
+      "candidate": "alpha",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "reverse",
+      "width": 1411,
+      "height": 1409,
+      "factor": 6,
+      "candidate": "identity",
+      "expected": 0.31296999545256904,
+      "scores": {
+        "node.compareMany": 0.31296999545256904,
+        "node.compare": 0.31296999545256904,
+        "node.ssim": 0.31296999545256904,
+        "wasm.compareMany": 0.31296999545256904,
+        "wasm.compare": 0.31296999545256904,
+        "wasm.ssim": 0.31296999545256904,
+        "rust": 0.31296999545256904,
+        "blood.ssim": 0.31296999545256904,
+        "blood.compare": 0.31296999545256904,
+        "blood.compare_many": 0.31296999545256904
+      }
+    },
+    {
+      "id": "flat",
+      "width": 1411,
+      "height": 1409,
+      "factor": 6,
+      "candidate": "black",
+      "expected": 0.00009999000099991557,
+      "scores": {
+        "node.compareMany": 0.00009999000099991557,
+        "node.compare": 0.00009999000099991557,
+        "node.ssim": 0.00009999000099991557,
+        "wasm.compareMany": 0.00009999000099991557,
+        "wasm.compare": 0.00009999000099991557,
+        "wasm.ssim": 0.00009999000099991557,
+        "rust": 0.00009999000099991557,
+        "blood.ssim": 0.00009999000099991557,
+        "blood.compare": 0.00009999000099991557,
+        "blood.compare_many": 0.00009999000099991557
+      }
+    },
+    {
+      "id": "flat",
+      "width": 1411,
+      "height": 1409,
+      "factor": 6,
+      "candidate": "white",
+      "expected": 1,
+      "scores": {
+        "node.compareMany": 1,
+        "node.compare": 1,
+        "node.ssim": 1,
+        "wasm.compareMany": 1,
+        "wasm.compare": 1,
+        "wasm.ssim": 1,
+        "rust": 1,
+        "blood.ssim": 1,
+        "blood.compare": 1,
+        "blood.compare_many": 1
+      }
+    },
+    {
+      "id": "inverted",
+      "width": 11,
+      "height": 11,
+      "factor": 1,
+      "candidate": "negative",
+      "expected": -0.9964064683569569,
+      "scores": {
+        "node.compareMany": -0.9964064683569569,
+        "node.compare": -0.9964064683569569,
+        "node.ssim": -0.9964064683569569,
+        "wasm.compareMany": -0.9964064683569569,
+        "wasm.compare": -0.9964064683569569,
+        "wasm.ssim": -0.9964064683569569,
+        "rust": -0.9964064683569569,
+        "blood.ssim": -0.9964064683569569,
+        "blood.compare": -0.9964064683569569,
+        "blood.compare_many": -0.9964064683569569
+      }
+    },
+    {
+      "id": "low-variance",
+      "width": 11,
+      "height": 11,
+      "factor": 1,
+      "candidate": "white",
+      "expected": 0.9988776385756004,
+      "scores": {
+        "node.compareMany": 0.9988776385756004,
+        "node.compare": 0.9988776385756004,
+        "node.ssim": 0.9988776385756004,
+        "wasm.compareMany": 0.9988776385756004,
+        "wasm.compare": 0.9988776385756004,
+        "wasm.ssim": 0.9988776385756004,
+        "rust": 0.9988776385756004,
+        "blood.ssim": 0.9988776385756004,
+        "blood.compare": 0.9988776385756004,
+        "blood.compare_many": 0.9988776385756004
+      }
+    }
+  ],
+  "nativeSha256": "388d7d1d00788ffc76a2fefc7391d43dc68d9c0a6e7be41fa58a35daa3f593a1",
+  "bloodHostSha256": "5e6934686105717b44641499b43c9356b3014dbdd746f8a6bc4d10f30deb1d1b",
+  "luminance": {
+    "rgbVectors": 16777216,
+    "mismatches": 0,
+    "nativeMismatches": 0,
+    "downsampledPixelsVerified": 930969
+  }
+}

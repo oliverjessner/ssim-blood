@@ -1,0 +1,6 @@
+namespace ssimb
+
+@export("ssim_run")
+pub fn run(rgba: [u8], mut work: [f64], width: u32, height: u32, prepare: u32) -> f64 {
+    ssim.kernel.run(rgba, mut work, width, height, prepare)
+}

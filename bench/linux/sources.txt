@@ -1,0 +1,8 @@
+14159c607ad9762133db41e479dafecde1d6a5fe715a8d65d292a3262e4b6bed https://deb.debian.org/debian/dists/trixie/main/installer-amd64/20250803+deb13u8/images/netboot/debian-installer/amd64/linux
+598a3fd92bdafc34cd81196b2952ad36e910e47a4ecf162f8ce5e8e262598e53 https://deb.debian.org/debian/pool/main/b/busybox/busybox-static_1.37.0-6+b9_amd64.deb
+3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150 https://deb.debian.org/debian/pool/main/g/gcc-14/libgcc-s1_14.2.0-19_amd64.deb
+ab1fa05837aa7a92aae748fd07a18a35f7d18bb4a71c4724fe2bbf0e32089de0 https://deb.debian.org/debian/pool/main/g/gcc-14/libstdc++6_14.2.0-19_amd64.deb
+b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf https://deb.debian.org/debian/pool/main/g/glibc/libc6_2.41-12+deb13u5_amd64.deb
+858f4d477cc39324f3c6582cdebcf38928fb385bb17b40518c77a7dccd296428 https://deb.debian.org/debian/pool/main/g/glibc/libc6-dev_2.41-12+deb13u5_amd64.deb
+e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17 https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.xz
+a849a418d0f27e69573e41763c395e924a0b98c16fcdc55599c1c79c27c1c777 https://static.rust-lang.org/dist/2026-01-22/rust-std-1.93.0-x86_64-unknown-linux-gnu.tar.xz

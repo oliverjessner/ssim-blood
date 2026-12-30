@@ -1,0 +1,145 @@
+{
+  "npm": "11.21.3",
+  "nodeVersion": "v26.15.1",
+  "host": "darwin-arm64.node",
+  "reference": {
+    "package": "ssim.js",
+    "version": "5.0.1",
+    "packed": 77375,
+    "installed": 321356,
+    "sha256": "6d4172af6869eb208c980dd6ade63b1edf7af6421f858bf907ae02dcbe30880d",
+    "files": [
+      "CHANGELOG.md",
+      "CLA.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "LICENSES/LIVE Images Database",
+      "LICENSES/Subjective quality assessment - IVC database",
+      "LICENSES/Wang et al SSIM",
+      "LICENSES/bezkrovny",
+      "LICENSES/cell2csv",
+      "LICENSES/obartra-ssim",
+      "LICENSES/rhys-e",
+      "README.md",
+      "dist/browser.d.mts",
+      "dist/browser.d.ts",
+      "dist/browser.js",
+      "dist/browser.js.map",
+      "dist/browser.mjs",
+      "dist/browser.mjs.map",
+      "dist/defaults.d.ts",
+      "dist/defaults.js",
+      "dist/defaults.js.map",
+      "dist/gaussian.d.ts",
+      "dist/gaussian.js",
+      "dist/gaussian.js.map",
+      "dist/gaussianSymmetric.d.ts",
+      "dist/gaussianSymmetric.js",
+      "dist/gaussianSymmetric.js.map",
+      "dist/index.d.mts",
+      "dist/index.d.ts",
+      "dist/index.js",
+      "dist/index.js.map",
+      "dist/index.mjs",
+      "dist/index.mjs.map",
+      "dist/options.d.ts",
+      "dist/options.js",
+      "dist/options.js.map",
+      "dist/pixels.d.ts",
+      "dist/pixels.js",
+      "dist/pixels.js.map",
+      "dist/prepare.d.ts",
+      "dist/prepare.js",
+      "dist/prepare.js.map",
+      "dist/referenceSsim.d.ts",
+      "dist/referenceSsim.js",
+      "dist/referenceSsim.js.map",
+      "dist/result.d.ts",
+      "dist/result.js",
+      "dist/result.js.map",
+      "dist/ssim.web.js",
+      "dist/ssim.web.js.map",
+      "dist/types.d.ts",
+      "dist/types.js",
+      "dist/types.js.map",
+      "dist/weberSsim.d.ts",
+      "dist/weberSsim.js",
+      "dist/weberSsim.js.map",
+      "package.json",
+      "src/browser.ts",
+      "src/defaults.ts",
+      "src/gaussian.ts",
+      "src/gaussianSymmetric.ts",
+      "src/index.ts",
+      "src/options.ts",
+      "src/pixels.ts",
+      "src/prepare.ts",
+      "src/referenceSsim.ts",
+      "src/result.ts",
+      "src/types.ts",
+      "src/weberSsim.ts"
+    ],
+    "dependencies": 0,
+    "esmCode": 20262
+  },
+  "node": {
+    "package": "@oliverj/ssim-blood",
+    "version": "0.1.0",
+    "packed": 24107,
+    "installed": 77148,
+    "sha256": "68f8d83b33f0dcbfe2b33a2d7483b357cebd107f49b407a2c3046e72c2710248",
+    "files": [
+      "README.md",
+      "api.js",
+      "darwin-arm64.node",
+      "index.d.ts",
+      "index.js",
+      "linux-x64.node",
+      "package.json"
+    ],
+    "dependencies": 0,
+    "requiredBytes": {
+      "darwin-arm64.node": 54401,
+      "linux-x64.node": 23809
+    },
+    "artifacts": {
+      "darwin-arm64.node": {
+        "bytes": 51232,
+        "sha256": "388d7d1d00788ffc76a2fefc7391d43dc68d9c0a6e7be41fa58a35daa3f593a1"
+      },
+      "linux-x64.node": {
+        "bytes": 20640,
+        "sha256": "47370b802c20c3461eeab5e173bcf799383d5d4d04dd7ab715b02fb096b6335e"
+      }
+    },
+    "smokeTest": true,
+    "typesChecked": true
+  },
+  "wasm": {
+    "package": "@oliverj/ssim-wasm",
+    "version": "0.1.0",
+    "packed": 4832,
+    "installed": 9375,
+    "sha256": "6dda506498577fea121895d518a1d2881c24b71b18a1d79627bfee91fb5d5511",
+    "files": [
+      "README.md",
+      "api.js",
+      "index.d.ts",
+      "index.js",
+      "package.json",
+      "ssim.wasm"
+    ],
+    "dependencies": 0,
+    "requiredBytes": {
+      "ssim.wasm": 7380
+    },
+    "artifacts": {
+      "ssim.wasm": {
+        "bytes": 3362,
+        "sha256": "5d28d91212455755881f9eb2349bfdc83ed6d9f52ec020fa5096205f96fed6e5"
+      }
+    },
+    "smokeTest": true,
+    "typesChecked": true
+  }
+}

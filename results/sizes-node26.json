@@ -1,0 +1,33 @@
+{
+  "esbuild": "0.28.2",
+  "node": "v26.15.1",
+  "zlib": "1.2.12",
+  "archive": {
+    "bytes": 9231,
+    "gzip": 4019,
+    "brotli": 3525
+  },
+  "reference": {
+    "bytes": 9231,
+    "gzip": 3950,
+    "brotli": 3525,
+    "sha256": "c52d6dfc1fb45368adbace8294d81c65bd0559e2efd0a21f6a6479c2d1b05e53"
+  },
+  "loader": {
+    "bytes": 2049,
+    "gzip": 1044,
+    "brotli": 953,
+    "sha256": "1b3c17d46a56e27cd764291c0ceb8351bd659f29b50ee2ab15800b3de440fc06"
+  },
+  "wasm": {
+    "bytes": 3362,
+    "gzip": 2016,
+    "brotli": 1873,
+    "sha256": "5d28d91212455755881f9eb2349bfdc83ed6d9f52ec020fa5096205f96fed6e5"
+  },
+  "total": {
+    "bytes": 5411,
+    "gzip": 3060,
+    "brotli": 2826
+  }
+}

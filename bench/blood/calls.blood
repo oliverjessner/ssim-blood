@@ -1,0 +1,28 @@
+namespace series.calls
+
+// The diagnostic subtracts a raw kernel call from a public Blood call.
+// Both loops use the same validated, resident images and preallocated output.
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed, ssim.Error } {
+    let bytes = std.sys.Stdio.read_all_bytes(1024)?
+    let input = bytes.view_of()
+    let a = ssim.Image { width: 11, height: 11, data: input[0..484] }
+    let b = ssim.Image { width: 11, height: 11, data: input[484..968] }
+    let reference = ssim.prepare(a)?
+    let expected = reference.compare(b)?
+    let work = Vec.filled<f64>(ssim.kernel.words(11, 11), 0.0)
+    if ssim.kernel.run(a.data, mut work, 11, 11, 1) != 0.0 { fail ssim.Error.InvalidResult }
+    let scores = Vec.filled<f64>(8192, 0.0)
+    for method in input[968..input.len] {
+        let start = std.perf.now_ns()
+        if method == 49 {
+            for i in 0u64..8192 { scores[i] = reference.compare(b)? }
+        } else {
+            for i in 0u64..8192 { scores[i] = ssim.kernel.run(b.data, mut work, 11, 11, 0) }
+        }
+        let ns = std.perf.now_ns() - start
+        for score in scores {
+            if score != expected { fail ssim.Error.InvalidResult }
+        }
+        std.sys.Stdio.write_out("[$ns,$expected]\n")?
+    }
+}

@@ -1,0 +1,11 @@
+.local/
+node_modules/
+**/target/
+bench/data/data/
+bench/data/astronaut.png
+*.node
+*.wasm
+*.tgz
+.DS_Store
+/node/api.js
+/wasm/api.js

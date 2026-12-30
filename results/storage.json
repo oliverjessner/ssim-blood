@@ -1,0 +1,2723 @@
+{
+  "node": "v26.15.1",
+  "platform": "darwin",
+  "arch": "arm64",
+  "units": "Process high-water RSS (KiB). Separate Node processes, two distinct inputs each. Wasm runs in Node.",
+  "allocations": "JS counts explicit Float64Array buffers and Wasm instance/growth bytes. Rust arrays are [allocation requests,requested bytes] on the calling thread. Excludes JS object counts and foreign runtime allocations.",
+  "rows": [
+    {
+      "host": "node",
+      "id": "photo",
+      "count": 1,
+      "before": 48880,
+      "prepared": 51008,
+      "peak": 53024,
+      "outputBytes": 8,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 4194560,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 8,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9968949905374929,
+      "scores": [
+        0.9968949905374929
+      ]
+    },
+    {
+      "host": "node",
+      "id": "photo",
+      "count": 2,
+      "before": 48912,
+      "prepared": 51040,
+      "peak": 53056,
+      "outputBytes": 16,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 4194560,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 16,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9968949905374929,
+      "scores": [
+        0.9968949905374929,
+        0.9968949905374929
+      ]
+    },
+    {
+      "host": "node",
+      "id": "photo",
+      "count": 4,
+      "before": 48800,
+      "prepared": 50912,
+      "peak": 52960,
+      "outputBytes": 32,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 4194560,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 32,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9968949905374929,
+      "scores": [
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929
+      ]
+    },
+    {
+      "host": "node",
+      "id": "photo",
+      "count": 8,
+      "before": 49120,
+      "prepared": 51248,
+      "peak": 53264,
+      "outputBytes": 64,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 4194560,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 64,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9968949905374929,
+      "scores": [
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929
+      ]
+    },
+    {
+      "host": "node",
+      "id": "photo",
+      "count": 16,
+      "before": 48912,
+      "prepared": 51072,
+      "peak": 53088,
+      "outputBytes": 128,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 4194560,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 128,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9968949905374929,
+      "scores": [
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929
+      ]
+    },
+    {
+      "host": "node",
+      "id": "photo",
+      "count": 32,
+      "before": 48976,
+      "prepared": 51104,
+      "peak": 53120,
+      "outputBytes": 256,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 4194560,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 256,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9968949905374929,
+      "scores": [
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "photo",
+      "count": 1,
+      "before": 48848,
+      "prepared": 55312,
+      "peak": 57344,
+      "outputBytes": 8,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 5308416
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 8,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9968949905374929,
+      "scores": [
+        0.9968949905374929
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "photo",
+      "count": 2,
+      "before": 48848,
+      "prepared": 54832,
+      "peak": 56864,
+      "outputBytes": 16,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 5308416
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 16,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9968949905374929,
+      "scores": [
+        0.9968949905374929,
+        0.9968949905374929
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "photo",
+      "count": 4,
+      "before": 49152,
+      "prepared": 55280,
+      "peak": 57312,
+      "outputBytes": 32,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 5308416
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 32,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9968949905374929,
+      "scores": [
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "photo",
+      "count": 8,
+      "before": 48992,
+      "prepared": 55152,
+      "peak": 57184,
+      "outputBytes": 64,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 5308416
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 64,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9968949905374929,
+      "scores": [
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "photo",
+      "count": 16,
+      "before": 49376,
+      "prepared": 55568,
+      "peak": 57600,
+      "outputBytes": 128,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 5308416
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 128,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9968949905374929,
+      "scores": [
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "photo",
+      "count": 32,
+      "before": 48976,
+      "prepared": 55216,
+      "peak": 57232,
+      "outputBytes": 256,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 5308416
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 256,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9968949905374929,
+      "scores": [
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929,
+        0.9968949905374929
+      ]
+    },
+    {
+      "host": "node",
+      "id": "ui",
+      "count": 1,
+      "before": 63296,
+      "prepared": 67424,
+      "peak": 71440,
+      "outputBytes": 8,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 8294656,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 8,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9993775851479428,
+      "scores": [
+        0.9993775851479428
+      ]
+    },
+    {
+      "host": "node",
+      "id": "ui",
+      "count": 2,
+      "before": 63024,
+      "prepared": 67184,
+      "peak": 71200,
+      "outputBytes": 16,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 8294656,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 16,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9993775851479428,
+      "scores": [
+        0.9993775851479428,
+        0.9993775851479428
+      ]
+    },
+    {
+      "host": "node",
+      "id": "ui",
+      "count": 4,
+      "before": 62928,
+      "prepared": 67056,
+      "peak": 71072,
+      "outputBytes": 32,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 8294656,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 32,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9993775851479428,
+      "scores": [
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428
+      ]
+    },
+    {
+      "host": "node",
+      "id": "ui",
+      "count": 8,
+      "before": 62912,
+      "prepared": 67040,
+      "peak": 71056,
+      "outputBytes": 64,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 8294656,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 64,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9993775851479428,
+      "scores": [
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428
+      ]
+    },
+    {
+      "host": "node",
+      "id": "ui",
+      "count": 16,
+      "before": 63104,
+      "prepared": 67232,
+      "peak": 71248,
+      "outputBytes": 128,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 8294656,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 128,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9993775851479428,
+      "scores": [
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428
+      ]
+    },
+    {
+      "host": "node",
+      "id": "ui",
+      "count": 32,
+      "before": 63136,
+      "prepared": 67264,
+      "peak": 71280,
+      "outputBytes": 256,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 8294656,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 256,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9993775851479428,
+      "scores": [
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "ui",
+      "count": 1,
+      "before": 63056,
+      "prepared": 78240,
+      "peak": 82256,
+      "outputBytes": 8,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 16646144
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 8,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9993775851479428,
+      "scores": [
+        0.9993775851479428
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "ui",
+      "count": 2,
+      "before": 63648,
+      "prepared": 78784,
+      "peak": 82816,
+      "outputBytes": 16,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 16646144
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 16,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9993775851479428,
+      "scores": [
+        0.9993775851479428,
+        0.9993775851479428
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "ui",
+      "count": 4,
+      "before": 63776,
+      "prepared": 79008,
+      "peak": 83056,
+      "outputBytes": 32,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 16646144
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 32,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9993775851479428,
+      "scores": [
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "ui",
+      "count": 8,
+      "before": 63536,
+      "prepared": 78768,
+      "peak": 82784,
+      "outputBytes": 64,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 16646144
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 64,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9993775851479428,
+      "scores": [
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "ui",
+      "count": 16,
+      "before": 63136,
+      "prepared": 78368,
+      "peak": 82384,
+      "outputBytes": 128,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 16646144
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 128,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9993775851479428,
+      "scores": [
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "ui",
+      "count": 32,
+      "before": 63136,
+      "prepared": 78320,
+      "peak": 82336,
+      "outputBytes": 256,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 16646144
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 256,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9993775851479428,
+      "scores": [
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428,
+        0.9993775851479428
+      ]
+    },
+    {
+      "host": "node",
+      "id": "tiles",
+      "count": 1,
+      "before": 51920,
+      "prepared": 54048,
+      "peak": 56064,
+      "outputBytes": 8,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 4163840,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 8,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.994073861320839,
+      "scores": [
+        0.994073861320839
+      ]
+    },
+    {
+      "host": "node",
+      "id": "tiles",
+      "count": 2,
+      "before": 51600,
+      "prepared": 53744,
+      "peak": 55760,
+      "outputBytes": 16,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 4163840,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 16,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.994073861320839,
+      "scores": [
+        0.994073861320839,
+        0.994073861320839
+      ]
+    },
+    {
+      "host": "node",
+      "id": "tiles",
+      "count": 4,
+      "before": 51616,
+      "prepared": 53760,
+      "peak": 55776,
+      "outputBytes": 32,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 4163840,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 32,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.994073861320839,
+      "scores": [
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839
+      ]
+    },
+    {
+      "host": "node",
+      "id": "tiles",
+      "count": 8,
+      "before": 51936,
+      "prepared": 54064,
+      "peak": 56080,
+      "outputBytes": 64,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 4163840,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 64,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.994073861320839,
+      "scores": [
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839
+      ]
+    },
+    {
+      "host": "node",
+      "id": "tiles",
+      "count": 16,
+      "before": 51568,
+      "prepared": 53696,
+      "peak": 55712,
+      "outputBytes": 128,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 4163840,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 128,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.994073861320839,
+      "scores": [
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839
+      ]
+    },
+    {
+      "host": "node",
+      "id": "tiles",
+      "count": 32,
+      "before": 51328,
+      "prepared": 53472,
+      "peak": 55488,
+      "outputBytes": 256,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 4163840,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 256,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.994073861320839,
+      "scores": [
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "tiles",
+      "count": 1,
+      "before": 51584,
+      "prepared": 58976,
+      "peak": 61024,
+      "outputBytes": 8,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 6553600
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 8,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.994073861320839,
+      "scores": [
+        0.994073861320839
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "tiles",
+      "count": 2,
+      "before": 51584,
+      "prepared": 59136,
+      "peak": 61184,
+      "outputBytes": 16,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 6553600
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 16,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.994073861320839,
+      "scores": [
+        0.994073861320839,
+        0.994073861320839
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "tiles",
+      "count": 4,
+      "before": 51696,
+      "prepared": 58928,
+      "peak": 60960,
+      "outputBytes": 32,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 6553600
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 32,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.994073861320839,
+      "scores": [
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "tiles",
+      "count": 8,
+      "before": 51840,
+      "prepared": 59184,
+      "peak": 61248,
+      "outputBytes": 64,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 6553600
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 64,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.994073861320839,
+      "scores": [
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "tiles",
+      "count": 16,
+      "before": 51440,
+      "prepared": 58752,
+      "peak": 60784,
+      "outputBytes": 128,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 6553600
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 128,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.994073861320839,
+      "scores": [
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "tiles",
+      "count": 32,
+      "before": 51504,
+      "prepared": 58832,
+      "peak": 60880,
+      "outputBytes": 256,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 6553600
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 256,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.994073861320839,
+      "scores": [
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839,
+        0.994073861320839
+      ]
+    },
+    {
+      "host": "node",
+      "id": "rings",
+      "count": 1,
+      "before": 112032,
+      "prepared": 116368,
+      "peak": 120384,
+      "outputBytes": 8,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 8294656,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 8,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9999782622013883,
+      "scores": [
+        0.9999782622013883
+      ]
+    },
+    {
+      "host": "node",
+      "id": "rings",
+      "count": 2,
+      "before": 112160,
+      "prepared": 116480,
+      "peak": 120496,
+      "outputBytes": 16,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 8294656,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 16,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9999782622013883,
+      "scores": [
+        0.9999782622013883,
+        0.9999782622013883
+      ]
+    },
+    {
+      "host": "node",
+      "id": "rings",
+      "count": 4,
+      "before": 111712,
+      "prepared": 116016,
+      "peak": 120032,
+      "outputBytes": 32,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 8294656,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 32,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9999782622013883,
+      "scores": [
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883
+      ]
+    },
+    {
+      "host": "node",
+      "id": "rings",
+      "count": 8,
+      "before": 111584,
+      "prepared": 115920,
+      "peak": 119936,
+      "outputBytes": 64,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 8294656,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 64,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9999782622013883,
+      "scores": [
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883
+      ]
+    },
+    {
+      "host": "node",
+      "id": "rings",
+      "count": 16,
+      "before": 111632,
+      "prepared": 115968,
+      "peak": 120016,
+      "outputBytes": 128,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 8294656,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 128,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9999782622013883,
+      "scores": [
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883
+      ]
+    },
+    {
+      "host": "node",
+      "id": "rings",
+      "count": 32,
+      "before": 111712,
+      "prepared": 116016,
+      "peak": 120640,
+      "outputBytes": 256,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 1,
+          "bytes": 8294656,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 256,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9999782622013883,
+      "scores": [
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "rings",
+      "count": 1,
+      "before": 111888,
+      "prepared": 151632,
+      "peak": 155648,
+      "outputBytes": 8,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 41484288
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 8,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9999782622013883,
+      "scores": [
+        0.9999782622013883
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "rings",
+      "count": 2,
+      "before": 112192,
+      "prepared": 151728,
+      "peak": 155760,
+      "outputBytes": 16,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 41484288
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 16,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9999782622013883,
+      "scores": [
+        0.9999782622013883,
+        0.9999782622013883
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "rings",
+      "count": 4,
+      "before": 111936,
+      "prepared": 151504,
+      "peak": 155552,
+      "outputBytes": 32,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 41484288
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 32,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9999782622013883,
+      "scores": [
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "rings",
+      "count": 8,
+      "before": 112032,
+      "prepared": 151792,
+      "peak": 155840,
+      "outputBytes": 64,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 41484288
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 64,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9999782622013883,
+      "scores": [
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "rings",
+      "count": 16,
+      "before": 112240,
+      "prepared": 151968,
+      "peak": 156000,
+      "outputBytes": 128,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 41484288
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 128,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9999782622013883,
+      "scores": [
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883
+      ]
+    },
+    {
+      "host": "wasm",
+      "id": "rings",
+      "count": 32,
+      "before": 112016,
+      "prepared": 151664,
+      "peak": 155728,
+      "outputBytes": 256,
+      "allocations": {
+        "prepare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 1,
+          "initialBytes": 1114112,
+          "grows": 1,
+          "growthBytes": 41484288
+        },
+        "compare": {
+          "float64Arrays": 0,
+          "bytes": 0,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        },
+        "compareMany": {
+          "float64Arrays": 1,
+          "bytes": 256,
+          "wasmInstances": 0,
+          "initialBytes": 0,
+          "grows": 0,
+          "growthBytes": 0
+        }
+      },
+      "single": 0.9999782622013883,
+      "scores": [
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883,
+        0.9999782622013883
+      ]
+    }
+  ],
+  "rust": [
+    {
+      "id": "photo",
+      "count": 1,
+      "prepare": [
+        1,
+        4194560
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        8
+      ]
+    },
+    {
+      "id": "photo",
+      "count": 2,
+      "prepare": [
+        1,
+        4194560
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        16
+      ]
+    },
+    {
+      "id": "photo",
+      "count": 4,
+      "prepare": [
+        1,
+        4194560
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        32
+      ]
+    },
+    {
+      "id": "photo",
+      "count": 8,
+      "prepare": [
+        1,
+        4194560
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        64
+      ]
+    },
+    {
+      "id": "photo",
+      "count": 16,
+      "prepare": [
+        1,
+        4194560
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        128
+      ]
+    },
+    {
+      "id": "photo",
+      "count": 32,
+      "prepare": [
+        1,
+        4194560
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        256
+      ]
+    },
+    {
+      "id": "ui",
+      "count": 1,
+      "prepare": [
+        1,
+        8294656
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        8
+      ]
+    },
+    {
+      "id": "ui",
+      "count": 2,
+      "prepare": [
+        1,
+        8294656
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        16
+      ]
+    },
+    {
+      "id": "ui",
+      "count": 4,
+      "prepare": [
+        1,
+        8294656
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        32
+      ]
+    },
+    {
+      "id": "ui",
+      "count": 8,
+      "prepare": [
+        1,
+        8294656
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        64
+      ]
+    },
+    {
+      "id": "ui",
+      "count": 16,
+      "prepare": [
+        1,
+        8294656
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        128
+      ]
+    },
+    {
+      "id": "ui",
+      "count": 32,
+      "prepare": [
+        1,
+        8294656
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        256
+      ]
+    },
+    {
+      "id": "tiles",
+      "count": 1,
+      "prepare": [
+        1,
+        4163840
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        8
+      ]
+    },
+    {
+      "id": "tiles",
+      "count": 2,
+      "prepare": [
+        1,
+        4163840
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        16
+      ]
+    },
+    {
+      "id": "tiles",
+      "count": 4,
+      "prepare": [
+        1,
+        4163840
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        32
+      ]
+    },
+    {
+      "id": "tiles",
+      "count": 8,
+      "prepare": [
+        1,
+        4163840
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        64
+      ]
+    },
+    {
+      "id": "tiles",
+      "count": 16,
+      "prepare": [
+        1,
+        4163840
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        128
+      ]
+    },
+    {
+      "id": "tiles",
+      "count": 32,
+      "prepare": [
+        1,
+        4163840
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        256
+      ]
+    },
+    {
+      "id": "rings",
+      "count": 1,
+      "prepare": [
+        1,
+        8294656
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        8
+      ]
+    },
+    {
+      "id": "rings",
+      "count": 2,
+      "prepare": [
+        1,
+        8294656
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        16
+      ]
+    },
+    {
+      "id": "rings",
+      "count": 4,
+      "prepare": [
+        1,
+        8294656
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        32
+      ]
+    },
+    {
+      "id": "rings",
+      "count": 8,
+      "prepare": [
+        1,
+        8294656
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        64
+      ]
+    },
+    {
+      "id": "rings",
+      "count": 16,
+      "prepare": [
+        1,
+        8294656
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        128
+      ]
+    },
+    {
+      "id": "rings",
+      "count": 32,
+      "prepare": [
+        1,
+        8294656
+      ],
+      "compare": [
+        0,
+        0
+      ],
+      "compareMany": [
+        1,
+        256
+      ]
+    }
+  ]
+}

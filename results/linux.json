@@ -1,0 +1,117 @@
+{
+  "scope": "Emulated Linux x64 Node-API smoke test only, without timings",
+  "emulator": "QEMU emulator version 11.1.0",
+  "reference": "ssim.js@5.0.1",
+  "blood": "0.0.28",
+  "cpu": "x86-64-v3",
+  "opt": "s",
+  "lto": "off",
+  "artifactSha256": {
+    "index.js": "a5e72aa14cd9c6fd2fbcde70d1b4295a771a32a86ddf6a321554ebd1b7c4a0d4",
+    "api.js": "f97d1e9e1a9ca6e663fc45328d3097e94a4309e381536c5106cc46ffb9a476f6",
+    "linux-x64.node": "47370b802c20c3461eeab5e173bcf799383d5d4d04dd7ab715b02fb096b6335e",
+    "node.tgz": "68f8d83b33f0dcbfe2b33a2d7483b357cebd107f49b407a2c3046e72c2710248"
+  },
+  "addonBytes": 20640,
+  "glibcImports": [
+    "GLIBC_2.2.5",
+    "GLIBC_2.14",
+    "GLIBC_2.16",
+    "GLIBC_2.33"
+  ],
+  "instructions": {
+    "vpmulld": 3,
+    "vaddpd": 2,
+    "vmulpd": 3
+  },
+  "positive": {
+    "cpu": "max",
+    "platform": "linux",
+    "arch": "x64",
+    "kernel": "6.12.117+deb13-amd64",
+    "node": "v24.24.0",
+    "glibc": "2.41",
+    "avx2": true,
+    "guards": {
+      "nativeRejections": 5
+    },
+    "variants": [
+      {
+        "opt": "s",
+        "rejections": 122,
+        "checks": [
+          {
+            "width": 11,
+            "height": 11,
+            "actual": 0.9946393993096048,
+            "expected": 0.9946393993096048
+          },
+          {
+            "width": 13,
+            "height": 17,
+            "actual": 0.9853590304625629,
+            "expected": 0.9853590304625629
+          },
+          {
+            "width": 385,
+            "height": 384,
+            "actual": 0.10234710017595033,
+            "expected": 0.10234710017595033
+          },
+          {
+            "width": 641,
+            "height": 644,
+            "actual": 0.22167506208917118,
+            "expected": 0.22167506208917118
+          },
+          {
+            "width": 901,
+            "height": 899,
+            "actual": 0.2593676464148959,
+            "expected": 0.2593676464148959
+          },
+          {
+            "width": 1153,
+            "height": 1152,
+            "actual": 0.6871645621127505,
+            "expected": 0.6871645621127505
+          }
+        ]
+      }
+    ],
+    "consumers": {
+      "expected": [
+        0.00009999000099990003,
+        1,
+        0.10477397366471293,
+        0.000005324228396132562
+      ],
+      "node": [
+        0.00009999000099990003,
+        1,
+        0.10477397366471293,
+        0.000005324228396132562
+      ]
+    }
+  },
+  "negative": {
+    "cpu": "max,-avx2",
+    "platform": "linux",
+    "arch": "x64",
+    "kernel": "6.12.117+deb13-amd64",
+    "node": "v24.24.0",
+    "glibc": "2.41",
+    "avx2": false,
+    "rejectedWithoutAVX2": true
+  },
+  "maxAbsError": 0,
+  "bitExact": 6,
+  "nonFinite": 0,
+  "parity": {
+    "node": {
+      "bitExact": 4,
+      "maxAbsError": 0,
+      "nonFinite": 0
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "rgbVectors": 16777216,
+  "lumaMismatches": 0,
+  "additionalPairs": 84,
+  "checksAgainstExtraPairs": 336,
+  "rustChecks": 32,
+  "maxError": 0
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@oliverj/ssim-blood",
+  "version": "0.1.0",
+  "description": "Gaussian SSIM for RGBA8 images using Node-API and Blood",
+  "type": "module",
+  "exports": {".": {"types": "./index.d.ts", "import": "./index.js"}},
+  "types": "./index.d.ts",
+  "engines": {"node": ">=22.14"},
+  "os": ["darwin", "linux"],
+  "cpu": ["arm64", "x64"],
+  "files": ["api.js", "index.js", "index.d.ts", "darwin-arm64.node", "linux-x64.node"]
+}

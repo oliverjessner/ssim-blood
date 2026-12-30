@@ -1,0 +1,50 @@
+namespace ssim
+
+// Tightly packed, borrowed RGBA8. Alpha is ignored.
+pub struct Image { data: [u8], width: u32, height: u32 }
+
+pub enum Error { Dimensions, Length, Mismatch, InvalidResult }
+
+// Owns all eight planes. No input bytes are retained.
+pub struct Prepared {
+    priv planes: Vec<f64>
+    priv width: u32
+    priv height: u32
+}
+
+priv fn check_length(image: Image) fails { Error } {
+    if image.data.len != 4 * image.width.to_u64() * image.height.to_u64() {
+        fail .Length
+    }
+}
+
+pub fn prepare(image: Image) -> Prepared fails { Error } {
+    let w = image.width.to_u64()
+    let h = image.height.to_u64()
+    if w < 11 || h < 11 || w > 16384 || h > 16384 { fail .Dimensions }
+    check_length(image)?
+    let planes = std.Vec.filled<f64>(ssim.kernel.words(w, h), 0.0)
+    if ssim.kernel.run(image.data, mut planes, image.width, image.height, 1) != 0.0 {
+        fail .InvalidResult
+    }
+    Prepared { planes: move planes, width: image.width, height: image.height }
+}
+
+pub fn Prepared.compare(mut refdata: Prepared, image: Image) -> f64 fails { Error } {
+    if image.width != refdata.width || image.height != refdata.height { fail .Mismatch }
+    check_length(image)?
+    let score = ssim.kernel.run(image.data, mut refdata.planes, refdata.width, refdata.height, 0)
+    if !(score >= -2.0 && score <= 2.0) { fail .InvalidResult }
+    score
+}
+
+pub fn Prepared.compare_many(mut refdata: Prepared, images: [Image]) -> Vec<f64> fails { Error } {
+    let scores = std.Vec.with_capacity<f64>(images.len)
+    for image in images { scores.push(refdata.compare(image)?) }
+    move scores
+}
+
+pub fn ssim(original: Image, variant: Image) -> f64 fails { Error } {
+    let reference = prepare(original)?
+    reference.compare(variant)?
+}

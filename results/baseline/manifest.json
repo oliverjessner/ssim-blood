@@ -1,0 +1,296 @@
+{
+  "versions": "Version: ImageMagick 7.1.2-31 Q16-HDRI aarch64 8309dc92a:20260903 https://imagemagick.org",
+  "codecs": [
+    "JPEG* JPEG      rw-   Joint Photographic Experts Group JFIF format (libjpeg-turbo 3.2.0)",
+    "PNG* PNG       rw-   Portable Network Graphics (libpng 1.6.58,1.6.59)",
+    "WEBP* WEBP      rw+   WebP Image Format (libwebp 1.6.0 [0210])"
+  ],
+  "images": [
+    {
+      "id": "photo",
+      "width": 512,
+      "height": 512,
+      "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.24.0/skimage/data/astronaut.png",
+      "credit": "NASA Great Images, Eileen Collins. Public domain per scikit-image.",
+      "reference": "https://scikit-image.org/docs/0.24.x/api/skimage.data.html#skimage.data.astronaut",
+      "original": {
+        "file": "data/photo.png",
+        "rgba": "data/photo.png.rgba",
+        "bytes": 791555,
+        "rgbaSha256": "0df3c62c654dd5432e753a8d273e73ad3fb7d5826848b395afaead620b89bdd0"
+      },
+      "variants": [
+        {
+          "codec": "jpeg",
+          "quality": 95,
+          "file": "data/photo.95.jpeg",
+          "rgba": "data/photo.95.jpeg.rgba",
+          "bytes": 95544,
+          "rgbaSha256": "9d3d420c8ab5da7a2dffeaf1e506e85322ed7819d5ac41eb2e5ff2d8571f151a"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 85,
+          "file": "data/photo.85.jpeg",
+          "rgba": "data/photo.85.jpeg.rgba",
+          "bytes": 53147,
+          "rgbaSha256": "7317c1a7e0e12de465fd3454ba561b0c422a52acdd34bc0d39bdd8de41674d85"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 75,
+          "file": "data/photo.75.jpeg",
+          "rgba": "data/photo.75.jpeg.rgba",
+          "bytes": 39686,
+          "rgbaSha256": "fb23aee33b35770dd9bc12399d96648f637d5d4bd9489d4cc6b91263617f6022"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 65,
+          "file": "data/photo.65.jpeg",
+          "rgba": "data/photo.65.jpeg.rgba",
+          "bytes": 33141,
+          "rgbaSha256": "ae0c622b768a26027100e3e805ec827b8683260bab8f73030ff1a174a13c7965"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 50,
+          "file": "data/photo.50.jpeg",
+          "rgba": "data/photo.50.jpeg.rgba",
+          "bytes": 27040,
+          "rgbaSha256": "207883548ad986a655944cc9de0d2f5521752265475bc893e74958c4741056bd"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 35,
+          "file": "data/photo.35.jpeg",
+          "rgba": "data/photo.35.jpeg.rgba",
+          "bytes": 22011,
+          "rgbaSha256": "3d6f5169395148d89afeefa6edbdd14a6a88da70e9dbfcd87fdc322b8ef7db9b"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 25,
+          "file": "data/photo.25.jpeg",
+          "rgba": "data/photo.25.jpeg.rgba",
+          "bytes": 17823,
+          "rgbaSha256": "3348d5d86f4c83283ab8e7baf92d52d3e6e883c0351b2f31cc83715df946fb12"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 15,
+          "file": "data/photo.15.jpeg",
+          "rgba": "data/photo.15.jpeg.rgba",
+          "bytes": 12799,
+          "rgbaSha256": "732c7b65af135226c8a38aa7c42aeec97a4208aa26fc5634bd7c8646cecdd846"
+        },
+        {
+          "codec": "webp",
+          "quality": 95,
+          "file": "data/photo.95.webp",
+          "rgba": "data/photo.95.webp.rgba",
+          "bytes": 80056,
+          "rgbaSha256": "0d1c03410c272dda026fd8cc80c4013602957aa97adf758797e54abc8cf459a4"
+        },
+        {
+          "codec": "webp",
+          "quality": 85,
+          "file": "data/photo.85.webp",
+          "rgba": "data/photo.85.webp.rgba",
+          "bytes": 39238,
+          "rgbaSha256": "6e11294658a31b7f2a3de2a539edf8498568b2be8a816fb8d844ef4812aa0832"
+        },
+        {
+          "codec": "webp",
+          "quality": 75,
+          "file": "data/photo.75.webp",
+          "rgba": "data/photo.75.webp.rgba",
+          "bytes": 25812,
+          "rgbaSha256": "9f4c0d8ffb211cddf35507cee458e5f7569ec27552b0e946d37fb1e5d52d7d5d"
+        },
+        {
+          "codec": "webp",
+          "quality": 65,
+          "file": "data/photo.65.webp",
+          "rgba": "data/photo.65.webp.rgba",
+          "bytes": 23152,
+          "rgbaSha256": "93cc5400a90089f41731196245ea5fd34827a5d9eb35bbaa118e36f958f3a82a"
+        },
+        {
+          "codec": "webp",
+          "quality": 50,
+          "file": "data/photo.50.webp",
+          "rgba": "data/photo.50.webp.rgba",
+          "bytes": 19290,
+          "rgbaSha256": "dbdbc123a26a5e1330fffc786797d353c804ce839f3f0821c0e635fcfb0a7907"
+        },
+        {
+          "codec": "webp",
+          "quality": 35,
+          "file": "data/photo.35.webp",
+          "rgba": "data/photo.35.webp.rgba",
+          "bytes": 15754,
+          "rgbaSha256": "b047a98bd7f3e5c53a4fbbd618b054fbb8de88297eb78a640f2469d4a5fd4ca6"
+        },
+        {
+          "codec": "webp",
+          "quality": 25,
+          "file": "data/photo.25.webp",
+          "rgba": "data/photo.25.webp.rgba",
+          "bytes": 13208,
+          "rgbaSha256": "fffec2fcee875968eee5f17d8f6796804e9faaf60edde6fb8227b5be2a9c06dc"
+        },
+        {
+          "codec": "webp",
+          "quality": 15,
+          "file": "data/photo.15.webp",
+          "rgba": "data/photo.15.webp.rgba",
+          "bytes": 10898,
+          "rgbaSha256": "0d42629c7a7e444599d204de673cb2833e05326ccd36682b0ee4a6dfa6f52e01"
+        }
+      ]
+    },
+    {
+      "id": "ui",
+      "width": 1920,
+      "height": 1080,
+      "source": "Synthetic test pattern from dashboard()",
+      "original": {
+        "file": "data/ui.png",
+        "rgba": "data/ui.png.rgba",
+        "bytes": 22435,
+        "rgbaSha256": "9ffe4a7565002f07eb3509b4a7bf55981d8365ef2f44b4cc36a0fb7b3e57649b"
+      },
+      "variants": [
+        {
+          "codec": "jpeg",
+          "quality": 95,
+          "file": "data/ui.95.jpeg",
+          "rgba": "data/ui.95.jpeg.rgba",
+          "bytes": 271320,
+          "rgbaSha256": "acbaf8314f98f80d6359485b96675d80246a68097b360c58c60a86ab0f534d38"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 85,
+          "file": "data/ui.85.jpeg",
+          "rgba": "data/ui.85.jpeg.rgba",
+          "bytes": 192524,
+          "rgbaSha256": "51a57afea60ea380c1372ee2c3809c5a367c0b39f058c5782f9318d09071958a"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 75,
+          "file": "data/ui.75.jpeg",
+          "rgba": "data/ui.75.jpeg.rgba",
+          "bytes": 157746,
+          "rgbaSha256": "714878be394cf0c705a1e6b40c52f83230ae59f2bca0d7a1610da17fe7e5b3dd"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 65,
+          "file": "data/ui.65.jpeg",
+          "rgba": "data/ui.65.jpeg.rgba",
+          "bytes": 136666,
+          "rgbaSha256": "d18e9c98084d6416b35593e2f09b6ce426e743235b1fe0cbb62df18316196956"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 50,
+          "file": "data/ui.50.jpeg",
+          "rgba": "data/ui.50.jpeg.rgba",
+          "bytes": 116185,
+          "rgbaSha256": "ba34630fbba0e615f5d466be1790a7d2b0c4fcdf4e4ca1cb566a40a6deb59776"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 35,
+          "file": "data/ui.35.jpeg",
+          "rgba": "data/ui.35.jpeg.rgba",
+          "bytes": 98426,
+          "rgbaSha256": "3aba2131121e60f7b73b7d22a73fb7186b8bdf1216e66bab24b992004266523a"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 25,
+          "file": "data/ui.25.jpeg",
+          "rgba": "data/ui.25.jpeg.rgba",
+          "bytes": 82562,
+          "rgbaSha256": "886b26b738b5275c852740204a8508f83e194903e388ea98151169fc4028ae2e"
+        },
+        {
+          "codec": "jpeg",
+          "quality": 15,
+          "file": "data/ui.15.jpeg",
+          "rgba": "data/ui.15.jpeg.rgba",
+          "bytes": 64081,
+          "rgbaSha256": "78ab2518fd0321bc9fed42fdbe66a39a0a705366434d19e3a3e1d5e4e80ed559"
+        },
+        {
+          "codec": "webp",
+          "quality": 95,
+          "file": "data/ui.95.webp",
+          "rgba": "data/ui.95.webp.rgba",
+          "bytes": 98622,
+          "rgbaSha256": "10264e037b520b25ac1adc75eda71ae7944666142dea051b4e07fbc6fbcbc405"
+        },
+        {
+          "codec": "webp",
+          "quality": 85,
+          "file": "data/ui.85.webp",
+          "rgba": "data/ui.85.webp.rgba",
+          "bytes": 71272,
+          "rgbaSha256": "aa3be6460facb255b07c43bddf2319e8dea4d4191061cfda7e1a42fc2a595764"
+        },
+        {
+          "codec": "webp",
+          "quality": 75,
+          "file": "data/ui.75.webp",
+          "rgba": "data/ui.75.webp.rgba",
+          "bytes": 56286,
+          "rgbaSha256": "6886543d50d79c726c21800b45ccbbe46f76484bd1073fa04cace2dd4f6dc0c7"
+        },
+        {
+          "codec": "webp",
+          "quality": 65,
+          "file": "data/ui.65.webp",
+          "rgba": "data/ui.65.webp.rgba",
+          "bytes": 52930,
+          "rgbaSha256": "7c1ca47c354542eae00ead68907c6e637aa4604e72f4c653c81b0e791fbe461a"
+        },
+        {
+          "codec": "webp",
+          "quality": 50,
+          "file": "data/ui.50.webp",
+          "rgba": "data/ui.50.webp.rgba",
+          "bytes": 48776,
+          "rgbaSha256": "773dc4c472f06188d8c115fa244937ff3c3fff2578ebaa908636de7e1b03368b"
+        },
+        {
+          "codec": "webp",
+          "quality": 35,
+          "file": "data/ui.35.webp",
+          "rgba": "data/ui.35.webp.rgba",
+          "bytes": 43824,
+          "rgbaSha256": "09ec40972b47b95aa6779b96e512bb3e064d501ab19c5c32b05c6258312d56c5"
+        },
+        {
+          "codec": "webp",
+          "quality": 25,
+          "file": "data/ui.25.webp",
+          "rgba": "data/ui.25.webp.rgba",
+          "bytes": 40248,
+          "rgbaSha256": "9371bbe9dae8b9a7b74d0de7b4dcf8c3e7ee4c5b9d5f00c38b5497ece62f6ff7"
+        },
+        {
+          "codec": "webp",
+          "quality": 15,
+          "file": "data/ui.15.webp",
+          "rgba": "data/ui.15.webp.rgba",
+          "bytes": 36800,
+          "rgbaSha256": "09d4716c156bd7d192bfdcda12d0ebe928c1cc5fc81c40e598ca304fde92f117"
+        }
+      ]
+    }
+  ]
+}

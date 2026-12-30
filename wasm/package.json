@@ -1,0 +1,12 @@
+{
+  "name": "@oliverj/ssim-wasm",
+  "version": "0.1.0",
+  "description": "Gaussian SSIM for RGBA8 images using standalone SIMD128 WebAssembly",
+  "type": "module",
+  "exports": {
+    ".": {"types": "./index.d.ts", "import": "./index.js"},
+    "./ssim.wasm": "./ssim.wasm"
+  },
+  "types": "./index.d.ts",
+  "files": ["api.js", "index.js", "index.d.ts", "ssim.wasm"]
+}

@@ -1,0 +1,39 @@
+{
+  "platform": "darwin",
+  "arch": "arm64",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "crate": "ssim-blood-0.1.0.crate",
+  "crateSha256": "565611296080be07dd1d24ba6daac5a9f5df75f5c67f54a7de84b0870582ad8d",
+  "externalRustDependencies": 0,
+  "tauriVersion": "2.13.1",
+  "desktopBuild": true,
+  "invocation": "compare_batch via Tauri test IPC",
+  "reference": "5.0.1",
+  "expected": [
+    0.00009999000099990003,
+    1,
+    0.10477397366471293,
+    0.000005324228396132562
+  ],
+  "rust": [
+    0.00009999000099990003,
+    1,
+    0.10477397366471293,
+    0.000005324228396132562
+  ],
+  "tauri": [
+    0.00009999000099990003,
+    1,
+    0.10477397366471293,
+    0.000005324228396132562
+  ],
+  "desktopScores": [
+    0.00009999000099990003,
+    1,
+    0.10477397366471293,
+    0.000005324228396132562
+  ],
+  "maxError": 0,
+  "bitIdentical": 12,
+  "total": 12
+}
