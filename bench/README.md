@@ -27,7 +27,10 @@ copy first to retain your earlier results.
   The private harness uses Bash, Clang, tar and a system `/usr/bin/time`
   (GNU time on Linux). Use a recent linker for ThinLTO on Apple Silicon.
   Blood 0.0.28 produces LLVM 22 bitcode. LLD 21 failed to read a Wasm
-  attribute on the tested host. Use `wasm-ld` 22+ on PATH or set
+  attribute on the tested host. If `clang --print-targets` omits wasm32,
+  install Homebrew LLVM 22 and set `BLOOD_WASM_CC="$(brew --prefix llvm@22)/bin/clang"`
+  in the environment for `scripts/build.sh`. This leaves native compiler
+  selection unchanged. Use `wasm-ld` 22+ on PATH or set
   `BLOOD_WASM_LD` to an absolute path. CI uses the LLD 23 wrapper from
   Rust 1.99.1. LLVM's `llvm-objdump` is used only for the assembly report.
 - Browser builds target `wasm32-unknown-unknown`. Use a modern browser with

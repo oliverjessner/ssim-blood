@@ -34,6 +34,17 @@ jobs:
           echo "${{ matrix.sha }}  blood.tgz" | shasum -a 256 -c -
           tar xzf blood.tgz
           echo "$RUNNER_TEMP/blood" >> "$GITHUB_PATH"
+      - name: Provide a WebAssembly-capable Clang on macOS
+        if: runner.os == 'macOS'
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+        run: |
+          if ! clang --print-targets | grep -qw wasm32; then
+            prefix="$(brew --prefix llvm@22)"
+            if [ ! -x "$prefix/bin/clang" ]; then brew install llvm@22; fi
+            "$prefix/bin/clang" --print-targets | grep -w wasm32
+            echo "BLOOD_WASM_CC=$prefix/bin/clang" >> "$GITHUB_ENV"
+          fi
       - name: Install only private test tools
         run: npm ci --prefix bench --ignore-scripts --no-audit --no-fund
       - name: Install the Linux webview development libraries

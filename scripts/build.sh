@@ -19,6 +19,9 @@ esac
   BLOOD_CPU=$cpu "$blood" build ssimb --offline --release --opt s --lto "$lto" --emit staticlib \
     --emit-header "$out/ssim.h" -o "$out/libssim.a"
   unset BLOOD_CPU
+  # Older Apple Clang releases omit the WebAssembly target. Keep the
+  # alternate compiler local to this invocation so native builds use Xcode.
+  if [ -n "${BLOOD_WASM_CC:-}" ]; then export BLOOD_CC="$BLOOD_WASM_CC"; fi
   "$blood" build ssimb --offline --release --opt s --lto full --target wasm32-unknown-unknown \
     --emit cdylib -o "$out/raw.wasm"
 )
