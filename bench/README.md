@@ -24,7 +24,9 @@ copy first to retain your earlier results.
   `MACOSX_DEPLOYMENT_TARGET` before building and test on that release.
   The [tested cross-built Linux addon](linux/README.md) imports glibc 2.33.
   macOS CI uses Xcode 26.3. If the signed addon exceeds 64 KiB, the
-  linker script retries with a size-optimized C wrapper and chained fixups.
+  linker script retries with a size-optimized C wrapper, chained fixups
+  and ad hoc signing directly in the linker. Both signatures are verified
+  with `codesign` when selected.
   The same integrity, numerical and size checks apply to that binary.
 - Use Node.js ≥22.14 with matching C headers, npm, Rust ≥1.85 and Cargo.
   The private harness uses Bash, Clang, tar and a system `/usr/bin/time`
