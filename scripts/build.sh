@@ -25,7 +25,7 @@ esac
   "$blood" build ssimb --offline --release --opt s --lto full --target wasm32-unknown-unknown \
     --emit cdylib -o "$out/raw.wasm"
 )
-bash scripts/link.sh "$out" "node/$name.node"
+bash scripts/link.sh "$out" "node/$name.node" 65536
 node bench/optimize.mjs "$out/raw.wasm" wasm/ssim.wasm
 cp scripts/api.js node/
 cp scripts/api.js wasm/
