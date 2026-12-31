@@ -1,10 +1,31 @@
 # Build, test and measure
 
 Run from the repository root unless a command explicitly changes directory.
-The supplied `ssim/` and `ssim-data/` trees are historical inputs. The new
-harness writes its own fixtures under `bench/data/` and evidence under
-`results/`. A repeat run replaces the corresponding new evidence. Save a
-copy first to retain your earlier results.
+The supplied `ssim/` and `ssim-data/` trees are historical inputs.
+
+## npm commands
+
+Run `npm install` and `npm run build` in the repository root. Installation
+uses the private lockfile in `bench/` and links the examples to the local
+Node and Wasm packages. Allow the root postinstall script for this step.
+Use `npm start` for Node or `npm run browser` for the local browser example.
+The build uses `.local/tools/blood` when available and respects `BLOOD`,
+`BLOOD_WASM_CC` and `BLOOD_WASM_LD`.
+
+- `npm test` builds the current code, runs the Blood and Rust tests and
+  saves the cross-language checks in `.local/results/validation-synthetic.json`.
+  This needs no browser or image codecs. The independent package, Tauri and
+  browser tests are covered in [Checks and package consumers](#checks-and-package-consumers).
+- `npm run benchmark` runs the four hosts serially. Limit a run with
+  `npm run benchmark -- node browser` or `npm run benchmark -- rust blood`.
+  Missing decoded images are generated with ImageMagick 7 and curl.
+  Supply `CHROME_PATH` or install Chromium with
+  `./bench/node_modules/.bin/playwright install --only-shell chromium`.
+  The local browser cache at `.local/consumer-browsers/` is also supported.
+- npm runs replace the corresponding local outputs in `.local/results/`.
+  Open `.local/results/benchmark.md` for the latest selected hosts.
+  The manual reproduction commands below write to the tracked `results/`
+  directory and can replace the recorded evidence.
 
 ## Prerequisites
 

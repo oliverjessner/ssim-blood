@@ -5,6 +5,7 @@ import {cpus, release} from 'node:os';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {suite} from './suite.mjs';
+import {manifestPath, resultsDir} from './paths.mjs';
 
 const hosts = ['node', 'browser', 'rust', 'blood'];
 const requested = process.argv.slice(2);
@@ -39,7 +40,7 @@ async function inNode(images, result) {
 }
 
 async function measure(host, ordinal) {
-  const manifest = readFileSync('data/manifest.json');
+  const manifest = readFileSync(manifestPath);
   const {images} = JSON.parse(manifest);
   const reference = JSON.parse(readFileSync('node_modules/ssim.js/package.json')).version;
   if (reference !== '5.0.1') throw Error('Unexpected reference version');
@@ -53,7 +54,7 @@ async function measure(host, ordinal) {
     throw Error('Package changed during measurement');
   if (prior && JSON.stringify(artifacts(host, prior)) !== JSON.stringify(result.previousSha256))
     throw Error('Previous package changed during measurement');
-  const path = '../results/' + host + '-' + ordinal + '.json';
+  const path = resultsDir + host + '-' + ordinal + '.json';
   writeFileSync(path + '.partial', JSON.stringify(result) + '\n');
   renameSync(path + '.partial', path);
   console.log('Saved', path);
@@ -63,7 +64,7 @@ if (requested[0] === '--worker') {
   await measure(requested[1], Number(requested[2]));
 } else {
   if (requested.some(host => !hosts.includes(host))) throw Error('Expected node, browser, rust or blood');
-  mkdirSync('../results', {recursive: true});
+  mkdirSync(resultsDir, {recursive: true});
   const run = (...args) => execFileSync(process.execPath, args, {stdio: 'inherit'});
   for (const host of requested.length ? requested : hosts) {
     if (host === 'rust' || host === 'blood') run(host + '.mjs');

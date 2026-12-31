@@ -8,6 +8,7 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {ssim} from 'ssim.js';
 import {checkVariants, counts, randomOrder} from './suite.mjs';
+import {manifestPath, resultsDir} from './paths.mjs';
 
 const reference = JSON.parse(readFileSync('node_modules/ssim.js/package.json')).version;
 if (reference !== '5.0.1') throw Error('Unexpected reference version');
@@ -86,8 +87,8 @@ function planImage({id, width, height, files, expected}, ordinal, commands, cons
 }
 
 export function nativeSeries(host, exe, version, unit = 1, source = {}) {
-  mkdirSync('../results', {recursive: true});
-  const manifest = readFileSync('data/manifest.json');
+  mkdirSync(resultsDir, {recursive: true});
+  const manifest = readFileSync(manifestPath);
   const hashes = {...source, manifestSha256: hash(manifest), artifactSha256: {series: hash(readFileSync(exe))}};
   const inputs = JSON.parse(manifest).images.map(expectedScores);
   for (let ordinal = 1; ordinal <= 3; ordinal++)
@@ -123,7 +124,7 @@ function measure(inputs, host, exe, version, unit, ordinal, hashes) {
     reference, ...hashes,
     cold, peakKiB,
     memory: '/usr/bin/time child high-water RSS in KiB including decoded images', images};
-  const file = '../results/' + host + '-' + ordinal + '.json';
+  const file = resultsDir + host + '-' + ordinal + '.json';
   writeFileSync(file + '.partial', JSON.stringify(report) + '\n');
   renameSync(file + '.partial', file);
   console.log('Saved', file);

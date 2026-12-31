@@ -1,0 +1,16 @@
+{
+  "name": "ssim-blood-dev",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "postinstall": "bash scripts/dev.sh install",
+    "start": "npm --prefix examples/node start",
+    "browser": "npm --prefix examples/browser start",
+    "build": "bash scripts/dev.sh build",
+    "test": "bash scripts/dev.sh test",
+    "benchmark": "bash scripts/dev.sh benchmark"
+  }
+}

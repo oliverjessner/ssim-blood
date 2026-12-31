@@ -49,8 +49,8 @@ jobs:
             "$prefix/bin/clang" --print-targets | grep -w wasm32
             echo "BLOOD_WASM_CC=$prefix/bin/clang" >> "$GITHUB_ENV"
           fi
-      - name: Install only private test tools
-        run: npm ci --prefix bench --ignore-scripts --no-audit --no-fund
+      - name: Install private tools and link the examples
+        run: npm ci --no-audit --no-fund
       - name: Install the Linux webview development libraries
         if: runner.os == 'Linux'
         run: |
@@ -59,18 +59,15 @@ jobs:
       - name: Fetch the isolated Tauri example dependencies
         run: |
           cargo fetch --manifest-path examples/tauri/Cargo.toml --locked --target "$(rustc -vV | sed -n 's/^host: //p')"
-      - name: Build and verify the shared kernel
+      - name: Build, test the shared kernel and run the Node example
         run: |
-          bash scripts/build.sh
+          SSIM_LOCAL_RESULTS=0 npm test
+          npm start
           if [ "$RUNNER_OS" = macOS ]; then size -m node/darwin-arm64.node; fi
-          blood test --engine native
           node tests/blood-consumers.mjs
-          cargo test --manifest-path rust/Cargo.toml --offline --locked
-          cargo build --manifest-path bench/rust/Cargo.toml --release --offline --locked
-      - name: Test RGB8, boundaries, traps, packaging and byte budgets
+      - name: Check packaging and byte budgets
         working-directory: bench
         run: |
-          node validate.mjs --synthetic
           node sizes.mjs
           node pack.mjs
           node rust-size.mjs

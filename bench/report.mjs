@@ -2,14 +2,15 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {counts as lengths} from './suite.mjs';
+import {manifestPath, resultsDir} from './paths.mjs';
 
 const replay = process.argv.includes('--previous');
 const smallWasm = process.argv.includes('--wasm-z');
-const archive = '../results/previous/';
-const root = replay ? archive : smallWasm ? '../results/wasm-z/' : '../results/';
+const archive = resultsDir + 'previous/';
+const root = replay ? archive : smallWasm ? resultsDir + 'wasm-z/' : resultsDir;
 const save = (name, data) => writeFileSync(root + name, data + '\n');
 const csv = (name, rows) => save(name + '.csv', rows.map(row => row.join(',')).join('\n'));
-const manifest = readFileSync(replay ? archive + 'manifest.json' : 'data/manifest.json');
+const manifest = readFileSync(replay ? archive + 'manifest.json' : manifestPath);
 const sha = createHash('sha256').update(manifest).digest('hex');
 const {images} = JSON.parse(manifest);
 const counts = replay ? lengths.slice(0, -1) : lengths;

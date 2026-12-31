@@ -7,6 +7,16 @@ const { createHash } = require('node:crypto');
 const hash = data => createHash('sha256').update(data).digest('hex');
 const magick = (args, input) => execFileSync('magick', args, { input, maxBuffer: 32 << 20 });
 process.chdir(__dirname);
+if (process.argv.includes('--if-missing')) {
+  const cached = fs.existsSync('data/manifest.json') ? 'data/manifest.json' : 'manifest.json';
+  if (fs.existsSync(cached)) {
+    const {images} = JSON.parse(fs.readFileSync(cached));
+    if (images.every(image => [image.original, ...image.variants].every(entry => fs.existsSync(entry.rgba)))) {
+      console.log('Reusing decoded fixtures');
+      process.exit(0);
+    }
+  }
+}
 fs.mkdirSync('data', {recursive:true});
 const source = 'https://raw.githubusercontent.com/scikit-image/scikit-image/v0.24.0/skimage/data/astronaut.png';
 const photo = fs.existsSync('astronaut.png') ? fs.readFileSync('astronaut.png') :
@@ -115,4 +125,6 @@ for(const image of images){
   }
   console.log(image.id,image.variants.length,'variants');
 }
-fs.writeFileSync('manifest.json',JSON.stringify({versions,codecs,images},null,2)+'\n');
+const manifest = JSON.stringify({versions,codecs,images},null,2)+'\n';
+fs.writeFileSync('data/manifest.json', manifest);
+if (process.env.SSIM_LOCAL_RESULTS !== '1') fs.writeFileSync('manifest.json', manifest);

@@ -14,6 +14,33 @@ On an Apple M2 Pro, scoring **32 Full HD variants** took a median
 preparation. The default JS implementation took 716 and 664 ms respectively.
 For this workload, caching paid off from the second comparison.
 
+## Run from the repository root
+
+Use the `ssim-blood` checkout with Node.js 22.14+, npm, Blood 0.0.28,
+Rust, Cargo and Clang. Check the [native and Wasm prerequisites](bench/README.md#prerequisites)
+before the first build.
+
+```sh
+npm install
+npm run build
+npm start
+```
+
+The private root package installs the locked tools in `bench/` and links
+each example to its local library. Rebuild after changing the kernel.
+The [Node](node/) and [Wasm](wasm/) packages remain independent.
+
+| Command | What it does |
+|---|---|
+| `npm start` | Print four SSIM scores in Node.js. |
+| `npm run browser` | Serve the Wasm example on the printed loopback URL. Stop with Ctrl+C. |
+| `npm run build` | Build the host addon, Wasm module and Rust library. |
+| `npm test` | Rebuild, run Blood and Rust tests and compare all four integrations against ssim.js on synthetic inputs. |
+| `npm run benchmark` | Measure Node.js, Chromium, Rust and Blood in sequence. Write the report to `.local/results/benchmark.md`. |
+
+For a single host use `npm run benchmark -- node`. See the
+[benchmark setup](bench/README.md#npm-commands) for browser and image requirements.
+
 ## Quick starts
 
 ### Native Blood

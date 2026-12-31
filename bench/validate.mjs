@@ -11,6 +11,7 @@ import * as node from '../node/index.js';
 import * as wasm from '../wasm/index.js';
 import {nativeGuards, run, safety, verifyPlanes, wasmTrap} from './fixtures/safety.mjs';
 import {loadAuthors} from './fixtures/authors.mjs';
+import {manifestPath, resultsDir} from './paths.mjs';
 
 const {values: flags} = parseArgs({options: {
   authors: {type: 'boolean'}, synthetic: {type: 'boolean'}, 'js-only': {type: 'boolean'},
@@ -184,7 +185,7 @@ check('low-variance', {...small, data: almostWhite}, [{...small, name: 'white', 
 console.log('Scored %d synthetic pairs', result.cases.length);
 
 if (!flags.synthetic) {
-  for (const {id, width, height, original, variants} of JSON.parse(read('data/manifest.json')).images) {
+  for (const {id, width, height, original, variants} of JSON.parse(read(manifestPath)).images) {
     console.log('Checking', id);
     function load(meta) {
       const file = 'data/' + meta.rgba;
@@ -208,9 +209,9 @@ if (flags.authors) {
   }
 }
 
-fs.mkdirSync('../results', {recursive: true});
+fs.mkdirSync(resultsDir, {recursive: true});
 const suffix = (flags.synthetic ? '-synthetic' : '') + (flags['js-only'] ? '-js' : '');
-fs.writeFileSync('../results/validation' + suffix + '.json', JSON.stringify(result, null, 2) + '\n');
+fs.writeFileSync(resultsDir + 'validation' + suffix + '.json', JSON.stringify(result, null, 2) + '\n');
 console.log(result.luminance, result.safety);
 console.table(result.vsSsimJs);
 if (result.vsAuthors) console.table(result.vsAuthors);
