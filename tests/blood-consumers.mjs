@@ -36,7 +36,7 @@ const env = {
 const run = (cwd, tool, args, options = {}) =>
   execFileSync(tool, args, {cwd, env, encoding: 'utf8', ...options}).trim()
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex')
-const sources = ['api.blood', 'kernel.blood', 'package.blood', 'tests.blood']
+const sources = ['LICENSE', 'api.blood', 'kernel.blood', 'package.blood', 'tests.blood']
 const name = 'ssim-0.1.0'
 const archive = join(root, '.local/packages', name + '.tar.gz')
 
@@ -61,6 +61,7 @@ with tarfile.open(fileobj=sys.stdout.buffer, mode="w|", format=tarfile.USTAR_FOR
   fs.mkdirSync(library, {recursive: true})
   run(library, 'tar', ['-xzf', archive, '--strip-components', '1'])
   assert.deepEqual(fs.readdirSync(library).sort(), sources)
+  assert.deepEqual(fs.readFileSync(join(library, 'LICENSE')), fs.readFileSync(join(root, 'LICENSE')))
   const files = {}
   for (const file of sources) {
     const bytes = fs.readFileSync(join(library, file))
@@ -131,10 +132,9 @@ function consumer(cwd, revision) {
   return scores
 }
 
-try {
+function verifyConsumers(packed) {
   const compiler = run(tmp, blood, ['--version'])
   assert.match(compiler, /^blood 0\.0\.28\b/)
-  const packed = pack()
   const revision = fixture()
   const scores = consumer(join(pathApp, 'examples/blood'))
   const gitScores = consumer(gitApp, revision)
@@ -148,6 +148,12 @@ try {
   fs.mkdirSync(join(root, 'results'), {recursive: true})
   fs.writeFileSync(join(root, 'results/blood-consumers.json'), JSON.stringify(result, null, 2) + '\n')
   console.log(result)
+}
+
+try {
+  const packed = pack()
+  if (process.argv.includes('--pack-only')) console.log(archive, packed.sha256)
+  else verifyConsumers(packed)
 } finally {
   fs.rmSync(tmp, {recursive: true, force: true})
 }

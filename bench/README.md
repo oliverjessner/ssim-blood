@@ -124,7 +124,9 @@ builds the example twice. One build uses a sibling workspace dependency.
 The other pins an isolated local Git snapshot by full revision, takes the
 remote offline and builds from the frozen lock. No public remote is needed.
 The package has no FFI or host capabilities. The archive test checks these
-manifest properties and the content of each file.
+manifest properties and the content of each file, including the MIT license.
+Use `node tests/blood-consumers.mjs --pack-only` to create and inspect the
+source archive without compiling the consumers.
 
 On Linux use Playwright's `--with-deps` flag if OS libraries are missing.
 The harness honors `CHROMIUM_PATH`, `FIREFOX_PATH` and `WEBKIT_PATH` for

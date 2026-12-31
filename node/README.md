@@ -29,3 +29,7 @@ after disposal throw. The scalar result matches the default mean Gaussian
 profile of ssim.js 5.0.1. Alpha is ignored. Batches return a Float64Array
 in input order. A score of 1 indicates identical measured structure, which
 does not imply byte equality.
+
+## License
+
+[MIT](LICENSE) © 2026 Oliver Jessner. See [Third-party notices](THIRD-PARTY-NOTICES) for Blood.

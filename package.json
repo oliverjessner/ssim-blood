@@ -2,6 +2,7 @@
   "name": "ssim-blood-dev",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "engines": {
     "node": ">=22.14"
   },
@@ -11,6 +12,10 @@
     "browser": "npm --prefix examples/browser start",
     "build": "bash scripts/dev.sh build",
     "test": "bash scripts/dev.sh test",
-    "benchmark": "bash scripts/dev.sh benchmark"
+    "benchmark": "bash scripts/dev.sh benchmark",
+    "prepublishOnly": "node scripts/check-npm.mjs",
+    "publish:check": "node scripts/check-npm.mjs node wasm && npm publish ./node --access public --dry-run && npm publish ./wasm --access public --dry-run",
+    "publish:node": "node scripts/check-npm.mjs node && npm publish ./node --access public",
+    "publish:wasm": "node scripts/check-npm.mjs wasm && npm publish ./wasm --access public"
   }
 }

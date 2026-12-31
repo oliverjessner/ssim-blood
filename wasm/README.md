@@ -30,3 +30,7 @@ Calls after initialization are synchronous. Scores match the default mean
 Gaussian profile of ssim.js 5.0.1. Batches return a Float64Array in input
 order. Invalid inputs and use after disposal throw. Discard a reference
 if a Wasm exception escapes it.
+
+## License
+
+[MIT](LICENSE) © 2026 Oliver Jessner. See [Third-party notices](THIRD-PARTY-NOTICES) for Blood.

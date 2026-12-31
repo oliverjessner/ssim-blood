@@ -29,11 +29,13 @@ try {
     assert(path.startsWith(name + '/'));
     return path.slice(name.length + 1);
   }).sort();
-  const required = ['Cargo.toml', 'Cargo.toml.orig', 'Cargo.lock', 'README.md', 'build.rs',
+  const required = ['Cargo.toml', 'Cargo.toml.orig', 'Cargo.lock', 'LICENSE', 'README.md', 'build.rs',
     'workspace.blood', 'blood/kernel.blood', 'blood/api.blood', 'blood/tests.blood',
     'blood/package.blood', 'ffi/package.blood', 'ffi/adapter.blood', 'src/lib.rs', 'tests/api.rs'];
   assert.deepEqual(files.filter(path => path !== '.cargo_vcs_info.json'), required.sort());
   run('tar', ['-xzf', archive, '-C', dir]);
+  assert.deepEqual(readFileSync(resolve(unpacked, 'LICENSE')), readFileSync(resolve(root, 'LICENSE')));
+  assert.match(readFileSync(resolve(unpacked, 'Cargo.toml'), 'utf8'), /^license = "MIT"$/m);
   const tree = run('cargo', ['tree', '--offline', '--locked', '--target', 'all',
     '--edges', 'all', '--format', '{p}'], unpacked);
   assert.match(tree, /^ssim-blood v0\.1\.0 \([^\n]*\)$/);

@@ -6,8 +6,8 @@ All four integrations compute mean Gaussian SSIM with the defaults of
 [`ssim.js@5.0.1`](https://github.com/obartra/ssim/tree/v5.0.1/src).
 Each library has **zero external package dependencies**.
 
-These are local distributions. The [build guide](bench/README.md) explains
-how to produce them. No registry publication or release license is assumed.
+SSIM Blood is available under the [MIT License](LICENSE).
+The [build guide](bench/README.md) explains how to produce local distributions.
 
 On an Apple M2 Pro, scoring **32 Full HD variants** took a median
 **128 ms in Node** and **155 ms in Chromium** including reference
@@ -40,6 +40,27 @@ The [Node](node/) and [Wasm](wasm/) packages remain independent.
 
 For a single host use `npm run benchmark -- node`. See the
 [benchmark setup](bench/README.md#npm-commands) for browser and image requirements.
+
+## Publishing to npm
+
+Keep the root package private. A bare `npm publish` targets the development
+project. Run `npm run publish:check` from the root to preview both public
+packages without uploading them. The check inspects the npm file lists,
+verifies the MIT license and Blood notices, and compares each generated
+`api.js` with the shared source.
+
+The Node package needs both `node/darwin-arm64.node` and `node/linux-x64.node`
+from matching builds of the same revision. A single host build produces only
+its own addon. The browser package needs `wasm/ssim.wasm`.
+
+After confirming the platform targets and npm scope permissions,
+run the command for each package you want to publish. These commands upload
+the current contents of the corresponding package directory with public access.
+
+| Command | Package |
+|---|---|
+| `npm run publish:node` | `@oliverj/ssim-blood` |
+| `npm run publish:wasm` | `@oliverj/ssim-wasm` |
 
 ## Quick starts
 
@@ -217,6 +238,7 @@ six batch lengths and three fresh processes per host. The following
 medians include one preparation and 32 variants. Cross-host comparisons
 are descriptive. The [independent Rust implementation](results/native.md)
 was faster than the shipped crate in 11 of 12 paired cases.
+The recorded archive sizes predate the addition of the license files.
 
 | Integration | Photo ms | Full HD ms | 4K ms | Distribution | Packed bytes |
 |---|---:|---:|---:|---|---:|
@@ -244,6 +266,13 @@ Follow the [reproduction guide](bench/README.md) for builds, offline
 installs and serial benchmarks. The [results](results/README.md) include
 p95, memory and allocation measurements, failed speed targets and
 optimization experiments.
+
+## License
+
+Copyright (c) 2026 Oliver Jessner. The [MIT License](LICENSE) covers the
+original SSIM Blood code. The Node and Wasm distributions also include the
+[Blood 0.0.28 copyright and license](node/THIRD-PARTY-NOTICES).
+Third-party code and benchmark datasets retain their respective licenses.
 
 ## Guidance for coding agents
 

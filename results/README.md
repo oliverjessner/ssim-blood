@@ -184,4 +184,6 @@ Linux browsers and native Linux performance remain unverified.
 The [workflow](../.github/workflows/ci.yml) runs correctness, browser,
 package, byte-budget and integration checks separately from the manual
 timings. Its hosted runners were not exercised in this local verification.
-No release license has been selected and no package was published.
+These measurements predate the [MIT license](../LICENSE). The archive
+sizes and hashes describe the files tested at that time. The new packages
+include license files and have different hashes.

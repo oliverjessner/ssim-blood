@@ -27,7 +27,9 @@ function checkPackage(key, path, artifacts) {
   const file = join(cwd,info.filename)
   const files = info.files.map(f=>f.path).sort()
   if (artifacts) {
-    assert.deepEqual(files,['README.md','package.json','index.js','api.js','index.d.ts',...artifacts].sort())
+    assert.deepEqual(files,['README.md','LICENSE','THIRD-PARTY-NOTICES','package.json',
+      'index.js','api.js','index.d.ts',...artifacts].sort())
+    assert.equal(digest(join(path,'LICENSE')),digest('../LICENSE'))
     assert.equal(digest(join(path,'api.js')),digest('../scripts/api.js'))
     fs.copyFileSync(file, join(out,info.filename))
   }
@@ -38,6 +40,7 @@ function checkPackage(key, path, artifacts) {
   for (const field of ['dependencies','optionalDependencies','peerDependencies','bundledDependencies','bundleDependencies'])
     assert.equal(Object.keys(manifest[field] ?? {}).length,0)
   if (artifacts) {
+    assert.equal(manifest.license,'MIT')
     assert(!manifest.scripts && !manifest.devDependencies)
     for (const f of files) assert.equal(digest(join(path,f)), digest(join(root,f)))
   }
